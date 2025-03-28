@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>{% block title %}Mon site{% endblock %}</title>
+    </head>
+    <body>
+        <header>
+            <div class="container">
+                <nav class="navbar navbar-expand ">
+                    <div class=" bg-white pt-2 pb-2 col-10 mx-auto my-3" id="nav_div">
+                        <ul class="navbar-nav d-flex ">
+                            <li class="nav-item">
+                                <a class="nav-link ms-4 me-3 fs-5" id="nav_a" href="{{ path('recipe_search') }}">ACCUEIL</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link mx-3 fs-5" id="nav_a" href="{{ path('recipe_search') }}">RECETTES</a>
+                            </li>
+                            <li class="nav-item ">
+                                <a class="nav-link mx-3 fs-5" href="{{ path('recipe_favoris') }}">FAVORIS</a>
+                            </li>
+                            <li class="nav-item ms-auto">
+                                <a class="nav-link mx-3 fw-bold text-primary fs-5" href="#">S'IDENTIFIER</a>
+                            </li>
+                        </ul>
+                    </div> 
+                </nav>
+            </div>
+        </header>
+
+        <main>
+            {% block body %}
+
+            {% endblock %}
+        </main>
+
+        <footer>
+            <p>&copy; 2025 - Mon site</p>
+        </footer>
+    </body>
+    {{ encore_entry_link_tags('base') }} 
+    {{ encore_entry_link_tags('global') }}   
+    {{ encore_entry_link_tags('custom') }} 
+
+</html>

@@ -1,0 +1,23 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Créer une nouvelle recette{% endblock %}
+
+{% block body %}
+    <div class="container"> 
+        <div class="row justify-content-center  mb-5 ">
+            <div class="col-6 bg-white rounded mx-5 mb-4 ">
+                            <h1>Créer une nouvelle recette</h1>
+
+                    {{ form_start(form)}}
+                        {{ form_row(form.title) }}
+
+            </div>
+        </div>
+    </div>
+{# 
+    {{ form_start(form)}}
+        {{ form_row(form.title) }} #}
+        {{ form_row(form.save) }}
+    {{ form_end(form, {'render_rest': false}) }} 
+
+{% endblock %}

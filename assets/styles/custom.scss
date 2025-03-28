@@ -1,0 +1,10 @@
+// custom.scss
+@use 'bootstrap' with (
+    $primary: #DB5461,
+    $secondary : #362C28,
+    $body-bg : #F3F3F3,
+    $border-radius : 10px,
+    $body-color : #362C28,
+    $box-shadow : none,
+);
+
