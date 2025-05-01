@@ -3,21 +3,83 @@
 {% block title %}Créer une nouvelle recette{% endblock %}
 
 {% block body %}
-    <div class="container"> 
-        <div class="row justify-content-center  mb-5 ">
-            <div class="col-6 bg-white rounded mx-5 mb-4 ">
-                            <h1>Créer une nouvelle recette</h1>
+    <div class="container justify-content-center">
+        <div class="col-7 bg-white rounded mx-auto px-4 py-2">
+            {{ form_start(form) }}
 
-                    {{ form_start(form)}}
-                        {{ form_row(form.title) }}
-
+            <div class="my-4 text-center fs-4 fw-bold">
+                {{ form_row(form.title, {'attr': {'class': 'recipeTitle border-0 outline-0 fw-bold text-secondary text-center'}}) }}
             </div>
+
+            <div class="my-3 ">
+                {{ form_row(form.image) }}
+            </div>
+
+            <div class="d-flex gap-3 recipeParameters">
+                <div class="my-3">
+                    {{ form_row(form.category) }}
+                </div>
+
+                <div class="my-3">
+                    {{ form_row(form.type) }}
+                </div>
+                <div class="d-flex recipeTemperature my-3">
+                    <i class="fas fa-temperature-high me-2 ps-1"></i>
+                    {{ form_row(form.cookingTime) }}
+                    <p class="mb-0 pe-1">min</p>
+                </div>
+            </div>
+
+            <div class="mb-1 mt-2 border border-1 border-primary rounded"></div>
+            <h3>INGREDIENTS :</h3>
+            {% for ingredient in form.recipeIngredient %}
+                <div class="my-3">
+                    {{ form_widget(ingredient.ingredient) }}
+                    {{ form_widget(ingredient.quantity) }}
+{#                        afficher l'unité de l'ingrédient#}
+                </div>
+            {% endfor %}
+
+            <div class="mb-1 mt-4 border border-1 border-primary rounded"></div>
+            <div class="d-flex align-items-center">
+                <h3>ETAPES :</h3>
+                <div class="my-3 ms-auto">
+                    {{ form_row(form.cookingTemperature) }}
+                </div>
+            </div>
+
+
+            {% for step in form.steps %}
+                <h2 class="text-primary mb-1">{{ loop.index }}</h2>
+                <div class="mb-3 flex-column">
+                    {{ form_widget(step.comment) }}
+                </div>
+            {% endfor %}
+
+            <button class="btn btn-secondary mb-3">
+                Ajouter une étape
+            </button>
+
+            <div class="d-flex justify-content-center">
+                <button type="submit" class="btn btn-primary my-3 d-flex align-items-center">
+                    <i class="fa-solid fa-save fs-5 me-2"></i>
+                    Enregistrer
+                </button>
+            </div>
+
+            <div hidden>
+                {{ form_rest(form) }}
+            </div>
+            {{ form_errors(form) }}
+
+            {{ form_end(form) }}
         </div>
     </div>
-{# 
-    {{ form_start(form)}}
-        {{ form_row(form.title) }} #}
-        {{ form_row(form.save) }}
-    {{ form_end(form, {'render_rest': false}) }} 
 
+
+{% endblock body %}
+
+{% block stylesheets %}
+    {{ encore_entry_link_tags('form-recipe') }}
 {% endblock %}
+{% block javascripts %}{% endblock %}

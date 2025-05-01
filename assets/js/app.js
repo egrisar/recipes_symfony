@@ -1,9 +1,8 @@
 // Importation de Bootstrap (CSS et JavaScript)
 import 'bootstrap';
 import 'bootstrap/dist/css/bootstrap.min.css'; 
-import './styles/global.css';
-import './styles/custom.scss';
-import './styles/base.scss';
+import '../styles/custom.scss';
+import '../styles/base.scss';
 
 
 
@@ -15,7 +14,7 @@ import { definitionsFromContext } from 'stimulus/webpack-helpers';
 const application = Application.start();
 
 // Chargement des contrôleurs Stimulus depuis le répertoire 'controllers'
-const context = require.context('./controllers', true, /.js$/);
+const context = require.context('../controllers', true, /.js$/);
 application.load(definitionsFromContext(context));
 
 // Ajout de ton propre code JavaScript ici, si nécessaire

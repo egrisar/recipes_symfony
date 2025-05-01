@@ -1,0 +1,48 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{% endblock %}
+
+{% block body %}
+    <div class="container justify-content-center mt-5 containerRecipe">
+
+        <div class="d-flex align-items-center">
+            <div class="col-10 d-flex justify-content-end">
+                {% include 'recipe/filters.html.twig' %}
+            </div>
+            <div class="col-2 d-flex justify-content-center align-items-center">
+                <a
+                        class="btn border-secondary border-2 py-2 px-3"
+                        href="{{ path("recipe_new") }}"
+                        title="Ajouter une recette"
+                >
+                    <i class="fa-solid fa-plus text-secondary"></i>
+                </a>
+            </div>
+        </div>
+
+        <div class="row row-cols-1 row-cols-md-3 g-5 mt-0">
+            {% for recipe in recipes %}
+                <div class="col">
+                    <a
+                        href="{{ path("recipe_show", {'id': recipe.id}) }}"
+                        class="text-decoration-none"
+                        title="Consulter la recette"
+                    >
+                        <div class="card mx-auto h-100 bg-white cardRecipe">
+                            <img src="{{ asset('build/images/test.jpg') }}" alt="test">
+                            <p class="titleRecipe">{{ recipe.title }}</p>
+                        </div>
+                    </a>
+                </div>
+
+            {% endfor %}
+        </div>
+
+    </div>
+{% endblock %}
+
+
+{% block stylesheets %}
+    {{ encore_entry_link_tags('index-recipe') }}
+{% endblock %}
+{% block javascripts %}{% endblock %}

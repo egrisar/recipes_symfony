@@ -4,6 +4,14 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>{% block title %}Mon site{% endblock %}</title>
+        <link rel="stylesheet" href="{{ asset('build/app.css') }}">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+        {{ encore_entry_link_tags('base') }}
+        {{ encore_entry_link_tags('custom') }}
+
+        {% block stylesheets %}{% endblock %}
+        {% block javascripts %}{% endblock %}
     </head>
     <body>
         <header>
@@ -39,8 +47,4 @@
             <p>&copy; 2025 - Mon site</p>
         </footer>
     </body>
-    {{ encore_entry_link_tags('base') }} 
-    {{ encore_entry_link_tags('global') }}   
-    {{ encore_entry_link_tags('custom') }} 
-
 </html>

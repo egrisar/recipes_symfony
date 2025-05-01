@@ -1,3 +1,7 @@
+@import "custom";
+@import "~bootstrap/scss/bootstrap";
+
+
 #nav_nav {
     background-color: #F3F3F3;
 }
@@ -13,4 +17,15 @@
 
 header {
     background-color: #F3F3F3;
+}
+
+i {
+
+}
+
+.btn {
+    &.btn-primary, &.btn-primary:hover {
+        color : white;
+    }
+
 }

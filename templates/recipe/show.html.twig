@@ -1,0 +1,64 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{% endblock %}
+
+{% block body %}
+
+
+<div class="container justify-content-center">
+    <div class="col-7 bg-white rounded mx-auto px-4 py-2">
+
+        <div class="my-4 text-center fs-4 fw-bold">
+            {{ recipe.title }}
+        </div>
+
+        <div class="d-flex gap-3 recipeParameters">
+            <div class="my-3">
+                {{ recipe.category.label }}
+            </div>
+
+            <div class="my-3">
+                {{ recipe.type.label }}
+            </div>
+            <div class="d-flex recipeTemperature my-3">
+                <i class="fas fa-temperature-high me-2 ps-1"></i>
+                {{ recipe.cookingTime }}
+                <p class="mb-0 pe-1">min</p>
+            </div>
+        </div>
+
+        <div class="mb-1 mt-2 border border-1 border-primary rounded"></div>
+        <h3>INGREDIENTS :</h3>
+        {% for ingredient in recipe.recipeIngredient %}
+            <div class="my-3">
+                {{ ingredient.ingredient.label }}
+                {{ ingredient.quantity }}
+                {{ ingredient.ingredient.unit.label }}
+            </div>
+        {% endfor %}
+
+        <div class="mb-1 mt-4 border border-1 border-primary rounded"></div>
+        <div class="d-flex align-items-center">
+            <h3>ETAPES :</h3>
+            <div class="my-3 ms-auto">
+                {{ recipe.cookingTemperature ?? "" }}
+            </div>
+        </div>
+
+
+        {% for step in recipe.steps %}
+            <h2 class="text-primary mb-1">{{ loop.index }}</h2>
+            <div class="mb-3 flex-column">
+                {{ step.comment }}
+            </div>
+        {% endfor %}
+
+    </div>
+</div>
+
+{% endblock %}
+
+{% block stylesheets %}
+    {{ encore_entry_link_tags('form-recipe') }}
+{% endblock %}
+{% block javascripts %}{% endblock %}

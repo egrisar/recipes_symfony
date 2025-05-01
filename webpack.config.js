@@ -6,12 +6,13 @@ Encore
     .setPublicPath('/build')
 
     // Ajoute l'entrée JavaScript (fichier app.js)
-    .addEntry('app', './assets/app.js')
+    .addEntry('app', './assets/js/app.js')
 
     // Ajouter un fichier CSS principal
-    .addStyleEntry('global', './assets/styles/global.css')
     .addStyleEntry('custom', './assets/styles/custom.scss')
     .addStyleEntry('base',   './assets/styles/base.scss')
+    .addStyleEntry('form-recipe',   './assets/styles/form.scss')
+    .addStyleEntry('index-recipe',   './assets/styles/index.scss')
 
     // Activer le support des fichiers CSS et SCSS
     .enableSassLoader()
@@ -25,6 +26,11 @@ Encore
 
 
     // Autres configurations...
+
+    .copyFiles({
+        from: './assets/images',
+        to: 'images/[path][name].[hash:8].[ext]',
+    })
 ;
 
 module.exports = Encore.getWebpackConfig();

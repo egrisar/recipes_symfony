@@ -3,6 +3,8 @@
 namespace App\Entity;
 
 use App\Repository\RecipeRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use phpDocumentor\Reflection\Types\Boolean;
 
@@ -17,9 +19,43 @@ class Recipe
     #[ORM\Column(length: 255)]
     private ?string $title = null;
 
-
     #[ORM\Column(type: "boolean")]
     private bool $favoris = false;
+
+    #[ORM\Column(type: 'integer', nullable: true)]
+    private int $cookingTime;
+
+    #[ORM\Column(type: 'integer', nullable: true)]
+    private int $cookingTemperature;
+
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $pathImage = null;
+
+    #[ORM\ManyToOne(inversedBy: 'recipes')]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?Type $type = null;
+
+    /**
+     * @var Collection<int, Steps>
+     */
+    #[ORM\OneToMany(targetEntity: Steps::class, mappedBy: 'recipe', cascade: ['persist', 'remove'])]
+    private Collection $steps;
+
+    #[ORM\ManyToOne(inversedBy: 'recipes')]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?Category $category = null;
+
+    /**
+     * @var Collection<int, RecipeIngredient>
+     */
+    #[ORM\OneToMany(targetEntity: RecipeIngredient::class, mappedBy: 'recipe', cascade: ['persist', 'remove'])]
+    private Collection $recipeIngredient;
+
+    public function __construct()
+    {
+        $this->steps = new ArrayCollection();
+        $this->recipeIngredient = new ArrayCollection();
+    }
 
     public function getId(): ?int
     {
@@ -38,14 +74,134 @@ class Recipe
         return $this;
     }
 
-    public function getFavoris() : ?bool 
+    public function getFavoris() : ?bool
     {
         return $this->favoris; 
     }
 
-    public function setFavoris(bool $favoris): self {
-
+    public function setFavoris(bool $favoris): static
+    {
         $this->favoris = $favoris;
+
+        return $this;
+    }
+
+    public function getCookingTime(): int
+    {
+        return $this->cookingTime;
+    }
+
+    public function setCookingTime(int $cookingTime): static
+    {
+        $this->cookingTime = $cookingTime;
+
+        return $this;
+    }
+
+    public function getCookingTemperature(): int
+    {
+        return $this->cookingTemperature;
+    }
+
+    public function setCookingTemperature(int $cookingTemperature): static
+    {
+        $this->cookingTemperature = $cookingTemperature;
+
+        return $this;
+    }
+
+    public function getPathImage(): ?string
+    {
+        return $this->pathImage;
+    }
+
+    public function setPathImage(?string $pathImage): static
+    {
+        $this->pathImage = $pathImage;
+
+        return $this;
+    }
+
+    public function getType(): ?Type
+    {
+        return $this->type;
+    }
+
+    public function setType(?Type $type): static
+    {
+        $this->type = $type;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Steps>
+     */
+    public function getSteps(): Collection
+    {
+        return $this->steps;
+    }
+
+    public function addStep(Steps $step): static
+    {
+        if (!$this->steps->contains($step)) {
+            $this->steps->add($step);
+            $step->setRecipe($this);
+        }
+
+        return $this;
+    }
+
+    public function removeStep(Steps $step): static
+    {
+        if ($this->steps->removeElement($step)) {
+            // set the owning side to null (unless already changed)
+            if ($step->getRecipe() === $this) {
+                $step->setRecipe(null);
+            }
+        }
+
+        return $this;
+    }
+
+    public function getCategory(): ?Category
+    {
+        return $this->category;
+    }
+
+    public function setCategory(?Category $category): static
+    {
+        $this->category = $category;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, RecipeIngredient>
+     */
+    public function getRecipeIngredient(): Collection
+    {
+        return $this->recipeIngredient;
+    }
+
+    public function addRecipeIngredient(RecipeIngredient $recipeIngredient): static
+    {
+        if (!$this->recipeIngredient->contains($recipeIngredient)) {
+            $this->recipeIngredient->add($recipeIngredient);
+            $recipeIngredient->setRecipe($this);
+        }
+
+        return $this;
+    }
+
+    public function removeRecipeIngredient(RecipeIngredient $recipeIngredient): static
+    {
+        if ($this->recipeIngredient->removeElement($recipeIngredient)) {
+            // set the owning side to null (unless already changed)
+            if ($recipeIngredient->getRecipe() === $this) {
+                $recipeIngredient->setRecipe(null);
+            }
+        }
 
         return $this;
     }
