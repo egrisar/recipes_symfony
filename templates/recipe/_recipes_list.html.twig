@@ -1,0 +1,23 @@
+<div class="row row-cols-1 row-cols-md-3 g-5 mt-0">
+    {% if recipes %}
+        {% for recipe in recipes %}
+            <div class="col">
+                <a
+                        href="{{ path("recipe_show", {'id': recipe.id}) }}"
+                        class="text-decoration-none"
+                        title="Consulter la recette"
+                >
+                    <div class="card mx-auto h-100 bg-white cardRecipe">
+                        <img src="{{ asset('build/images/test.jpg') }}" alt="test">
+                        <p class="titleRecipe">{{ recipe.title }}</p>
+                    </div>
+                </a>
+            </div>
+        {% endfor %}
+    {% else %}
+        <div class="justify-content-center">
+            <p>Aucune recette</p>
+        </div>
+    {% endif %}
+</div>
+
