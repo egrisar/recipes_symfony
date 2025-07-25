@@ -29,25 +29,30 @@ class RecipeSearchType extends AbstractType
                 'attr' => [
                     'class' => 'form-control',
                     'placeholder' => 'Recherche une recette...',
-                ]
+                ],
+                'required' => false,
             ])
             ->add('typeRecipe', EntityType::class, [
                 'class' => Type::class,
                 'choice_label' => 'label',
                 'choice_value' => 'id',
                 'label' => false,
+                'required' => false,
                 'attr' => [
                     'class' => 'form-control',
-                ]
+                ],
+                'placeholder' => 'Type',
             ])
             ->add('categoryRecipe', EntityType::class, [
                 'class' => Category::class,
                 'choice_label' => 'label',
                 'choice_value' => 'id',
                 'label' => false,
+                'required' => false,
                 'attr' => [
                     'class' => 'form-control',
-                ]
+                ],
+                'placeholder' => 'Catégorie',
             ]);
 
     }

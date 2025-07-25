@@ -7,12 +7,17 @@ Encore
 
     // Ajoute l'entrée JavaScript (fichier app.js)
     .addEntry('app', './assets/js/app.js')
+    .addEntry('search-recipe', './assets/js/search.js')
+    .addEntry('show-recipe', './assets/js/show.js')
+    .addEntry('form-recipe', './assets/js/form.js')
 
     // Ajouter un fichier CSS principal
     .addStyleEntry('custom', './assets/styles/custom.scss')
     .addStyleEntry('base',   './assets/styles/base.scss')
-    .addStyleEntry('form-recipe',   './assets/styles/form.scss')
+    .addStyleEntry('form',   './assets/styles/form.scss')
     .addStyleEntry('index-recipe',   './assets/styles/index.scss')
+    .addStyleEntry('show',   './assets/styles/show.scss')
+    .addStyleEntry('login',   './assets/styles/login.scss')
 
     // Activer le support des fichiers CSS et SCSS
     .enableSassLoader()

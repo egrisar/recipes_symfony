@@ -23,7 +23,7 @@ class Recipe
     private bool $favoris = false;
 
     #[ORM\Column(type: 'integer', nullable: true)]
-    private int $cookingTime;
+    private ?int $cookingTime = null;
 
     #[ORM\Column(type: 'integer', nullable: true)]
     private int $cookingTemperature;
@@ -50,6 +50,10 @@ class Recipe
      */
     #[ORM\OneToMany(targetEntity: RecipeIngredient::class, mappedBy: 'recipe', cascade: ['persist', 'remove'])]
     private Collection $recipeIngredient;
+
+    #[ORM\ManyToOne(inversedBy: 'recipes')]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?User $owner = null;
 
     public function __construct()
     {
@@ -202,6 +206,18 @@ class Recipe
                 $recipeIngredient->setRecipe(null);
             }
         }
+
+        return $this;
+    }
+
+    public function getOwner(): ?User
+    {
+        return $this->owner;
+    }
+
+    public function setOwner(?User $owner): static
+    {
+        $this->owner = $owner;
 
         return $this;
     }

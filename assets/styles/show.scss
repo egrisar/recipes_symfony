@@ -1,6 +1,11 @@
 @use "custom" as *;
 
 
-.btnFavoris:focus {
-    border : none;
-  }
+.btn:focus {
+  border-color: transparent !important;
+}
+
+.btn {
+  color : #6E5F59  ;
+}
+

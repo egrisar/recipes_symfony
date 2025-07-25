@@ -3,22 +3,35 @@
 namespace App\DataFixtures;
 
 use App\Entity\Category;
+use App\Entity\User;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\Persistence\ObjectManager;
+use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 
-class CategoryFixtures extends Fixture
+class UserFixtures extends Fixture
 {
-    public function __construct(private readonly EntityManagerInterface $entityManager)
+    public function __construct(
+        private readonly EntityManagerInterface $entityManager,
+        private readonly UserPasswordHasherInterface $userPasswordHasher
+    )
     {
     }
 
     public function load(ObjectManager $manager): void
     {
         foreach ($this->getData() as $element){
-            $category = new Category();
-            $category->setLabel($element['label']);
-            $this->entityManager->persist($category);
+            $user = new User();
+            $user
+                ->setEmail($element['email'])
+                ->setRoles($element['role'])
+                ->setFirstName($element['firstName'])
+                ->setLastName($element['lastName']);
+
+            $hashedPassword = $this->userPasswordHasher->hashPassword($user, $element['password']);
+            $user->setPassword($hashedPassword);
+
+            $this->entityManager->persist($user);
         }
 
         $manager->flush();
@@ -28,10 +41,18 @@ class CategoryFixtures extends Fixture
     {
         return [
             [
-                "label" => "Sucrée"
+                "email" => "admin@exemple.com",
+                "password" => "adminpassword",
+                'firstName' => 'Admin',
+                'lastName' => 'Exemple',
+                "role" => ['ROLE_ADMIN']
             ],
             [
-                "label" => "Salée"
+                "email" => "user@exemple.com",
+                "password" => "userpassword",
+                'firstName' => 'User',
+                'lastName' => 'Exemple',
+                "role" => ['ROLE_USER']
             ]
         ];
     }

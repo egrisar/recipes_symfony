@@ -1,6 +1,15 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}{% endblock %}
+{% block title %}
+
+    {% if app.request.attributes.get('_route') == 'recipe_search_favoris' %}
+        Mes favoris
+    {% else %}
+        Mes recettes
+    {% endif %}
+
+
+{% endblock %}
 
 {% block body %}
     <div class="container justify-content-center mt-5 containerRecipe">
@@ -19,23 +28,8 @@
                 </a>
             </div>
         </div>
-
-        <div class="row row-cols-1 row-cols-md-3 g-5 mt-0">
-            {% for recipe in recipes %}
-                <div class="col">
-                    <a
-                        href="{{ path("recipe_show", {'id': recipe.id}) }}"
-                        class="text-decoration-none"
-                        title="Consulter la recette"
-                    >
-                        <div class="card mx-auto h-100 bg-white cardRecipe">
-                            <img src="{{ asset('build/images/test.jpg') }}" alt="test">
-                            <p class="titleRecipe">{{ recipe.title }}</p>
-                        </div>
-                    </a>
-                </div>
-
-            {% endfor %}
+        <div class="recipe-result">
+            {% include 'recipe/_recipes_list.html.twig' with { recipes: recipes } %}
         </div>
 
     </div>
@@ -45,4 +39,7 @@
 {% block stylesheets %}
     {{ encore_entry_link_tags('index-recipe') }}
 {% endblock %}
-{% block javascripts %}{% endblock %}
+{% block javascripts %}
+    {{ parent() }}
+    {{ encore_entry_script_tags('search-recipe') }}
+{% endblock %}

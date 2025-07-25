@@ -14,6 +14,12 @@
             <div class="my-3 ">
                 {{ form_row(form.image) }}
             </div>
+{#            <div style="width: 385px; height: 251px; overflow: hidden;">#}
+{#                <img id="previewImage" style="max-width: 100%; display: block;" />#}
+{#            </div>#}
+{#            <canvas id="croppedCanvas" width="385" height="251" style="display:none;"></canvas>#}
+{#            <input type="hidden" id="croppedImageData" name="recipe[croppedImageData]" />#}
+
 
             <div class="d-flex gap-3 recipeParameters">
                 <div class="my-3">
@@ -80,6 +86,8 @@
 {% endblock body %}
 
 {% block stylesheets %}
-    {{ encore_entry_link_tags('form-recipe') }}
+    {{ encore_entry_link_tags('form') }}
 {% endblock %}
-{% block javascripts %}{% endblock %}
+{% block javascripts %}
+    {{ encore_entry_script_tags('form-recipe') }}
+{% endblock %}

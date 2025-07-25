@@ -8,7 +8,11 @@
                         title="Consulter la recette"
                 >
                     <div class="card mx-auto h-100 bg-white cardRecipe">
-                        <img src="{{ asset('build/images/test.jpg') }}" alt="test">
+                        <img src="{% if recipe.pathImage %}
+                                        {{ asset('uploads/' ~ recipe.pathImage) }}
+                                    {% else %}
+                                        {{ asset('build/images/test.jpg') }}
+                                    {% endif %}" alt="Image de la recette">
                         <p class="titleRecipe">{{ recipe.title }}</p>
                     </div>
                 </a>

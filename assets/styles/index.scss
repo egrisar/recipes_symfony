@@ -22,3 +22,15 @@ img {
   margin : 18px 12px;
   color : $secondary;
 }
+
+.recipeSearch {
+  select, input {
+    background-color: white;
+  }
+
+  select {
+    width: 100%;
+  }
+}
+
+

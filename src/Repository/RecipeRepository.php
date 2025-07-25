@@ -3,10 +3,13 @@
 namespace App\Repository;
 
 use App\Entity\Recipe;
+use App\Entity\RecipeSearch;
 use App\Entity\Type;
+use App\Entity\User;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\Persistence\ManagerRegistry;
+use phpDocumentor\Reflection\Types\Boolean;
 
 /**
  * @extends ServiceEntityRepository<Recipe>
@@ -18,8 +21,33 @@ class RecipeRepository extends ServiceEntityRepository
         parent::__construct($registry, Recipe::class);
     }
 
-    public function findByFilters(?string $title, ?string $type, ?string $cateogries): array
+    public function findBySearch(RecipeSearch $search, bool $favoris, User $owner): array
     {
-        return $this->findBy([]);
+
+        $qb = $this->createQueryBuilder('r')
+            -> andWhere('r.owner = :owner')
+            ->setParameter('owner', $owner);
+
+        if ($favoris) {
+            $qb->andWhere('r.favoris = :favoris')
+            ->setParameter('favoris', true);
+        }
+
+        if ($search->getTitleRecipe()){
+            $qb->andWhere('r.title LIKE :title')
+                ->setParameter('title', '%'.$search->getTitleRecipe().'%');
+        }
+
+        if ($search->getCategoryRecipe()){
+            $qb->andWhere('r.category = :category')
+                ->setParameter('category', $search->getCategoryRecipe());
+        }
+
+        if ($search->getTypeRecipe()){
+            $qb->andWhere('r.type = :type')
+                ->setParameter('type', $search->getTypeRecipe());
+        }
+
+        return $qb->getQuery()->getResult();
     }
 }

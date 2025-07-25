@@ -7,12 +7,14 @@ use App\Entity\Recipe;
 use App\Entity\RecipeIngredient;
 use App\Entity\RecipeSearch;
 use App\Entity\Steps;
+use App\Entity\User;
 use App\Form\RecipeSearchType;
 use App\Form\RecipeType;
 use App\Repository\RecipeRepository;
 use Doctrine\Migrations\Configuration\Exception\FileNotFound;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\HttpFoundation\File\Exception\FileException;
+use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
@@ -23,54 +25,52 @@ use Symfony\Component\String\Slugger\SluggerInterface;
 class RecipeController extends AbstractController
 {
     public function __construct(
-//        private readonly EntityManagerInterface $entityManager,
-        private readonly RequestStack $session,
+        private readonly EntityManagerInterface $entityManager,
     ) {
     }
 
-
+    /**
+     * @throws \Exception
+     */
+    #[Route('/recipe/favoris/ajax', name: 'recipe_search_ajax_favoris')]
+    #[Route('/recipe/favoris', name: 'recipe_search_favoris')]
+    #[Route('/recipe/ajax', name: 'recipe_search_ajax')]
     #[Route('/recipe', name: 'recipe_search')]
-    public function index(
-        RecipeRepository $recipeRepository,
+    public function search(
         Request $request,
+        RecipeRepository $recipeRepository,
     ): Response
     {
         $search = new RecipeSearch();
-        $form = $this->createForm(
-            RecipeSearchType::class,
-            $search,
-        [
+
+        $form = $this->createForm(RecipeSearchType::class, $search, [
             'method' => 'GET',
         ]);
 
         $form->handleRequest($request);
-        $this->session->getSession()->set('recipe', $search);
 
-        $recipes = $recipeRepository->findAll();
+        $isFavoris = str_contains($request->get('_route'), 'favoris');
+        $isAjax = str_contains($request->get('_route'), 'ajax');
+        $user = $this->getUser();
+
+        if (!$user instanceof User){
+            throw new \Exception('Utilisateur inconnu');
+        }
+
+        $recipes = $recipeRepository->findBySearch($search, $isFavoris, $user);
+
+        if ($isAjax) {
+            return $this->render('recipe/_recipes_list.html.twig', [
+                'recipes' => $recipes,
+            ]);
+        }
 
         return $this->render('recipe/index.html.twig', [
             'recipes' => $recipes,
             'form' => $form->createView(),
         ]);
-    }    
-    
-    #[Route('/recipe/ajax', name: 'recipe_search_ajax')]
-    public function searchAjax(
-        Request $request,
-        RecipeRepository $recipeRepository,
-    ): Response
-    {
-        $titleRecipe = $request->query->get('titleRecipe');
-        $typeRecipe = $request->query->get('typeRecipe');
-        $categoryRecipe = $request->query->get('categoryRecipe');
-
-        $recipes = $recipeRepository->findByFilters($titleRecipe, $typeRecipe, $categoryRecipe);
-
-        return $this->render('recipe/index.html.twig', [
-            'recipes' => $recipes,
-        ]);
     }
-    
+
     #[Route('/recipe/new', name: 'recipe_new')]
     public function new(Request $request, EntityManagerInterface $entityManager, SluggerInterface $slugger): Response
     {
@@ -88,6 +88,8 @@ class RecipeController extends AbstractController
         $form->handleRequest($request);
         
         if ($form->isSubmitted() && $form->isValid()) {
+            $recipe->setOwner($this->getUser());
+
             $imageFile = $form->get('image')->getData();
             if ($imageFile) {
                 $originalFilename = pathinfo($imageFile->getClientOriginalName(), PATHINFO_FILENAME);
@@ -105,6 +107,19 @@ class RecipeController extends AbstractController
                 $recipe->setPathImage($newFilename);
             }
 
+//            $data = $request->request->get('croppedImageData');
+//
+//            if ($data) {
+//                // Extraction du base64
+//                [$meta, $content] = explode(',', $data);
+//                $imageData = base64_decode($content);
+//                $filename = uniqid() . '.jpg';
+//
+//                file_put_contents($this->getParameter('images_directory') . '/' . $filename, $imageData);
+//
+//                // Stocker ce nom dans ton entité Recipe
+//                $recipe->setPathImage($filename);
+//            }
 
             $entityManager->persist($recipe);
             $entityManager->flush();
@@ -120,34 +135,29 @@ class RecipeController extends AbstractController
     }
 
     #[Route('/recipe/{id}/edit', name: 'recipe_edit')]
-    public function edit(Request $request, EntityManagerInterface $entityManager, int $id): Response
+    public function edit(
+        Request $request,
+        Recipe $recipe,
+        EntityManagerInterface $entityManager
+    ): Response
     {
-        $recipe = new Recipe;
         $form = $this->createForm(RecipeType::class, $recipe);
 
         $form->handleRequest($request);
         
         if ($form->isSubmitted() && $form->isValid()) {
             $entityManager->persist($recipe);
-            $entityManager->flush;
+            $entityManager->flush();
 
             $this->addFlash('success', 'La recette a été ajoutée avec succès !');
 
-            return $this->redirectToRoute('recipe_show', ['id' => $id]);
+            return $this->redirectToRoute('recipe_show', ['id' => $recipe->getId()]);
         }
 
         return $this->render('recipe/form.html.twig', [
             'form' => $form->createView(),
         ]);
     }
-
-    #[Route('/recipe/favoris', name: 'recipe_favoris')]
-    public function favoris(): Response
-    {
-        return $this->render('recipe/favoris.html.twig', [
-        ]);
-    
-    } 
     
     #[Route('/recipe/{id}/show', name: 'recipe_show')]
     public function show(
@@ -158,7 +168,16 @@ class RecipeController extends AbstractController
             'recipe' => $recipe,
         ]);
     
-    }    
+    }
 
+    #[Route('/recipe/{id}/favoris', name: 'recipe_favoris')]
+    public function favoris(
+        Recipe $recipe,
+    ): JsonResponse
+    {
+        $recipe->setFavoris(!$recipe->getFavoris());
+        $this->entityManager->flush();
 
+        return new JsonResponse(['success' => true]);
+    }
 }

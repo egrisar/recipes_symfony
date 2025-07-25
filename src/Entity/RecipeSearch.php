@@ -10,57 +10,66 @@ use phpDocumentor\Reflection\Types\Boolean;
 
 class RecipeSearch
 {
-    private string $titleRecipe;
+    private ?string $titleRecipe = null;
 
-    private string $typeRecipe;
-    private string $categoryRecipe;
+    private ?Type $typeRecipe = null;
+    private ?Category $categoryRecipe = null;
 
     /**
-     * @return string
+     * @return string|null
      */
-    public function getTitleRecipe(): string
+    public function getTitleRecipe(): ?string
     {
         return $this->titleRecipe;
     }
 
     /**
-     * @param string $titleRecipe
+     * @param string|null $titleRecipe
+     * @return RecipeSearch
      */
-    public function setTitleRecipe(string $titleRecipe): void
+    public function setTitleRecipe(?string $titleRecipe): self
     {
         $this->titleRecipe = $titleRecipe;
+
+        return $this;
     }
 
     /**
-     * @return string
+     * @return Type|null
      */
-    public function getTypeRecipe(): string
+    public function getTypeRecipe(): ?Type
     {
         return $this->typeRecipe;
     }
 
     /**
-     * @param string $typeRecipe
+     * @param Type|null $typeRecipe
+     * @return RecipeSearch
      */
-    public function setTypeRecipe(string $typeRecipe): void
+    public function setTypeRecipe(?Type $typeRecipe): self
     {
         $this->typeRecipe = $typeRecipe;
+
+        return $this;
     }
 
     /**
-     * @return string
+     * @return Category|null
      */
-    public function getCategoryRecipe(): string
+    public function getCategoryRecipe(): ?Category
     {
         return $this->categoryRecipe;
     }
 
     /**
-     * @param string $categoryRecipe
+     * @param Category|null $categoryRecipe
+     * @return RecipeSearch
      */
-    public function setCategoryRecipe(string $categoryRecipe): void
+    public function setCategoryRecipe(?Category $categoryRecipe): self
     {
         $this->categoryRecipe = $categoryRecipe;
+
+        return $this;
     }
 
 }
