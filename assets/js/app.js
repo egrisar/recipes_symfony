@@ -5,7 +5,6 @@ import '../styles/custom.scss';
 import '../styles/base.scss';
 
 
-
 // Importation de Stimulus et de son application
 import { Application } from 'stimulus';
 import { definitionsFromContext } from 'stimulus/webpack-helpers';
@@ -17,5 +16,3 @@ const application = Application.start();
 const context = require.context('../controllers', true, /.js$/);
 application.load(definitionsFromContext(context));
 
-// Ajout de ton propre code JavaScript ici, si nécessaire
-console.log('Hello, Symfony with Stimulus and Bootstrap!');

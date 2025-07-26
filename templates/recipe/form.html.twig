@@ -21,30 +21,40 @@
 {#            <input type="hidden" id="croppedImageData" name="recipe[croppedImageData]" />#}
 
 
-            <div class="d-flex gap-3 recipeParameters">
-                <div class="my-3">
+            <div class="gap-3 recipeParameters row" title="Catégorie de la recette">
+                <div class="my-3 col-3">
                     {{ form_row(form.category) }}
                 </div>
 
-                <div class="my-3">
+                <div class="my-3 col-3" title="Type de recette">
                     {{ form_row(form.type) }}
                 </div>
-                <div class="d-flex recipeTemperature my-3">
-                    <i class="fas fa-temperature-high me-2 ps-1"></i>
-                    {{ form_row(form.cookingTime) }}
-                    <p class="mb-0 pe-1">min</p>
+                <div class="my-3 col-3">
+                    <div
+                            class="recipeTemperature d-flex justify-content-between align-items-center gap-1"
+                            title="Temps de cuisson"
+                    >
+                        <i class="fa-regular fa-hourglass-half ps-3"></i>
+                        {{ form_row(form.cookingTime) }}
+                        <p class="mb-0 pe-3">min</p>
+                    </div>
                 </div>
             </div>
 
-            <div class="mb-1 mt-2 border border-1 border-primary rounded"></div>
+            <div class="mb-3 mt-2 border border-1 border-primary rounded"></div>
             <h3>INGREDIENTS :</h3>
-            {% for ingredient in form.recipeIngredient %}
-                <div class="my-3">
-                    {{ form_widget(ingredient.ingredient) }}
-                    {{ form_widget(ingredient.quantity) }}
-{#                        afficher l'unité de l'ingrédient#}
-                </div>
-            {% endfor %}
+            <div class="row">
+                {% for ingredient in form.recipeIngredient %}
+                    <div class="col-6 gap-2 d-flex align-items-center my-3">
+                        {{ form_widget(ingredient.ingredient) }}
+                        {{ form_widget(ingredient.quantity) }}
+                    </div>
+                {% endfor %}
+
+            </div>
+            <button class="btn btn-secondary my-3">
+                + ingrédient
+            </button>
 
             <div class="mb-1 mt-4 border border-1 border-primary rounded"></div>
             <div class="d-flex align-items-center">
@@ -87,7 +97,9 @@
 
 {% block stylesheets %}
     {{ encore_entry_link_tags('form') }}
+    {{ encore_entry_link_tags('select2-asset') }}
 {% endblock %}
 {% block javascripts %}
     {{ encore_entry_script_tags('form-recipe') }}
+    {{ encore_entry_script_tags('select2') }}
 {% endblock %}

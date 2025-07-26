@@ -1,0 +1,25 @@
+@use "custom" as *;
+
+
+.select2-container--default .select2-selection--single {
+  height: 40px;
+  padding: 5px 12px;
+  font-weight: 500;
+  display: flex;
+
+}
+
+.select2-container--default .select2-selection--single .select2-selection__rendered, .select2-results__options {
+  line-height: 30px;
+  text-align: center;
+  width: 100%;
+}
+
+
+.select2-container--default .select2-selection--single .select2-selection__arrow {
+  height: 40px;
+  right: 10px;
+  display: flex;
+  align-items: center;
+}
+

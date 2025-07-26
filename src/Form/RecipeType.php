@@ -50,19 +50,26 @@ class RecipeType extends AbstractType
                 'label' => false,
                 'class' => Category::class,
                 'choice_label' => 'label',
+                'attr' => [
+                    'class' => 'S2Simple',
+                ]
             ])
             ->add('type', EntityType::class, [
                 'label' => false,
                 'class' => Type::class,
                 'choice_label' => 'label',
+                'attr' => [
+                    'class' => 'S2Simple',
+                ]
             ])
             ->add('cookingTime', IntegerType::class, [
                 'label' => false,
                 'attr' => [
                     'min' => 0,
-                    'placeholder' => "xx"
+                    'placeholder' => "...",
                 ],
                 'required' => false,
+
             ])
 
             ->add('cookingTemperature', IntegerType::class, [

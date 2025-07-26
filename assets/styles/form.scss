@@ -15,27 +15,26 @@ i {
 }
 .recipeParameters {
 
-  select, .recipeTemperature {
-    text-align: center;
-    background-color: var(--bs-primary);
-    border-radius: 30px;
-    border: none;
-    color: white;
+  .recipeTemperature {
+    width : 80%;
+    height : 40px;
     font-weight: 500;
-    padding : 5px 10px 5px 10px;
+    border: 1px solid #aaa ;
+    text-align: center;
+    border-radius: 4px;
+    color : #444;
+
+    input {
+      border: none;
+      background-color: transparent;
+      text-align: end;
+      padding-right: 3px;
+    }
+
+
   }
 
-  input {
-    width: 25px;
-    border: none;
-    background-color: transparent;
-    color: white;
-    padding : 0;
-  }
 
-  input::placeholder {
-    color : #e1caca;
-  }
 
   select:focus, input:focus {
     outline: none;

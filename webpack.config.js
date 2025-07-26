@@ -10,6 +10,7 @@ Encore
     .addEntry('search-recipe', './assets/js/search.js')
     .addEntry('show-recipe', './assets/js/show.js')
     .addEntry('form-recipe', './assets/js/form.js')
+    .addEntry('select2', './assets/js/select2.js')
 
     // Ajouter un fichier CSS principal
     .addStyleEntry('custom', './assets/styles/custom.scss')
@@ -18,6 +19,7 @@ Encore
     .addStyleEntry('index-recipe',   './assets/styles/index.scss')
     .addStyleEntry('show',   './assets/styles/show.scss')
     .addStyleEntry('login',   './assets/styles/login.scss')
+    .addStyleEntry('select2-asset',   './assets/styles/select2.scss')
 
     // Activer le support des fichiers CSS et SCSS
     .enableSassLoader()

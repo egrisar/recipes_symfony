@@ -14,8 +14,8 @@ class RecipeIngredient
     #[ORM\Column]
     private ?int $id = null;
 
-    #[ORM\Column(type: Types::DECIMAL, precision: 6,scale: 2)]
-    private ?string $quantity = null;
+    #[ORM\Column(type: Types::FLOAT, nullable: true)]
+    private ?float $quantity = null;
 
     #[ORM\ManyToOne(inversedBy: 'recipeIngredients')]
     #[ORM\JoinColumn(nullable: false)]
@@ -29,12 +29,12 @@ class RecipeIngredient
         return $this->id;
     }
 
-    public function getQuantity(): ?string
+    public function getQuantity(): ?float
     {
         return $this->quantity;
     }
 
-    public function setQuantity(string $quantity): static
+    public function setQuantity(?float $quantity): self
     {
         $this->quantity = $quantity;
 

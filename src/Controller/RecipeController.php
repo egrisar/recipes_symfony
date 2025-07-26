@@ -71,6 +71,17 @@ class RecipeController extends AbstractController
         ]);
     }
 
+    public function cleanRecipeIngredient(Recipe $recipe): void
+    {
+        foreach ($recipe->getRecipeIngredient() as $recipeIngredient) {
+            dump($recipeIngredient->getIngredient());
+            dump($recipeIngredient->getQuantity());
+            if ($recipeIngredient->getIngredient() === null || $recipeIngredient->getQuantity() === null) {
+                $recipe->removeRecipeIngredient($recipeIngredient);
+            }
+        }
+    }
+
     #[Route('/recipe/new', name: 'recipe_new')]
     public function new(Request $request, EntityManagerInterface $entityManager, SluggerInterface $slugger): Response
     {
@@ -107,19 +118,7 @@ class RecipeController extends AbstractController
                 $recipe->setPathImage($newFilename);
             }
 
-//            $data = $request->request->get('croppedImageData');
-//
-//            if ($data) {
-//                // Extraction du base64
-//                [$meta, $content] = explode(',', $data);
-//                $imageData = base64_decode($content);
-//                $filename = uniqid() . '.jpg';
-//
-//                file_put_contents($this->getParameter('images_directory') . '/' . $filename, $imageData);
-//
-//                // Stocker ce nom dans ton entité Recipe
-//                $recipe->setPathImage($filename);
-//            }
+            $this->cleanRecipeIngredient($recipe);
 
             $entityManager->persist($recipe);
             $entityManager->flush();
@@ -146,6 +145,9 @@ class RecipeController extends AbstractController
         $form->handleRequest($request);
         
         if ($form->isSubmitted() && $form->isValid()) {
+
+            $this->cleanRecipeIngredient($recipe);
+
             $entityManager->persist($recipe);
             $entityManager->flush();
 
