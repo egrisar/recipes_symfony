@@ -71,13 +71,16 @@ class RecipeController extends AbstractController
         ]);
     }
 
-    public function cleanRecipeIngredient(Recipe $recipe): void
+    public function cleanRecipeIngredientsAndSteps(Recipe $recipe): void
     {
         foreach ($recipe->getRecipeIngredient() as $recipeIngredient) {
-            dump($recipeIngredient->getIngredient());
-            dump($recipeIngredient->getQuantity());
             if ($recipeIngredient->getIngredient() === null || $recipeIngredient->getQuantity() === null) {
                 $recipe->removeRecipeIngredient($recipeIngredient);
+            }
+        }
+        foreach ($recipe->getSteps() as $step) {
+            if ($step->getComment() === null) {
+                $recipe->removeStep($step);
             }
         }
     }
@@ -118,7 +121,7 @@ class RecipeController extends AbstractController
                 $recipe->setPathImage($newFilename);
             }
 
-            $this->cleanRecipeIngredient($recipe);
+            $this->cleanRecipeIngredientsAndSteps($recipe);
 
             $entityManager->persist($recipe);
             $entityManager->flush();
@@ -146,7 +149,7 @@ class RecipeController extends AbstractController
         
         if ($form->isSubmitted() && $form->isValid()) {
 
-            $this->cleanRecipeIngredient($recipe);
+            $this->cleanRecipeIngredientsAndSteps($recipe);
 
             $entityManager->persist($recipe);
             $entityManager->flush();

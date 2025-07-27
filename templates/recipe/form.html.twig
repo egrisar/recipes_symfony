@@ -3,6 +3,29 @@
 {% block title %}Créer une nouvelle recette{% endblock %}
 
 {% block body %}
+
+    {% import _self as formMacros %}
+
+    {# MACRO INGREDIENTS RECIPES #}
+    {% macro printRecipeIngredient(ingredient) %}
+        <div class="col-6 gap-2 d-flex align-items-center my-3">
+            {{ form_widget(ingredient.ingredient) }}
+            {{ form_widget(ingredient.quantity) }}
+        </div>
+    {% endmacro %}
+
+    {% macro printRecipeStep(step, index) %}
+    <div class="recipe-step-item mb-3">
+        <h2 class="text-primary mb-1">{{ index }}</h2>
+        <div class="flex-column">
+            {{ form_widget(step.comment) }}
+        </div>
+    </div>
+
+
+    {% endmacro %}
+
+
     <div class="container justify-content-center">
         <div class="col-7 bg-white rounded mx-auto px-4 py-2">
             {{ form_start(form) }}
@@ -14,12 +37,6 @@
             <div class="my-3 ">
                 {{ form_row(form.image) }}
             </div>
-{#            <div style="width: 385px; height: 251px; overflow: hidden;">#}
-{#                <img id="previewImage" style="max-width: 100%; display: block;" />#}
-{#            </div>#}
-{#            <canvas id="croppedCanvas" width="385" height="251" style="display:none;"></canvas>#}
-{#            <input type="hidden" id="croppedImageData" name="recipe[croppedImageData]" />#}
-
 
             <div class="gap-3 recipeParameters row" title="Catégorie de la recette">
                 <div class="my-3 col-3">
@@ -43,16 +60,17 @@
 
             <div class="mb-3 mt-2 border border-1 border-primary rounded"></div>
             <h3>INGREDIENTS :</h3>
-            <div class="row">
+            <div
+                    class="row"
+                    id="recipeIngredients-container"
+                    data-prototype="{{ formMacros.printRecipeIngredient(form.recipeIngredient.vars.prototype)|e('html_attr') }}"
+            >
                 {% for ingredient in form.recipeIngredient %}
-                    <div class="col-6 gap-2 d-flex align-items-center my-3">
-                        {{ form_widget(ingredient.ingredient) }}
-                        {{ form_widget(ingredient.quantity) }}
-                    </div>
+                    {{ formMacros.printRecipeIngredient(ingredient) }}
                 {% endfor %}
 
             </div>
-            <button class="btn btn-secondary my-3">
+            <button type="button" class="addRecipeIngredient btn btn-secondary my-3">
                 + ingrédient
             </button>
 
@@ -64,15 +82,18 @@
                 </div>
             </div>
 
+            <div
+                    class="row"
+                    id="recipeSteps-container"
+                    data-prototype="{{ formMacros.printRecipeStep(form.steps.vars.prototype, '__name__')|e('html_attr') }}"
+            >
+                {% for step in form.steps %}
+                    {{ formMacros.printRecipeStep(step, loop.index) }}
+                {% endfor %}
+            </div>
 
-            {% for step in form.steps %}
-                <h2 class="text-primary mb-1">{{ loop.index }}</h2>
-                <div class="mb-3 flex-column">
-                    {{ form_widget(step.comment) }}
-                </div>
-            {% endfor %}
 
-            <button class="btn btn-secondary mb-3">
+            <button type="button" class="addRecipeStep btn btn-secondary mb-3">
                 Ajouter une étape
             </button>
 

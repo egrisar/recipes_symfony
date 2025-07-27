@@ -24,16 +24,8 @@ class RecipeIngredientType extends AbstractType
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
-            ->add('quantity', NumberType::class, [
-                'label' => false,
-                'attr' => [
-                    'placeholder' => '...',
-                    'min' => 0,
-                    'class' => 'w-50'
-                ],
-                'required' => false,
-            ])
             ->add('ingredient', EntityType::class, [
+                'label' => false,
                 'class' => Ingredient::class,
                 'required' => false,
                 'choice_label' => function (Ingredient $ingredient) {
@@ -46,6 +38,15 @@ class RecipeIngredientType extends AbstractType
                 'attr' => [
                     'class' => 'S2Simple',
                 ]
+            ])
+            ->add('quantity', NumberType::class, [
+                'label' => false,
+                'attr' => [
+                    'placeholder' => '...',
+                    'min' => 0,
+                    'class' => 'w-50'
+                ],
+                'required' => false,
             ])
         ;
     }

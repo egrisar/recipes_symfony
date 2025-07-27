@@ -14,10 +14,10 @@ class Steps
     #[ORM\Column]
     private ?int $id = null;
 
-    #[ORM\Column]
+    #[ORM\Column(nullable: true)]
     private ?int $Sort = null;
 
-    #[ORM\Column(type: Types::TEXT)]
+    #[ORM\Column(type: Types::TEXT, nullable: true)]
     private ?string $Comment = null;
 
     #[ORM\ManyToOne(inversedBy: 'steps')]
@@ -33,7 +33,7 @@ class Steps
         return $this->Sort;
     }
 
-    public function setSort(int $Sort): static
+    public function setSort(?int $Sort): self
     {
         $this->Sort = $Sort;
 
@@ -45,7 +45,7 @@ class Steps
         return $this->Comment;
     }
 
-    public function setComment(string $Comment): static
+    public function setComment(?string $Comment): self
     {
         $this->Comment = $Comment;
 

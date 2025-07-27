@@ -20,7 +20,8 @@ class StepsType extends AbstractType
                 'label' => false,
                 'attr' => [
                     'placeholder' => 'Ecrivez les étapes de la recette...',
-                ]
+                ],
+                'required' => false,
             ])
         ;
     }
