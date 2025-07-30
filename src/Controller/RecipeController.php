@@ -210,7 +210,7 @@ class RecipeController extends AbstractController
         $note
             ->setContent($content)
             ->setRecipe($recipe)
-            ->setDate(new \DateTime());
+            ->setDate();
 
         $this->entityManager->persist($note);
         $this->entityManager->flush();

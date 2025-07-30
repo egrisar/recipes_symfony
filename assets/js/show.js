@@ -56,12 +56,19 @@ $(document).ready(function () {
            success: function (response) {
                // Crée l’élément HTML de la note
                const today = new Date();
-               const formattedDate = today.toLocaleDateString('fr-FR');
+               const formattedDateTime = today.toLocaleString('fr-FR', {
+                   day: '2-digit',
+                   month: '2-digit',
+                   year: 'numeric',
+                   hour: '2-digit',
+                   minute: '2-digit',
+                   hour12: false
+               });
 
                const noteHtml = `
                 <div class="mb-4">
                     <p class="mb-2">${noteContent}</p>
-                    <p class="fw-bold mb-1">${formattedDate}</p>
+                    <p class="fw-bold mb-1">${formattedDateTime}</p>
                     <div class="mb-1 mt-2 border border-primary opacity-25 rounded"></div>
                 </div>
             `;
