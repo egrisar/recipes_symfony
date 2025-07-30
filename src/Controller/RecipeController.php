@@ -3,6 +3,7 @@
 
 namespace App\Controller;
 
+use App\Entity\Note;
 use App\Entity\Recipe;
 use App\Entity\RecipeIngredient;
 use App\Entity\RecipeSearch;
@@ -192,6 +193,26 @@ class RecipeController extends AbstractController
     ): JsonResponse
     {
         $recipe->setIsPublic(!$recipe->isPublic());
+        $this->entityManager->flush();
+
+        return new JsonResponse(['success' => true]);
+    }
+
+    #[Route('/recipe/{id}/note', name: 'recipe_note', methods: ['POST'])]
+    public function addNote(
+        Request $request,
+        Recipe $recipe,
+    ): JsonResponse
+    {
+        $content = $request->request->get('content');
+
+        $note = new Note;
+        $note
+            ->setContent($content)
+            ->setRecipe($recipe)
+            ->setDate(new \DateTime());
+
+        $this->entityManager->persist($note);
         $this->entityManager->flush();
 
         return new JsonResponse(['success' => true]);

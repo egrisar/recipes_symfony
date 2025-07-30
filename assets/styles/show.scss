@@ -21,6 +21,19 @@
   font-weight: 400;
 }
 
+textarea {
+  height : 80px;
+  border-color: #6E5F59;
+  border-radius: 4px;
+  padding: 5px;
+  color : $secondary;
+}
+
+textarea:focus {
+  box-shadow: none;
+  outline: none;
+}
+
 .form-check-input, .form-check-input:not(:checked):focus {
   transform: scale(1.5);
   cursor: pointer;

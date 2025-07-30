@@ -3,9 +3,7 @@
 {% block title %}{{ recipe.title }}{% endblock %}
 
 {% block body %}
-
-
-<div class="d-flex justify-content-center">
+    <div class="d-flex justify-content-center">
     <div class="position-relative" style="width: 700px;">
         <div class="bg-white rounded px-4 py-2 shadow">
             <div class="position-relative my-4 d-flex align-items-center justify-content-end">
@@ -84,8 +82,33 @@
                     Cette recette ne contient pas d'étape
                 </p>
             {% endif %}
-
         </div>
+        <div class="bg-white rounded mt-4 px-4 py-4 shadow">
+            <h3>NOTES :</h3>
+            <div class="newNote my-4 d-flex flex-column">
+                <label for="noteContent"></label><textarea id="noteContent" placeholder="Écrire une note"></textarea>
+                <div class="d-flex justify-content-end mt-2">
+                    <button type="button" class="addNoteContent text-white btn btn-secondary" disabled>
+                        Ajouter
+                    </button>
+                </div>
+            </div>
+            <div
+                    class="row"
+                    id="recipeNotes-container"
+            >
+                {% for note in recipe.notes|reverse %}
+                    <div class="mb-4">
+                        <p class="mb-2">{{ note.content|nl2br }}</p>
+                        <p class="fw-bold mb-1">
+                            {{ note.date|date('d/m/Y') }}
+                        </p>
+                        <div class="mb-1 mt-2 border border-primary opacity-25 rounded"></div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+
         <div class="position-absolute top-0 end-0 translate-middle-x d-flex flex-column align-items-center justify-content-center" style="right: -110px !important;">
             <button class="btn btnFavoris my-1" title="Ajouter/retirer la recette des favoris">
                 <i class="{{ recipe.favoris ? 'fa-solid text-primary' : 'fa-regular' }} fs-2 fa-heart"></i>
@@ -114,6 +137,7 @@
     <script>
         const url_recipe_favoris ="{{ path('recipe_favoris', {'id': recipe.id}) }}";
         const url_recipe_isPublic ="{{ path('recipe_isPublic', {'id': recipe.id}) }}";
+        const url_recipe_note ="{{ path('recipe_note', {'id': recipe.id}) }}";
     </script>
     {{ encore_entry_script_tags('show-recipe') }}
 {% endblock %}

@@ -32,5 +32,46 @@ $(document).ready(function () {
             }
         })
 
+    });
+
+    $('#noteContent').on('input', function (){
+        const noteContent = $(this).val().trim();
+        $('.addNoteContent').prop('disabled', noteContent === '');
     })
+
+
+    /*******
+     AJOUTER RECIPE NOTE
+     */
+    $('.addNoteContent').on('click', function (){
+       const textArea = $(this).closest('.newNote').find('#noteContent');
+       const noteContent = textArea.val();
+
+       $.ajax({
+           url: url_recipe_note,
+           type: 'POST',
+           data: {
+               content: noteContent
+           },
+           success: function (response) {
+               // Crée l’élément HTML de la note
+               const today = new Date();
+               const formattedDate = today.toLocaleDateString('fr-FR');
+
+               const noteHtml = `
+                <div class="mb-4">
+                    <p class="mb-2">${noteContent}</p>
+                    <p class="fw-bold mb-1">${formattedDate}</p>
+                    <div class="mb-1 mt-2 border border-primary opacity-25 rounded"></div>
+                </div>
+            `;
+
+               $('#recipeNotes-container').prepend(noteHtml);
+               textArea.val('');
+           },
+           error: function (xhr) {
+               alert("Erreur lors de la création de la note" + xhr);
+           }
+       })
+    });
 });
