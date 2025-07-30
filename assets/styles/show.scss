@@ -9,3 +9,14 @@
   color : #6E5F59  ;
 }
 
+.recipeParameters {
+  border-radius: 15px;
+  color : white;
+  background-color: $primary;
+  padding : 5px 30px;
+}
+
+.numberStepsRecipe {
+  font-family: 'Inria Serif', serif;
+  font-weight: 400;
+}

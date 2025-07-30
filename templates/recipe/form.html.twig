@@ -38,23 +38,12 @@
                 {{ form_row(form.image) }}
             </div>
 
-            <div class="gap-3 recipeParameters row" title="Catégorie de la recette">
+            <div class="gap-2 recipeParameters row" title="Catégorie de la recette">
                 <div class="my-3 col-3">
                     {{ form_row(form.category) }}
                 </div>
-
                 <div class="my-3 col-3" title="Type de recette">
                     {{ form_row(form.type) }}
-                </div>
-                <div class="my-3 col-3">
-                    <div
-                            class="recipeTemperature d-flex justify-content-between align-items-center gap-1"
-                            title="Temps de cuisson"
-                    >
-                        <i class="fa-regular fa-hourglass-half ps-3"></i>
-                        {{ form_row(form.cookingTime) }}
-                        <p class="mb-0 pe-3">min</p>
-                    </div>
                 </div>
             </div>
 
@@ -77,8 +66,23 @@
             <div class="mb-1 mt-4 border border-1 border-primary rounded"></div>
             <div class="d-flex align-items-center">
                 <h3>ETAPES :</h3>
-                <div class="my-3 ms-auto">
-                    {{ form_row(form.cookingTemperature) }}
+                <div class="my-3 ms-auto col-5 gap-3 d-flex justify-content-end">
+                    <div
+                            class="recipeTemperature col-5 d-flex justify-content-between align-items-center gap-1"
+                            title="Température de cuisson"
+                    >
+                        <i class="fa-solid fa-temperature-half ps-3"></i>
+                        {{ form_row(form.cookingTemperature) }}
+                        <p class="mb-0 pe-3">C°</p>
+                    </div>
+                    <div
+                            class="recipeTemperature col-5 d-flex justify-content-between align-items-center gap-1"
+                            title="Temps de cuisson"
+                    >
+                        <i class="fa-regular fa-hourglass-half ps-3"></i>
+                        {{ form_row(form.cookingTime) }}
+                        <p class="mb-0 pe-3">min</p>
+                    </div>
                 </div>
             </div>
 
@@ -94,7 +98,7 @@
 
 
             <button type="button" class="addRecipeStep btn btn-secondary mb-3">
-                Ajouter une étape
+                + une étape
             </button>
 
             <div class="d-flex justify-content-center">

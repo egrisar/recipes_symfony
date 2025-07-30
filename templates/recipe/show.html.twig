@@ -12,56 +12,78 @@
                 <div class="position-absolute top-50 start-50 translate-middle text-center fs-4 fw-bold">
                     {{ recipe.title }}
                 </div>
-{#                <button class="btn btnFavoris">#}
-{#                    <i class="{{ recipe.favoris ? 'fa-solid' : 'fa-regular' }} fs-2 fa-heart text-primary"></i>#}
-{#                </button>#}
-{#                <button class="btn btnFavoris me-2" title="Modifier la recette">#}
-{#                    <i class="fa-solid fa-pen-to-square fs-3  text-secondary"></i>#}
-{#                </button>#}
             </div>
 
-
-
-            <div class="d-flex gap-3 recipeParameters">
-                <div class="my-3">
+            <div class="d-flex gap-3">
+                <div class="my-3 recipeParameters">
                     {{ recipe.category.label }}
                 </div>
 
-                <div class="my-3">
+                <div class="my-3 recipeParameters">
                     {{ recipe.type.label }}
-                </div>
-                <div class="d-flex recipeTemperature my-3">
-                    <i class="fas fa-temperature-high me-2 ps-1"></i>
-    {#                {{ recipe.cookingTime ?? '' }}#}
-                    <p class="mb-0 pe-1">min</p>
                 </div>
             </div>
 
-            <div class="mb-1 mt-2 border border-1 border-primary rounded"></div>
-            <h3>INGREDIENTS :</h3>
-            {% for ingredient in recipe.recipeIngredient %}
-                <div class="my-3">
-                    {{ ingredient.ingredient.label }}
-                    {{ ingredient.quantity }}
-                    {{ ingredient.ingredient.unit.label }}
+                <div class="mb-3 mt-2 border border-1 border-primary rounded"></div>
+                <h3>INGREDIENTS :</h3>
+
+                <div class="row my-3">
+                    {% if recipe.recipeIngredient|length > 0 %}
+                        {% for ingredient in recipe.recipeIngredient %}
+                            <div class="my-3 col-6 fs-5 px-auto">
+                                <div class="d-flex col-8 mx-auto justify-content-between">
+                                    <div class="ms-3">
+                                        {{ ingredient.ingredient.label }}
+                                    </div>
+                                    <div class="gap-3 me-3">
+                                        {{ ingredient.quantity }}
+                                        {{ ingredient.ingredient.unit.symbol }}
+                                    </div>
+                                </div>
+
+                                <div class="mb-1 mt-2 col-8 mx-auto border border-primary opacity-25 rounded"></div>
+                            </div>
+                        {% endfor %}
+                    {% else %}
+                        <p class="text-center mt-3 text-secondary">
+                            Cette recette ne contient pas d'ingrédient
+                        </p>
+                    {% endif %}
                 </div>
-            {% endfor %}
 
             <div class="mb-1 mt-4 border border-1 border-primary rounded"></div>
             <div class="d-flex align-items-center">
                 <h3>ETAPES :</h3>
-                <div class="my-3 ms-auto">
+                <div
+                        class="my-3 ms-auto d-flex align-items-center fs-4 fw-bold text-primary"
+                        title="Température de cuisson"
+                >
+                    <i class="fa-solid fa-temperature-half pe-2 text-secondary"></i>
                     {{ recipe.cookingTemperature ?? "" }}
+                    <p class="ps-1 mb-0">°C</p>
+                </div>
+                <div
+                        class="ms-4 my-3 d-flex align-items-center fs-4 fw-bold text-primary"
+                        title="Temps de cuisson"
+                >
+                    <i class="fa-regular fa-hourglass-half pe-2 text-secondary"></i>
+                    {{ recipe.cookingTime ?? '' }}
+                    <p class="ps-1 mb-0">min</p>
                 </div>
             </div>
 
-
-            {% for step in recipe.steps %}
-                <h2 class="text-primary mb-1">{{ loop.index }}</h2>
-                <div class="mb-3 flex-column">
-                    {{ step.comment }}
-                </div>
-            {% endfor %}
+            {% if recipe.steps|length > 0 %}
+                {% for step in recipe.steps %}
+                    <h2 class="numberStepsRecipe text-primary mb-1">{{ loop.index }}</h2>
+                    <div class="mb-3 flex-column">
+                        {{ step.comment }}
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p class="text-center mt-3 text-secondary">
+                    Cette recette ne contient pas d'étape
+                </p>
+            {% endif %}
 
         </div>
         <div class="position-absolute top-0 end-0 translate-middle-x d-flex flex-column align-items-center justify-content-center" style="right: -100px !important;">

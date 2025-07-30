@@ -26,7 +26,7 @@ class Recipe
     private ?int $cookingTime = null;
 
     #[ORM\Column(type: 'integer', nullable: true)]
-    private int $cookingTemperature;
+    private ?int $cookingTemperature = null;
 
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $pathImage = null;
@@ -90,24 +90,24 @@ class Recipe
         return $this;
     }
 
-    public function getCookingTime(): int
+    public function getCookingTime(): ?int
     {
         return $this->cookingTime;
     }
 
-    public function setCookingTime(int $cookingTime): static
+    public function setCookingTime(?int $cookingTime): self
     {
         $this->cookingTime = $cookingTime;
 
         return $this;
     }
 
-    public function getCookingTemperature(): int
+    public function getCookingTemperature(): ?int
     {
         return $this->cookingTemperature;
     }
 
-    public function setCookingTemperature(int $cookingTemperature): static
+    public function setCookingTemperature(?int $cookingTemperature): self
     {
         $this->cookingTemperature = $cookingTemperature;
 
