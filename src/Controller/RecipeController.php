@@ -185,4 +185,15 @@ class RecipeController extends AbstractController
 
         return new JsonResponse(['success' => true]);
     }
+
+    #[Route('/recipe/{id}/isPublic', name: 'recipe_isPublic')]
+    public function isPublic(
+        Recipe $recipe,
+    ): JsonResponse
+    {
+        $recipe->setIsPublic(!$recipe->isPublic());
+        $this->entityManager->flush();
+
+        return new JsonResponse(['success' => true]);
+    }
 }

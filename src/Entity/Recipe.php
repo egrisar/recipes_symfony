@@ -55,6 +55,9 @@ class Recipe
     #[ORM\JoinColumn(nullable: false)]
     private ?User $owner = null;
 
+    #[ORM\Column(type: "boolean")]
+    private ?bool $isPublic = null;
+
     public function __construct()
     {
         $this->steps = new ArrayCollection();
@@ -218,6 +221,18 @@ class Recipe
     public function setOwner(?User $owner): static
     {
         $this->owner = $owner;
+
+        return $this;
+    }
+
+    public function isPublic(): ?bool
+    {
+        return $this->isPublic;
+    }
+
+    public function setIsPublic(bool $isPublic): self
+    {
+        $this->isPublic = $isPublic;
 
         return $this;
     }

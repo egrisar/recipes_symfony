@@ -86,9 +86,9 @@
             {% endif %}
 
         </div>
-        <div class="position-absolute top-0 end-0 translate-middle-x d-flex flex-column align-items-center justify-content-center" style="right: -100px !important;">
+        <div class="position-absolute top-0 end-0 translate-middle-x d-flex flex-column align-items-center justify-content-center" style="right: -110px !important;">
             <button class="btn btnFavoris my-1" title="Ajouter/retirer la recette des favoris">
-                <i class="{{ recipe.favoris ? 'fa-solid' : 'fa-regular' }} fs-2 fa-heart"></i>
+                <i class="{{ recipe.favoris ? 'fa-solid text-primary' : 'fa-regular' }} fs-2 fa-heart"></i>
             </button>
             <a class="btn my-1" title="Modifier la recette" href=" {{ path("recipe_edit", {'id': recipe.id}) }}">
                 <i class="fa-solid fa-pen-to-square fs-2"></i>
@@ -96,6 +96,10 @@
             <button class="btn my-1" title="Télécharger la recette">
                 <i class="fa-solid fa-download fs-2"></i>
             </button>
+            <div class="recipePublic ps-0 my-2 form-check form-switch text-secondary d-flex flex-column align-items-center">
+                <label for="publicSwitch" class="form-check-label text-center">{% if recipe.isPublic %}Publique{% else %}Privée{% endif %}</label>
+                <input class="form-check-input mt-2 mx-auto" title="Statut de la recette" type="checkbox" id="publicSwitch" {% if recipe.isPublic %}checked{% endif %}>
+            </div>
         </div>
     </div>
 </div>
@@ -109,6 +113,7 @@
 {% block javascripts %}
     <script>
         const url_recipe_favoris ="{{ path('recipe_favoris', {'id': recipe.id}) }}";
+        const url_recipe_isPublic ="{{ path('recipe_isPublic', {'id': recipe.id}) }}";
     </script>
     {{ encore_entry_script_tags('show-recipe') }}
 {% endblock %}
