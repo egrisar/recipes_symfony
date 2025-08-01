@@ -42,6 +42,20 @@
                                 <div class="mb-1 mt-2 col-8 mx-auto border border-primary opacity-25 rounded"></div>
                             </div>
                         {% endfor %}
+                        {% for ingredient in recipe.recipePersonalIngredients %}
+                            <div class="my-3 col-6 fs-5 px-auto">
+                                <div class="d-flex col-8 mx-auto justify-content-between">
+                                    <div class="ms-3">
+                                        {{ ingredient.personalIngredientName }}
+                                    </div>
+                                    <div class="gap-3 me-3">
+                                        {{ ingredient.quantity }}
+                                        {{ ingredient.unit.symbol }}
+                                    </div>
+                                </div>
+                                <div class="mb-1 mt-2 col-8 mx-auto border border-primary opacity-25 rounded"></div>
+                            </div>
+                        {% endfor %}
                     {% else %}
                         <p class="text-center mt-3 text-secondary">
                             Cette recette ne contient pas d'ingrédient

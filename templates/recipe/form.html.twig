@@ -9,11 +9,37 @@
     {# MACRO INGREDIENTS RECIPES #}
     {% macro printRecipeIngredient(ingredient) %}
         <div class="col-6 gap-2 d-flex align-items-center my-3">
-            {{ form_widget(ingredient.ingredient) }}
+            <div class="col-6">
+                {{ form_widget(ingredient.ingredient) }}
+            </div>
             {{ form_widget(ingredient.quantity) }}
         </div>
     {% endmacro %}
 
+    {# MACRO PERSONAL INGREDIENTS RECIPES #}
+    {% macro printRecipePersonalIngredient(personalIngredient) %}
+        <div class="col-6 d-flex align-items-center my-3">
+            <div class="row">
+                <div class="col-6 pe-0">
+                    {{ form_widget(personalIngredient.personalIngredientName) }}
+                </div>
+                <div class="col-6 ps-2 ">
+                    <div class="row d-flex align-items-center">
+                        <div class="col-5 pe-0">
+                            {{ form_widget(personalIngredient.quantity) }}
+                        </div>
+                        <div class="col-7 ps-2">
+                            {{ form_widget(personalIngredient.unit) }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+    {% endmacro %}
+
+    {# MACRO STEPS RECIPES #}
     {% macro printRecipeStep(step, index) %}
     <div class="recipe-step-item mb-3">
         <h2 class="text-primary mb-1">{{ index }}</h2>
@@ -59,8 +85,22 @@
                 {% endfor %}
 
             </div>
+
+            <div
+                    class="row"
+                    id="recipePersonalIngredients-container"
+                    data-prototype="{{ formMacros.printRecipePersonalIngredient(form.recipePersonalIngredients.vars.prototype)|e('html_attr') }}"
+            >
+                {% for personalIngredient in form.recipePersonalIngredients %}
+                    {{ formMacros.printRecipePersonalIngredient(personalIngredient) }}
+                {% endfor %}
+
+            </div>
             <button type="button" class="addRecipeIngredient btn btn-secondary my-3">
                 + ingrédient
+            </button>
+            <button type="button" class="addRecipePersonalIngredient btn btn-secondary my-3">
+                Créer nouveau ingrédient
             </button>
 
             <div class="mb-1 mt-4 border border-1 border-primary rounded"></div>

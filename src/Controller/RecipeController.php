@@ -85,6 +85,16 @@ class RecipeController extends AbstractController
                 $recipe->removeStep($step);
             }
         }
+
+        foreach ($recipe->getRecipePersonalIngredients() as $recipePersonalIngredient) {
+            if (
+                $recipePersonalIngredient->getPersonalIngredientName() === null ||
+                $recipePersonalIngredient->getQuantity() === null ||
+                $recipePersonalIngredient->getUnit() === null
+            ) {
+                $recipe->removeRecipePersonalIngredient($recipePersonalIngredient);
+            }
+        }
     }
 
     #[Route('/recipe/new', name: 'recipe_new')]
@@ -105,6 +115,7 @@ class RecipeController extends AbstractController
         
         if ($form->isSubmitted() && $form->isValid()) {
             $recipe->setOwner($this->getUser());
+            $recipe->setIsPublic(false);
 
             $imageFile = $form->get('image')->getData();
             if ($imageFile) {

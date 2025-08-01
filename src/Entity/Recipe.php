@@ -70,12 +70,19 @@ class Recipe
     #[ORM\OneToMany(targetEntity: Note::class, mappedBy: 'recipe', orphanRemoval: true)]
     private Collection $notes;
 
+    /**
+     * @var Collection<int, RecipePersonalIngredient>
+     */
+    #[ORM\OneToMany(targetEntity: RecipePersonalIngredient::class, mappedBy: 'recipe', cascade: ['persist', 'remove'], orphanRemoval: true)]
+    private Collection $recipePersonalIngredients;
+
     public function __construct()
     {
         $this->steps = new ArrayCollection();
         $this->recipeIngredient = new ArrayCollection();
         $this->comments = new ArrayCollection();
         $this->notes = new ArrayCollection();
+        $this->recipePersonalIngredients = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -305,6 +312,36 @@ class Recipe
             // set the owning side to null (unless already changed)
             if ($note->getRecipe() === $this) {
                 $note->setRecipe(null);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, RecipePersonalIngredient>
+     */
+    public function getRecipePersonalIngredients(): Collection
+    {
+        return $this->recipePersonalIngredients;
+    }
+
+    public function addRecipePersonalIngredient(RecipePersonalIngredient $recipePersonalIngredient): static
+    {
+        if (!$this->recipePersonalIngredients->contains($recipePersonalIngredient)) {
+            $this->recipePersonalIngredients->add($recipePersonalIngredient);
+            $recipePersonalIngredient->setRecipe($this);
+        }
+
+        return $this;
+    }
+
+    public function removeRecipePersonalIngredient(RecipePersonalIngredient $recipePersonalIngredient): static
+    {
+        if ($this->recipePersonalIngredients->removeElement($recipePersonalIngredient)) {
+            // set the owning side to null (unless already changed)
+            if ($recipePersonalIngredient->getRecipe() === $this) {
+                $recipePersonalIngredient->setRecipe(null);
             }
         }
 

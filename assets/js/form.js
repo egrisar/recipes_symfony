@@ -22,6 +22,24 @@ $(document).ready(function () {
     });
 
     /*******
+     AJOUTER RECIPE PERSONAL INGREDIENT
+     */
+    $('.addRecipePersonalIngredient').on('click', function(){
+        const container = document.getElementById('recipePersonalIngredients-container');
+        let index = container.querySelectorAll('.col-6').length;
+        const prototype = container.dataset.prototype;
+        const newRecipePersonalIngredient = prototype.replace(/__name__/g, index);
+
+        const div = document.createElement('div');
+        div.innerHTML = newRecipePersonalIngredient;
+
+        container.appendChild(div.firstElementChild);
+        index++;
+
+        $(container).find('select').last().select2();
+    });
+
+    /*******
      AJOUTER RECIPE STEP
      */
     $('.addRecipeStep').on('click', function(){

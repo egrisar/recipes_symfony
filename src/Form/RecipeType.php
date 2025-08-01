@@ -71,7 +71,6 @@ class RecipeType extends AbstractType
                 'required' => false,
 
             ])
-
             ->add('cookingTemperature', IntegerType::class, [
                 'label' => false,
                 'attr' => [
@@ -86,7 +85,13 @@ class RecipeType extends AbstractType
                 'by_reference' => false,
                 'label' => false,
             ])
-
+            // PERSONAL INGREDIENT
+            ->add('recipePersonalIngredients', CollectionType::class, [
+                'entry_type' => RecipePersonalIngredientType::class,
+                'allow_add' => true,
+                'by_reference' => false,
+                'label' => false,
+            ])
             // ETAPES
             ->add('steps', CollectionType::class, [
                 'entry_type' => StepsType::class,
