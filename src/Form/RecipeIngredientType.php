@@ -36,7 +36,7 @@ class RecipeIngredientType extends AbstractType
                     );
                 },
                 'attr' => [
-                    'class' => 'S2Simple',
+                    'class' => 'S2Simple ingredient-select',
                 ]
             ])
             ->add('quantity', NumberType::class, [

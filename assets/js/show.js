@@ -34,10 +34,14 @@ $(document).ready(function () {
 
     });
 
-    $('#noteContent').on('input', function (){
-        const noteContent = $(this).val().trim();
-        $('.addNoteContent').prop('disabled', noteContent === '');
-    })
+    function toggleButtonOnInput(inputSelector, buttonSelector){
+        $(inputSelector).on('input', function (){
+            const content = $(this).val().trim();
+            $(buttonSelector).prop('disabled', content === '');
+        })
+    }
+    toggleButtonOnInput('#noteContent', '.addNoteContent');
+    toggleButtonOnInput('#commentContent', '.addCommentContent');
 
 
     /*******
@@ -45,40 +49,54 @@ $(document).ready(function () {
      */
     $('.addNoteContent').on('click', function (){
        const textArea = $(this).closest('.newNote').find('#noteContent');
-       const noteContent = textArea.val();
 
-       $.ajax({
-           url: url_recipe_note,
-           type: 'POST',
-           data: {
-               content: noteContent
-           },
-           success: function (response) {
-               // Crée l’élément HTML de la note
-               const today = new Date();
-               const formattedDateTime = today.toLocaleString('fr-FR', {
-                   day: '2-digit',
-                   month: '2-digit',
-                   year: 'numeric',
-                   hour: '2-digit',
-                   minute: '2-digit',
-                   hour12: false
-               });
+        addNoteOrCommentRecipe(textArea, url_recipe_note, 'Notes');
+    });
 
-               const noteHtml = `
+    /*******
+     AJOUTER RECIPE COMMENT
+     */
+    $('.addCommentContent').on('click', function (){
+        const textArea = $(this).closest('.newComment').find('#commentContent');
+
+        addNoteOrCommentRecipe(textArea, url_recipe_comment, 'Comments');
+    });
+
+    function addNoteOrCommentRecipe(textArea, url, type){
+        const content = textArea.val();
+        const container = '#recipe' + type + '-container';
+
+        $.ajax({
+            url: url,
+            type: 'POST',
+            data: {
+                content: content
+            },
+            success: function (response) {
+                const today = new Date();
+                const formattedDateTime = today.toLocaleString('fr-FR', {
+                    day: '2-digit',
+                    month: '2-digit',
+                    year: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    hour12: false
+                });
+
+                const Html = `
                 <div class="mb-4">
-                    <p class="mb-2">${noteContent}</p>
+                    <p class="mb-2">${content}</p>
                     <p class="fw-bold mb-1">${formattedDateTime}</p>
                     <div class="mb-1 mt-2 border border-primary opacity-25 rounded"></div>
                 </div>
             `;
 
-               $('#recipeNotes-container').prepend(noteHtml);
-               textArea.val('');
-           },
-           error: function (xhr) {
-               alert("Erreur lors de la création de la note" + xhr);
-           }
-       })
-    });
+                $(container).prepend(Html);
+                textArea.val('');
+            },
+            error: function (xhr) {
+                alert("Erreur lors de la création" + xhr);
+            }
+        })
+    }
 });

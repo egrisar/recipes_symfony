@@ -108,6 +108,37 @@
                 {% endfor %}
             </div>
         </div>
+        {% if app.user is same as(recipe.owner) and recipe.comments|length > 0 %}
+            <div class="bg-white rounded mt-4 px-4 py-4 shadow">
+                <h3>COMMENTAIRES :</h3>
+                {% if app.user is not same as(recipe.owner) %}
+                <div class="newComment my-4 d-flex flex-column">
+                    <label for="commentContent"></label><textarea id="commentContent" placeholder="Écrire une note"></textarea>
+                    <div class="d-flex justify-content-end mt-2">
+                        <button type="button" class="addCommentContent text-white btn btn-secondary" disabled>
+                            Ajouter
+                        </button>
+                    </div>
+                </div>
+                {% endif %}
+
+                <div
+                        class="row mt-3"
+                        id="recipeComments-container"
+                >
+                    {% for comment in recipe.comments|reverse %}
+                        <div class="mb-4">
+                            <p class="mb-2">{{ comment.content|nl2br }}</p>
+                            <p class="fw-bold mb-1">
+                                {% if comment.owner %}{{ comment.owner.firstname }} {{ comment.owner.lastname }} - {% endif %}
+                                {{ comment.date|date('d/m/Y H:i') }}
+                            </p>
+                            <div class="mb-1 mt-2 border border-primary opacity-25 rounded"></div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        {% endif %}
 
         <div class="position-absolute top-0 end-0 translate-middle-x d-flex flex-column align-items-center justify-content-center" style="right: -110px !important;">
             <button class="btn btnFavoris my-1" title="Ajouter/retirer la recette des favoris">
@@ -138,6 +169,7 @@
         const url_recipe_favoris ="{{ path('recipe_favoris', {'id': recipe.id}) }}";
         const url_recipe_isPublic ="{{ path('recipe_isPublic', {'id': recipe.id}) }}";
         const url_recipe_note ="{{ path('recipe_note', {'id': recipe.id}) }}";
+        const url_recipe_comment ="{{ path('recipe_comment', {'id': recipe.id}) }}";
     </script>
     {{ encore_entry_script_tags('show-recipe') }}
 {% endblock %}

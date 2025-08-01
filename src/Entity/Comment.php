@@ -14,7 +14,7 @@ class Comment
     #[ORM\Column]
     private ?int $id = null;
 
-    #[ORM\Column(type: Types::DATE_MUTABLE)]
+    #[ORM\Column(type: Types::DATETIME_MUTABLE)]
     private ?\DateTimeInterface $date = null;
 
     #[ORM\Column(type: Types::TEXT)]
@@ -37,7 +37,12 @@ class Comment
         return $this->date;
     }
 
-    public function setDate(\DateTimeInterface $date): static
+    /**
+     * @throws \DateMalformedStringException
+     */
+    public function setDate(
+        \DateTimeInterface $date = new \DateTime('now', new \DateTimeZone('Europe/Paris'))
+    ): static
     {
         $this->date = $date;
 

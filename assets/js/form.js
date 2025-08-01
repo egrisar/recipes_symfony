@@ -18,6 +18,7 @@ $(document).ready(function () {
         index++;
 
         $(container).find('select').last().select2();
+        updateIngredientSelectOption();
     });
 
     /*******
@@ -35,4 +36,44 @@ $(document).ready(function () {
         container.appendChild(div.firstElementChild);
         index++;
     })
+
+    /*******
+     MAJ SELECT INGREDIENT
+     */
+    function updateIngredientSelectOption(){
+        const selectedValues = [];
+
+        $('.ingredient-select').each(function (){
+            const val = $(this).val();
+            if (val) selectedValues.push(val)
+        });
+
+        $('.ingredient-select').each(function (){
+            const $select = $(this);
+            const currentVal = $select.val();
+
+            $select.find('option').each(function (){
+                const $option = $(this);
+                const optionVal = $option.val();
+
+                if (
+                    optionVal !== "" &&
+                    optionVal !== currentVal &&
+                    selectedValues.includes(optionVal)
+                ) {
+                    $option.prop('disabled', true);
+                } else {
+                    $option.prop('disabled', false);
+                }
+            });
+
+            $select.trigger('change.select2');
+        });
+    }
+
+    $('.ingredient-select').on('change', function (){
+        updateIngredientSelectOption();
+    });
+
+    updateIngredientSelectOption();
 });

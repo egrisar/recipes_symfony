@@ -3,6 +3,7 @@
 
 namespace App\Controller;
 
+use App\Entity\Comment;
 use App\Entity\Note;
 use App\Entity\Recipe;
 use App\Entity\RecipeIngredient;
@@ -198,6 +199,9 @@ class RecipeController extends AbstractController
         return new JsonResponse(['success' => true]);
     }
 
+    /**
+     * @throws \DateMalformedStringException
+     */
     #[Route('/recipe/{id}/note', name: 'recipe_note', methods: ['POST'])]
     public function addNote(
         Request $request,
@@ -213,6 +217,30 @@ class RecipeController extends AbstractController
             ->setDate();
 
         $this->entityManager->persist($note);
+        $this->entityManager->flush();
+
+        return new JsonResponse(['success' => true]);
+    }
+
+    /**
+     * @throws \DateMalformedStringException
+     */
+    #[Route('/recipe/{id}/comment', name: 'recipe_comment', methods: ['POST'])]
+    public function addComment(
+        Request $request,
+        Recipe $recipe,
+    ): JsonResponse
+    {
+        $content = $request->request->get('content');
+
+        $comment = new Comment();
+        $comment
+            ->setContent($content)
+            ->setRecipe($recipe)
+            ->setDate()
+            ->setOwner($this->getUser());
+
+        $this->entityManager->persist($comment);
         $this->entityManager->flush();
 
         return new JsonResponse(['success' => true]);
