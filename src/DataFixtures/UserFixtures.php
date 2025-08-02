@@ -23,13 +23,12 @@ class UserFixtures extends Fixture
     public function __construct(
         private readonly EntityManagerInterface $entityManager,
         private readonly UserPasswordHasherInterface $userPasswordHasher
-    )
-    {
+    ) {
     }
 
     public function load(ObjectManager $manager): void
     {
-        foreach ($this->getData() as $element){
+        foreach ($this->getData() as $element) {
             $user = new User();
             $user
                 ->setEmail($element['email'])

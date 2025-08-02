@@ -16,7 +16,7 @@ class UnitFixtures extends Fixture
 
     public function load(ObjectManager $manager): void
     {
-        foreach ($this->getData() as $element){
+        foreach ($this->getData() as $element) {
             $unit = new Unit();
             $unit->setLabel($element['label']);
             $unit->setSymbol($element['symbol']);

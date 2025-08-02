@@ -1,4 +1,4 @@
-.PHONY: bash build up down restart logs sonar phpstan phpunit watch yarn-build yarn-watch yarn-install reset-db migration migrations-migrate migrations-diff fixtures-load
+.PHONY: bash phpcbf-phpcs phpcs phpcbf build up down restart logs sonar phpstan phpunit watch yarn-build yarn-watch yarn-install reset-db migration migrations-migrate migrations-diff fixtures-load
 
 migrations-diff:
 	rm -f migrations/*.php
@@ -73,3 +73,14 @@ phpstan:
 # Lancer les tests PHPUnit
 phpunit:
 	docker compose exec php vendor/bin/phpunit
+
+
+phpcbf:
+	@./vendor/bin/phpcbf --standard=PSR12 src/ || true
+
+
+phpcs:
+	@./vendor/bin/phpcs --standard=PSR12 src/ || true
+
+
+phpcbf-phpcs: phpcs phpcbf

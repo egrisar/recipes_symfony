@@ -15,7 +15,7 @@ class CategoryFixtures extends Fixture
 
     public function load(ObjectManager $manager): void
     {
-        foreach ($this->getData() as $element){
+        foreach ($this->getData() as $element) {
             $category = new Category();
             $category->setLabel($element['label']);
             $this->entityManager->persist($category);

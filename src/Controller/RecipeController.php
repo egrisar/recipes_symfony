@@ -1,6 +1,5 @@
 <?php
 
-
 namespace App\Controller;
 
 use App\Entity\Comment;
@@ -42,8 +41,7 @@ class RecipeController extends AbstractController
     public function search(
         Request $request,
         RecipeRepository $recipeRepository,
-    ): Response
-    {
+    ): Response {
         $search = new RecipeSearch();
 
         $form = $this->createForm(RecipeSearchType::class, $search, [
@@ -62,7 +60,7 @@ class RecipeController extends AbstractController
         $isAjax = str_contains($route, 'ajax');
         $user = $this->getUser();
 
-        if (!$user instanceof User){
+        if (!$user instanceof User) {
             throw new \Exception('Utilisateur inconnu');
         }
 
@@ -110,10 +108,10 @@ class RecipeController extends AbstractController
     #[Route('/recipe/new', name: 'recipe_new')]
     public function new(Request $request, EntityManagerInterface $entityManager, SluggerInterface $slugger): Response
     {
-        $recipe = new Recipe;
+        $recipe = new Recipe();
 
-        for ($i = 0; $i < 3; $i++){
-            $step = new Steps;
+        for ($i = 0; $i < 3; $i++) {
+            $step = new Steps();
             $step->setSort($i);
             $recipe->addStep($step);
             $recipe->addRecipeIngredient(new RecipeIngredient());
@@ -122,11 +120,11 @@ class RecipeController extends AbstractController
         $form = $this->createForm(RecipeType::class, $recipe);
 
         $form->handleRequest($request);
-        
+
         if ($form->isSubmitted() && $form->isValid()) {
             $user = $this->getUser();
 
-            if (!$user instanceof User){
+            if (!$user instanceof User) {
                 throw new \Exception('Utilisateur inconnu');
             }
 
@@ -135,10 +133,9 @@ class RecipeController extends AbstractController
 
             $imageFile = $form->get('image')->getData();
             if ($imageFile instanceof UploadedFile) {
-
                 $originalFilename = pathinfo($imageFile->getClientOriginalName(), PATHINFO_FILENAME);
                 $safeFilename = $slugger->slug($originalFilename);
-                $newFilename = $safeFilename.'-'.uniqid().'.'. $imageFile->guessExtension();
+                $newFilename = $safeFilename . '-' . uniqid() . '.' . $imageFile->guessExtension();
 
                 try {
                     $directory = $this->getParameter('recipe_images_directory');
@@ -146,7 +143,6 @@ class RecipeController extends AbstractController
                         throw new \Exception("Directory parameter 'recipe_images_directory' must be string");
                     }
                     $imageFile->move($directory, $newFilename);
-
                 } catch (FileException $e) {
                     throw new FileNotFound($e->getMessage());
                 }
@@ -173,14 +169,12 @@ class RecipeController extends AbstractController
         Request $request,
         Recipe $recipe,
         EntityManagerInterface $entityManager
-    ): Response
-    {
+    ): Response {
         $form = $this->createForm(RecipeType::class, $recipe);
 
         $form->handleRequest($request);
-        
-        if ($form->isSubmitted() && $form->isValid()) {
 
+        if ($form->isSubmitted() && $form->isValid()) {
             $this->cleanRecipeIngredientsAndSteps($recipe);
 
             $entityManager->persist($recipe);
@@ -195,23 +189,20 @@ class RecipeController extends AbstractController
             'form' => $form->createView(),
         ]);
     }
-    
+
     #[Route('/recipe/{id}/show', name: 'recipe_show')]
     public function show(
         Recipe $recipe,
-    ): Response
-    {
+    ): Response {
         return $this->render('recipe/show.html.twig', [
             'recipe' => $recipe,
         ]);
-    
     }
 
     #[Route('/recipe/{id}/favoris', name: 'recipe_favoris')]
     public function favoris(
         Recipe $recipe,
-    ): JsonResponse
-    {
+    ): JsonResponse {
         $recipe->setFavoris(!$recipe->getFavoris());
         $this->entityManager->flush();
 
@@ -221,8 +212,7 @@ class RecipeController extends AbstractController
     #[Route('/recipe/{id}/isPublic', name: 'recipe_isPublic')]
     public function isPublic(
         Recipe $recipe,
-    ): JsonResponse
-    {
+    ): JsonResponse {
         $recipe->setIsPublic(!$recipe->isPublic());
         $this->entityManager->flush();
 
@@ -236,11 +226,10 @@ class RecipeController extends AbstractController
     public function addNote(
         Request $request,
         Recipe $recipe,
-    ): JsonResponse
-    {
+    ): JsonResponse {
         $content = (string) $request->request->get('content');
 
-        $note = new Note;
+        $note = new Note();
         $note
             ->setContent($content)
             ->setRecipe($recipe)
@@ -259,12 +248,11 @@ class RecipeController extends AbstractController
     public function addComment(
         Request $request,
         Recipe $recipe,
-    ): JsonResponse
-    {
+    ): JsonResponse {
 
         $user = $this->getUser();
 
-        if (!$user instanceof User){
+        if (!$user instanceof User) {
             throw new \Exception('Utilisateur inconnu');
         }
 

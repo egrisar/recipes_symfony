@@ -17,9 +17,7 @@ class AppCustomAuthenticator extends AbstractAuthenticator
 {
     public function __construct(
         private readonly UrlGeneratorInterface $urlGenerator
-    )
-    {
-
+    ) {
     }
     public function supports(Request $request): ?bool
     {

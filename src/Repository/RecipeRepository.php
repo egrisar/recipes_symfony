@@ -37,7 +37,7 @@ class RecipeRepository extends ServiceEntityRepository
 
         if ($search->getTitleRecipe()) {
             $qb->andWhere('r.title LIKE :title')
-                ->setParameter('title', '%'.$search->getTitleRecipe().'%');
+                ->setParameter('title', '%' . $search->getTitleRecipe() . '%');
         }
 
         if ($search->getCategoryRecipe()) {

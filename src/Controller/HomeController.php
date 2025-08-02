@@ -1,6 +1,5 @@
 <?php
 
-
 namespace App\Controller;
 
 use Symfony\Component\HttpFoundation\Response;
@@ -19,6 +18,5 @@ class HomeController extends AbstractController
         return $this->render('home/index.html.twig', [
             'message' => $message,
         ]);
-    
     }
 }

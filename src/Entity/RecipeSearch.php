@@ -71,5 +71,4 @@ class RecipeSearch
 
         return $this;
     }
-
 }

@@ -25,7 +25,7 @@ class IngredienFixtures extends Fixture implements DependentFixtureInterface
             'Centilitre'
         ]);
 
-        foreach ($this->getData() as $element){
+        foreach ($this->getData() as $element) {
             $type = new Ingredient();
             $type->setLabel($element['label']);
 
@@ -64,9 +64,9 @@ class IngredienFixtures extends Fixture implements DependentFixtureInterface
         $units = [];
         $unitRepository = $this->entityManager->getRepository(Unit::class);
 
-        foreach ($labels as $label){
+        foreach ($labels as $label) {
             $unit = $unitRepository->findOneBy(['label' => $label]);
-            if ($unit){
+            if ($unit) {
                 $units[$label] = $unit;
             }
         }
@@ -80,6 +80,4 @@ class IngredienFixtures extends Fixture implements DependentFixtureInterface
             CategoryFixtures::class,
         ];
     }
-
-
 }

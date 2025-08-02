@@ -48,8 +48,7 @@ class Note
 
     public function setDate(
         \DateTimeInterface $date = new \DateTime('now', new \DateTimeZone('Europe/Paris'))
-    ): static
-    {
+    ): static {
         $this->date = $date;
 
         return $this;

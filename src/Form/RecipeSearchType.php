@@ -54,7 +54,6 @@ class RecipeSearchType extends AbstractType
                 ],
                 'placeholder' => 'Catégorie',
             ]);
-
     }
 
     public function configureOptions(OptionsResolver $resolver): void

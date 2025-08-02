@@ -2,16 +2,12 @@
 
 declare(strict_types=1);
 
-
 namespace App\Form;
 
 use App\Entity\Ingredient;
 use App\Entity\RecipeIngredient;
-
-
 use App\Entity\RecipePersonalIngredient;
 use App\Entity\Unit;
-
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\NumberType;

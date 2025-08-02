@@ -73,7 +73,12 @@ class Recipe
     /**
      * @var Collection<int, RecipePersonalIngredient>
      */
-    #[ORM\OneToMany(targetEntity: RecipePersonalIngredient::class, mappedBy: 'recipe', cascade: ['persist', 'remove'], orphanRemoval: true)]
+    #[ORM\OneToMany(
+        targetEntity: RecipePersonalIngredient::class,
+        mappedBy: 'recipe',
+        cascade: ['persist', 'remove'],
+        orphanRemoval: true
+    )]
     private Collection $recipePersonalIngredients;
 
     public function __construct()
@@ -102,9 +107,9 @@ class Recipe
         return $this;
     }
 
-    public function getFavoris() : ?bool
+    public function getFavoris(): ?bool
     {
-        return $this->favoris; 
+        return $this->favoris;
     }
 
     public function setFavoris(bool $favoris): static

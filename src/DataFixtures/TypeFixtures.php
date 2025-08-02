@@ -22,7 +22,7 @@ class TypeFixtures extends Fixture implements DependentFixtureInterface
             'Salée'
         ]);
 
-        foreach ($this->getData() as $element){
+        foreach ($this->getData() as $element) {
             $type = new Type();
             $type->setLabel($element['label']);
 
@@ -61,9 +61,9 @@ class TypeFixtures extends Fixture implements DependentFixtureInterface
         $categories = [];
         $catRepository = $this->entityManager->getRepository(Category::class);
 
-        foreach ($labels as $label){
+        foreach ($labels as $label) {
             $category = $catRepository->findOneBy(['label' => $label]);
-            if ($category){
+            if ($category) {
                 $categories[$label] = $category;
             }
         }
@@ -77,6 +77,4 @@ class TypeFixtures extends Fixture implements DependentFixtureInterface
             CategoryFixtures::class,
         ];
     }
-
-
 }
