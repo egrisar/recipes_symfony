@@ -1,3 +1,6 @@
+# -------------------
+# Symfony & Framework
+# -------------------
 
 ###> symfony/framework-bundle ###
 /.env.local
@@ -9,6 +12,10 @@
 /vendor/
 ###< symfony/framework-bundle ###
 
+# -------------------
+# PHPUnit
+# -------------------
+
 ###> phpunit/phpunit ###
 /phpunit.xml
 .phpunit.result.cache
@@ -18,6 +25,10 @@
 .phpunit.result.cache
 /phpunit.xml
 ###< symfony/phpunit-bridge ###
+
+# -------------------
+# Asset Management
+# -------------------
 
 ###> symfony/asset-mapper ###
 /public/assets/
@@ -30,3 +41,45 @@
 npm-debug.log
 yarn-error.log
 ###< symfony/webpack-encore-bundle ###
+
+# -------------------
+# IDEs & Editors
+# -------------------
+
+/.idea/
+/.idea/*
+
+# -------------------
+# Docker
+# -------------------
+
+# Ignore binaire phpstan (si utilisé)
+/phpstan.phar
+
+# Optionnel : ignore fichiers override si tu en as
+docker-compose.override.yml
+docker-compose.override.yml.example
+
+# -------------------
+# Uploads, Logs, Cache
+# -------------------
+
+/public/uploads/
+
+*.log
+*.cache
+
+# -------------------
+# System files
+# -------------------
+
+# MacOS
+.DS_Store
+
+# Windows
+Thumbs.db
+
+# Vim swap files
+*.swp
+*~
+
