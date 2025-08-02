@@ -1,6 +1,7 @@
 import $ from 'jquery';
 
 $(document).ready(function () {
+
     $('.btnFavoris').on('click', function () {
         const button = $(this);
         const icon = button.find('i');
@@ -16,6 +17,7 @@ $(document).ready(function () {
             }
         });
     });
+
     $('.recipePublic .form-check-input').on('click', function () {
         const $switchRecipe = $(this);
         const $labelRecipe = $(this).siblings('.form-check-label');
@@ -99,4 +101,25 @@ $(document).ready(function () {
             }
         })
     }
+
+    /*******
+     DELETE RECIPE NOTE
+     */
+    $('.deleteNote').on('click', function(){
+        const noteId = $(this).data('note-id');
+
+        openConfirmModal("Voulez vous vraimment supprimer cette note ?", () => {
+            $.ajax({
+                url: url_recipe_isPublic,
+                type: 'GET',
+                success: function (response) {
+
+                },
+                error: function (xhr){
+                    alert("Erreur lors du changement du statut.");
+                }
+            })
+        })
+
+    })
 });

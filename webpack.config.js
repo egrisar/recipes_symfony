@@ -11,6 +11,7 @@ Encore
     .addEntry('show-recipe', './assets/js/show.js')
     .addEntry('form-recipe', './assets/js/form.js')
     .addEntry('select2', './assets/js/select2.js')
+    .addEntry('modal', './assets/js/modal.js')
 
     // Ajouter un fichier CSS principal
     .addStyleEntry('custom', './assets/styles/custom.scss')

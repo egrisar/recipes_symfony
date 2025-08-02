@@ -114,8 +114,11 @@
                 {% for note in recipe.notes|reverse %}
                     <div class="mb-4">
                         <p class="mb-2">{{ note.content|nl2br }}</p>
-                        <p class="fw-bold mb-1">
+                        <p class="fw-bold mb-1 d-flex justify-content-between">
                             {{ note.date|date('d/m/Y H:i') }}
+                            <button class="btn deleteNote" data-note-id="{{ note.id }}">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
                         </p>
                         <div class="mb-1 mt-2 border border-primary opacity-25 rounded"></div>
                     </div>
@@ -155,6 +158,8 @@
         {% endif %}
 
         <div class="position-absolute top-0 end-0 translate-middle-x d-flex flex-column align-items-center justify-content-center" style="right: -110px !important;">
+{#        <div class="position-fixed top-50 end-0 translate-middle-y d-flex flex-column align-items-center justify-content-center me-3">#}
+
             <button class="btn btnFavoris my-1" title="Ajouter/retirer la recette des favoris">
                 <i class="{{ recipe.favoris ? 'fa-solid text-primary' : 'fa-regular' }} fs-2 fa-heart"></i>
             </button>
@@ -172,6 +177,7 @@
     </div>
 </div>
 
+
 {% endblock %}
 
 {% block stylesheets %}
@@ -185,5 +191,6 @@
         const url_recipe_note ="{{ path('recipe_note', {'id': recipe.id}) }}";
         const url_recipe_comment ="{{ path('recipe_comment', {'id': recipe.id}) }}";
     </script>
+    {{ encore_entry_script_tags('modal') }}
     {{ encore_entry_script_tags('show-recipe') }}
 {% endblock %}
