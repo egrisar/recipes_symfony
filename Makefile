@@ -1,0 +1,75 @@
+.PHONY: bash build up down restart logs sonar phpstan phpunit watch yarn-build yarn-watch yarn-install reset-db migration migrations-migrate migrations-diff fixtures-load
+
+migrations-diff:
+	rm -f migrations/*.php
+	docker compose exec php php bin/console doctrine:migrations:diff
+
+migrations-migrate:
+	docker compose exec php php bin/console doctrine:migrations:migrate --no-interaction
+
+migration:
+	${MAKE} migrations-diff
+	${MAKE} migrations-migrate
+
+fixtures-load:
+	docker compose exec php php bin/console doctrine:fixtures:load --append --no-interaction
+
+reset-db:
+	rm -f migrations/*.php
+	docker compose exec php php bin/console cache:clear
+	docker compose exec php php bin/console doctrine:database:drop --force
+	docker compose exec php php bin/console doctrine:database:create
+	docker compose exec php php bin/console doctrine:migrations:diff
+	docker compose exec php php bin/console doctrine:migrations:migrate --no-interaction
+	docker compose exec php php bin/console doctrine:fixtures:load --no-interaction
+
+fixtures-load:
+	docker compose exec php php bin/console doctrine:fixtures:load --no-interaction
+
+
+# Ouvre un shell dans le conteneur PHP
+bash:
+	docker exec -it php bash
+
+# Lancer les conteneurs Docker
+build:
+	docker compose up -d --build
+
+
+# Lancer les conteneurs Docker
+up:
+	docker compose up -d --remove-orphans
+
+# Stopper les conteneurs Docker
+down:
+	docker compose down
+
+restart:
+	${MAKE} down
+	${MAKE} up
+
+# Afficher les logs de tous les services
+logs:
+	docker compose logs -f
+
+yarn-install:
+	docker exec php yarn install
+
+yarn-build:
+	docker exec php yarn encore dev
+
+yarn-watch:
+	docker exec php yarn encore dev --watch
+
+
+# Lancer SonarScanner
+sonar:
+	sonar-scanner
+
+# Analyse statique avec PHPStan
+phpstan:
+	docker exec -it php vendor/bin/phpstan analyse
+
+# Lancer les tests PHPUnit
+phpunit:
+	docker exec -it php vendor/bin/phpunit

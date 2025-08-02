@@ -11,6 +11,9 @@
 /public/bundles/
 /var/
 /vendor/
+/tools/
+.scannerwork/
+
 ###< symfony/framework-bundle ###
 
 # -------------------

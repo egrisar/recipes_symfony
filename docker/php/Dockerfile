@@ -11,6 +11,10 @@ RUN apt-get update && apt-get install -y \
     wget \
     && apt-get clean
 
+RUN curl -fsSL https://deb.nodesource.com/setup_18.x | bash - \
+    && apt-get install -y nodejs \
+    && npm install -g yarn
+
 RUN wget -O /usr/local/share/ca-certificates/lets-encrypt-r3.crt https://letsencrypt.org/certs/lets-encrypt-r3.pem \
     && update-ca-certificates
 
