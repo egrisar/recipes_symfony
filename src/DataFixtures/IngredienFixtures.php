@@ -38,6 +38,9 @@ class IngredienFixtures extends Fixture implements DependentFixtureInterface
         $manager->flush();
     }
 
+    /**
+     * @return array<int, array<string, string>>
+     */
     public function getData(): array
     {
         return [
@@ -52,6 +55,10 @@ class IngredienFixtures extends Fixture implements DependentFixtureInterface
         ];
     }
 
+    /**
+     * @param string[] $labels
+     * @return Unit[]
+     */
     private function getUnitByLabel(array $labels): array
     {
         $units = [];

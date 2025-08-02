@@ -29,7 +29,7 @@ fixtures-load:
 
 # Ouvre un shell dans le conteneur PHP
 bash:
-	docker exec -it php bash
+	docker compose exec php bash
 
 # Lancer les conteneurs Docker
 build:
@@ -68,8 +68,8 @@ sonar:
 
 # Analyse statique avec PHPStan
 phpstan:
-	docker exec -it php vendor/bin/phpstan analyse
+	docker compose exec php php -d memory_limit=512M vendor/bin/phpstan analyse
 
 # Lancer les tests PHPUnit
 phpunit:
-	docker exec -it php vendor/bin/phpunit
+	docker compose exec php vendor/bin/phpunit

@@ -9,6 +9,15 @@ use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\Persistence\ObjectManager;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 
+/**
+ * @phpstan-type UserFixture array{
+ *     email: string,
+ *     password: string,
+ *     firstName: string,
+ *     lastName: string,
+ *     roles: list<string>
+ * }
+ */
 class UserFixtures extends Fixture
 {
     public function __construct(
@@ -24,7 +33,7 @@ class UserFixtures extends Fixture
             $user = new User();
             $user
                 ->setEmail($element['email'])
-                ->setRoles($element['role'])
+                ->setRoles($element['roles'])
                 ->setFirstName($element['firstName'])
                 ->setLastName($element['lastName']);
 
@@ -37,6 +46,9 @@ class UserFixtures extends Fixture
         $manager->flush();
     }
 
+    /**
+     * @return list<UserFixture>
+     */
     public function getData(): array
     {
         return [
@@ -45,14 +57,14 @@ class UserFixtures extends Fixture
                 "password" => "adminpassword",
                 'firstName' => 'Admin',
                 'lastName' => 'Exemple',
-                "role" => ['ROLE_ADMIN']
+                "roles" => ['ROLE_ADMIN']
             ],
             [
                 "email" => "user@exemple.com",
                 "password" => "userpassword",
                 'firstName' => 'User',
                 'lastName' => 'Exemple',
-                "role" => ['ROLE_USER']
+                "roles" => ['ROLE_USER']
             ]
         ];
     }

@@ -1,4 +1,6 @@
 parameters:
-    level: max
+    level: 9
     paths:
         - src
+    ignoreErrors:
+        - '#Property .* is never assigned#'

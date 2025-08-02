@@ -16,6 +16,7 @@ use App\Repository\RecipeRepository;
 use Doctrine\Migrations\Configuration\Exception\FileNotFound;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\HttpFoundation\File\Exception\FileException;
+use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\HttpFoundation\Response;
@@ -51,8 +52,14 @@ class RecipeController extends AbstractController
 
         $form->handleRequest($request);
 
-        $isFavoris = str_contains($request->get('_route'), 'favoris');
-        $isAjax = str_contains($request->get('_route'), 'ajax');
+        $route = $request->get('_route');
+
+        if (!is_string($route)) {
+            throw new \Exception("Route parameter '_route' must be string");
+        }
+
+        $isFavoris = str_contains($route, 'favoris');
+        $isAjax = str_contains($route, 'ajax');
         $user = $this->getUser();
 
         if (!$user instanceof User){
@@ -97,6 +104,9 @@ class RecipeController extends AbstractController
         }
     }
 
+    /**
+     * @throws \Exception
+     */
     #[Route('/recipe/new', name: 'recipe_new')]
     public function new(Request $request, EntityManagerInterface $entityManager, SluggerInterface $slugger): Response
     {
@@ -114,20 +124,29 @@ class RecipeController extends AbstractController
         $form->handleRequest($request);
         
         if ($form->isSubmitted() && $form->isValid()) {
-            $recipe->setOwner($this->getUser());
+            $user = $this->getUser();
+
+            if (!$user instanceof User){
+                throw new \Exception('Utilisateur inconnu');
+            }
+
+            $recipe->setOwner($user);
             $recipe->setIsPublic(false);
 
             $imageFile = $form->get('image')->getData();
-            if ($imageFile) {
+            if ($imageFile instanceof UploadedFile) {
+
                 $originalFilename = pathinfo($imageFile->getClientOriginalName(), PATHINFO_FILENAME);
                 $safeFilename = $slugger->slug($originalFilename);
-                $newFilename = $safeFilename.'-'.uniqid().'.'.$imageFile->guessExtension();
+                $newFilename = $safeFilename.'-'.uniqid().'.'. $imageFile->guessExtension();
 
                 try {
-                    $imageFile->move(
-                        $this->getParameter('recipe_images_directory'),
-                        $newFilename
-                    );
+                    $directory = $this->getParameter('recipe_images_directory');
+                    if (!is_string($directory)) {
+                        throw new \Exception("Directory parameter 'recipe_images_directory' must be string");
+                    }
+                    $imageFile->move($directory, $newFilename);
+
                 } catch (FileException $e) {
                     throw new FileNotFound($e->getMessage());
                 }
@@ -219,7 +238,7 @@ class RecipeController extends AbstractController
         Recipe $recipe,
     ): JsonResponse
     {
-        $content = $request->request->get('content');
+        $content = (string) $request->request->get('content');
 
         $note = new Note;
         $note
@@ -242,14 +261,21 @@ class RecipeController extends AbstractController
         Recipe $recipe,
     ): JsonResponse
     {
-        $content = $request->request->get('content');
+
+        $user = $this->getUser();
+
+        if (!$user instanceof User){
+            throw new \Exception('Utilisateur inconnu');
+        }
+
+        $content = (string) $request->request->get('content');
 
         $comment = new Comment();
         $comment
             ->setContent($content)
             ->setRecipe($recipe)
             ->setDate()
-            ->setOwner($this->getUser());
+            ->setOwner($user);
 
         $this->entityManager->persist($comment);
         $this->entityManager->flush();

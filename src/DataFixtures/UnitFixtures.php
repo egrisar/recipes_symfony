@@ -26,6 +26,9 @@ class UnitFixtures extends Fixture
         $manager->flush();
     }
 
+    /**
+     * @return array<int, array<string, string>>
+     */
     public function getData(): array
     {
         return [

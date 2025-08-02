@@ -29,8 +29,8 @@ class AppCustomAuthenticator extends AbstractAuthenticator
 
     public function authenticate(Request $request): Passport
     {
-        $email = $request->request->get('email');
-        $password = $request->request->get('password');
+        $email = (string) $request->request->get('email');
+        $password = (string) $request->request->get('password');
 
         return new Passport(
             new UserBadge($email),

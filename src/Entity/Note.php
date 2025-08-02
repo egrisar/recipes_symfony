@@ -46,9 +46,6 @@ class Note
         return $this->date;
     }
 
-    /**
-     * @throws \DateMalformedStringException
-     */
     public function setDate(
         \DateTimeInterface $date = new \DateTime('now', new \DateTimeZone('Europe/Paris'))
     ): static

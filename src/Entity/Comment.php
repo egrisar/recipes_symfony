@@ -3,6 +3,7 @@
 namespace App\Entity;
 
 use App\Repository\CommentRepository;
+use DateTime;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
@@ -37,11 +38,8 @@ class Comment
         return $this->date;
     }
 
-    /**
-     * @throws \DateMalformedStringException
-     */
     public function setDate(
-        \DateTimeInterface $date = new \DateTime('now', new \DateTimeZone('Europe/Paris'))
+        \DateTimeInterface $date = new DateTime('now', new \DateTimeZone('Europe/Paris'))
     ): static
     {
         $this->date = $date;

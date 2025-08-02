@@ -21,33 +21,38 @@ class RecipeRepository extends ServiceEntityRepository
         parent::__construct($registry, Recipe::class);
     }
 
+    /**
+     * @return list<array<string, mixed>>
+     */
     public function findBySearch(RecipeSearch $search, bool $favoris, User $owner): array
     {
-
         $qb = $this->createQueryBuilder('r')
-            -> andWhere('r.owner = :owner')
+            ->andWhere('r.owner = :owner')
             ->setParameter('owner', $owner);
 
         if ($favoris) {
             $qb->andWhere('r.favoris = :favoris')
-            ->setParameter('favoris', true);
+                ->setParameter('favoris', true);
         }
 
-        if ($search->getTitleRecipe()){
+        if ($search->getTitleRecipe()) {
             $qb->andWhere('r.title LIKE :title')
                 ->setParameter('title', '%'.$search->getTitleRecipe().'%');
         }
 
-        if ($search->getCategoryRecipe()){
+        if ($search->getCategoryRecipe()) {
             $qb->andWhere('r.category = :category')
                 ->setParameter('category', $search->getCategoryRecipe());
         }
 
-        if ($search->getTypeRecipe()){
+        if ($search->getTypeRecipe()) {
             $qb->andWhere('r.type = :type')
                 ->setParameter('type', $search->getTypeRecipe());
         }
 
-        return $qb->getQuery()->getResult();
+        /** @var list<array<string, mixed>> $result */
+        $result = $qb->getQuery()->getArrayResult();
+
+        return $result;
     }
 }
