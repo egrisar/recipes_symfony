@@ -112,7 +112,7 @@
                     id="recipeNotes-container"
             >
                 {% for note in recipe.notes|reverse %}
-                    <div class="mb-4">
+                    <div class="mb-4 recipeNote-container">
                         <p class="mb-2">{{ note.content|nl2br }}</p>
                         <p class="fw-bold mb-1 d-flex justify-content-between">
                             {{ note.date|date('d/m/Y H:i') }}
@@ -130,7 +130,7 @@
                 <h3>COMMENTAIRES :</h3>
                 {% if app.user is not same as(recipe.owner) %}
                 <div class="newComment my-4 d-flex flex-column">
-                    <label for="commentContent"></label><textarea id="commentContent" placeholder="Écrire une note"></textarea>
+                    <label for="commentContent" class="sr-only">Commentaires</label><textarea id="commentContent" placeholder="Écrire une note"></textarea>
                     <div class="d-flex justify-content-end mt-2">
                         <button type="button" class="addCommentContent text-white btn btn-secondary" disabled>
                             Ajouter
@@ -171,8 +171,11 @@
             </button>
             <div class="recipePublic ps-0 my-2 form-check form-switch text-secondary d-flex flex-column align-items-center">
                 <label for="publicSwitch" class="form-check-label text-center">{% if recipe.isPublic %}Publique{% else %}Privée{% endif %}</label>
-                <input class="form-check-input mt-2 mx-auto" title="Statut de la recette" type="checkbox" id="publicSwitch" {% if recipe.isPublic %}checked{% endif %}>
+                <input class="form-check-input my-2 mx-auto" title="Statut de la recette" type="checkbox" id="publicSwitch" {% if recipe.isPublic %}checked{% endif %}>
             </div>
+            <button class="copyLink btn my-1 {% if not recipe.isPublic %}d-none{% endif %}" title="Copier le lien de la recette">
+                <i class="fa-solid fa-share fs-2"></i>
+            </button>
         </div>
     </div>
 </div>
@@ -190,6 +193,8 @@
         const url_recipe_isPublic ="{{ path('recipe_isPublic', {'id': recipe.id}) }}";
         const url_recipe_note ="{{ path('recipe_note', {'id': recipe.id}) }}";
         const url_recipe_comment ="{{ path('recipe_comment', {'id': recipe.id}) }}";
+        const url_recipe_delete_note ="{{ path('recipe_delete_note', {'id': recipe.id}) }}";
+        const recipeUrl ="{{ recipeUrl }}";
     </script>
     {{ encore_entry_script_tags('modal') }}
     {{ encore_entry_script_tags('show-recipe') }}

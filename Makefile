@@ -53,13 +53,14 @@ logs:
 	docker compose logs -f
 
 yarn-install:
-	docker exec php yarn install
+	docker compose exec node yarn install
 
 yarn-build:
-	docker exec php yarn encore dev
+	docker compose exec node yarn encore dev
 
 yarn-watch:
-	docker exec php yarn encore dev --watch
+	docker compose exec node  yarn encore dev --watch
+
 
 
 # Lancer SonarScanner

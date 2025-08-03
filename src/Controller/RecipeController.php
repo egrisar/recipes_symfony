@@ -11,6 +11,7 @@ use App\Entity\Steps;
 use App\Entity\User;
 use App\Form\RecipeSearchType;
 use App\Form\RecipeType;
+use App\Repository\NoteRepository;
 use App\Repository\RecipeRepository;
 use Doctrine\Migrations\Configuration\Exception\FileNotFound;
 use Doctrine\ORM\EntityManagerInterface;
@@ -22,6 +23,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Component\String\Slugger\SluggerInterface;
 
 class RecipeController extends AbstractController
@@ -196,6 +198,11 @@ class RecipeController extends AbstractController
     ): Response {
         return $this->render('recipe/show.html.twig', [
             'recipe' => $recipe,
+            'recipeUrl' => $this->generateUrl(
+                'recipe_show',
+                ['id' => $recipe->getId()],
+                UrlGeneratorInterface::ABSOLUTE_URL
+            ),
         ]);
     }
 
@@ -236,6 +243,32 @@ class RecipeController extends AbstractController
             ->setDate();
 
         $this->entityManager->persist($note);
+        $this->entityManager->flush();
+
+        return new JsonResponse([
+            'success' => true,
+            'noteId' => $note->getId()
+        ]);
+    }
+
+
+    /**
+     * @throws \Exception
+     */
+    #[Route('/recipe/{id}/note', name: 'recipe_delete_note', methods: ['DELETE'])]
+    public function deleteNote(
+        Request $request,
+        NoteRepository $noteRepository,
+    ): JsonResponse {
+
+        $noteId = (int) $request->request->get('id');
+        $note = $noteRepository->findOneBy(['id' => $noteId]);
+
+        if (!$note instanceof Note) {
+            throw new \Exception("La note n'existe pas");
+        }
+
+        $this->entityManager->remove($note);
         $this->entityManager->flush();
 
         return new JsonResponse(['success' => true]);
