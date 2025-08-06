@@ -21,7 +21,9 @@ use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Validator\Constraints\Email;
 use Symfony\Component\Validator\Constraints\File;
+use Symfony\Component\Validator\Constraints\Length;
 use Symfony\Component\Validator\Constraints\NotBlank;
+use Symfony\Component\Validator\Constraints\Regex;
 
 class RegisterType extends AbstractType
 {
@@ -116,11 +118,24 @@ class RegisterType extends AbstractType
                     'label' => false,
                     'attr' => [
                         'placeholder' => 'Mot de passe',
+                        'autocomplete' => 'new-password',
                     ],
                     'constraints' => [
                         new NotBlank(
                             [
-                                'message' => 'Ce champ est obligatoire'
+                                'message' => 'Le mot de passe et sa confirmation sont obligatoires'
+                            ]
+                        ),
+                        new length(
+                            [
+                                'min' => 8,
+                                'minMessage' => 'Le mot de passe doit contenir au moins {{ limit }} caractères.'
+                            ]
+                        ),
+                        new Regex(
+                            [
+                                'pattern' => '/^(?=.*\d)(?=.*[\W_]).+$/',
+                                'message' => 'Le mot de passe doit contenir au moins un chiffre et un caractère spécial.'
                             ]
                         )
                     ]
@@ -129,14 +144,8 @@ class RegisterType extends AbstractType
                     'label' => false,
                     'attr' => [
                         'placeholder' => 'Confirmation du mot de passe',
+                        'autocomplete' => 'new-password',
                     ],
-                    'constraints' => [
-                        new NotBlank(
-                            [
-                                'message' => 'Ce champ est obligatoire'
-                            ]
-                        )
-                    ]
                 ],
             ])
         ;

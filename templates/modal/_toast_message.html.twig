@@ -1,10 +1,31 @@
+{% set flashClasses = {
+    'success': 'bg-success',
+    'error': 'bg-danger',
+    'info': 'bg-info',
+    'warning': 'bg-warning'
+} %}
+
 <div class="toast-container position-fixed bottom-0 end-0 p-3">
-    <div id="toastMessage" class="toast align-items-center text-white bg-primary border-0" role="alert">
+    {% for type, messages in app.flashes %}
+        {% set cssClass = flashClasses[type]|default('bg-primary') %}
+        {% for message in messages %}
+            <div class="toast align-items-center text-white {{ cssClass }} border-0" role="alert">
+                <div class="d-flex">
+                    <div class="toast-body">
+                        {{ message }}
+                    </div>
+                    <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+                </div>
+            </div>
+        {% endfor %}
+    {% endfor %}
+
+    <div id="js-toast-template" class="toast align-items-center text-white bg-primary border-0 d-none" role="alert" aria-live="assertive" aria-atomic="true">
         <div class="d-flex">
-            <div class="toast-body">
+            <div class="toast-body" id="js-toast-message">
                 <!-- CONTENT TOAST MESSAGE -->
             </div>
-            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Fermer"></button>
         </div>
     </div>
 </div>

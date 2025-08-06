@@ -1,39 +1,28 @@
-<!DOCTYPE html>
-<html lang="fr">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>{% block title %}Mes recettes{% endblock %}</title>
-        <link rel="stylesheet" href="{{ asset('build/app.css') }}">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cropperjs@1.6.1/dist/cropper.min.css">
+{% extends 'base.html.twig' %}
 
-        {{ encore_entry_link_tags('base') }}
-        {{ encore_entry_link_tags('custom') }}
-        {{ encore_entry_link_tags('login') }}
+{% block title %}Connexion{% endblock %}
 
-        {% block stylesheets %}{% endblock %}
-        {% block javascripts %}{% endblock %}
-    </head>
-    <body>
-        <main>
-            {% block body %}
-                <div class="d-flex justify-content-center align-items-center min-vh-100">
-                    <div class="login-container bg-white">
-                        <form method="post" class="login-form ">
-                            <div class="d-flex justify-content-center">
-                                <h2 class="mb-5 mt-1">Connexion</h2>
-                            </div>
-                            <input type="text" name="_username" placeholder="Identifiant" required>
-                            <input type="password" name="_password" placeholder="Mot de passe" required>
-                            <button type="submit" class="btn btn-primary py-2 my-3">Connexion</button>
-                        </form>
-                    </div>
+{% block body %}
+    <div class="d-flex justify-content-center align-items-center min-vh-100">
+        <div class="login-container bg-white">
+            <form method="post" class="login-form">
+                <div class="d-flex justify-content-center">
+                    <h2 class="mb-5 mt-1">Connexion</h2>
                 </div>
-            {% endblock %}
-        </main>
+                <input type="text" name="email" placeholder="Identifiant" required>
+                <input type="password" name="password" placeholder="Mot de passe" required>
+                <button type="submit" class="btn btn-primary py-2 my-3">Connexion</button>
+                <div class="d-flex flex-column align-items-end">
+                    <a class="text-secondary" href="{{ path("app_register") }}">S'inscrire</a>
+                    <a class="text-secondary" href="{{ path("app_login") }}">Mot de passe oublié</a>
+                </div>
+            </form>
+        </div>
+    </div>
+{% endblock %}
 
-        <footer>
-        </footer>
-    </body>
-</html>
+{% block stylesheets %}
+    {{ encore_entry_link_tags('login') }}
+{% endblock %}
+{% block javascripts %}
+{% endblock %}

@@ -145,7 +145,7 @@ $(document).ready(function () {
      */
     $(document).on('click', '.copyLink', function (){
         navigator.clipboard.writeText(recipeUrl).then(() => {
-            showToast("Lien copié dans le presse-papier !");
+            showToast("Lien copié dans le presse-papier !", 'bg-success');
         });
     });
 });

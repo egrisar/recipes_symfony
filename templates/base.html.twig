@@ -9,65 +9,34 @@
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cropperjs@1.6.1/dist/cropper.min.css">
         <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-
-        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-        <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
 
         {{ encore_entry_link_tags('base') }}
         {{ encore_entry_link_tags('custom') }}
+        {{ encore_entry_script_tags('modal') }}
 
 
+        {% block stylesheets %}{% endblock %}
 
     </head>
     <body>
-        <header>
-            <div class="container">
-                <nav class="navbar navbar-expand ">
-                    <div class=" bg-white pt-2 pb-2 col-10 mx-auto my-3" id="nav_div">
-                        <ul class="navbar-nav d-flex justify-content-between align-items-center w-100">
-                            <div class="d-flex flex-grow-1">
-                                <li class="nav-item">
-                                    <a class="nav-link ms-4 me-3 fs-5" id="nav_a" href="{{ path('recipe_search') }}">ACCUEIL</a>
-                                </li>
-                                <li class="nav-item">
-                                    <a class="nav-link mx-3 fs-5" id="nav_a" href="{{ path('recipe_search') }}">RECETTES</a>
-                                </li>
-                                <li class="nav-item">
-                                    <a class="nav-link mx-3 fs-5" href="{{ path('recipe_search_favoris') }}">FAVORIS</a>
-                                </li>
-                            </div>
-
-                            <div class="d-flex align-items-center">
-                                <li class="nav-item">
-                                    <p class="nav-link ms-3 me-1 p-0 m-0 text-primary fs-5">{{ app.user.lastName }}</p>
-                                </li>
-                                <li class="nav-item">
-                                    <a class="nav-link me-3 fw-bold text-primary fs-5" href="{{ path('app_logout') }}"><i class="fas fa-right-from-bracket"></i></a>
-                                </li>
-                            </div>
-                        </ul>
-
-                    </div> 
-                </nav>
-            </div>
-        </header>
+        {% block navbar %}{% endblock %}
 
         <main>
-            {% block body %}
-
-            {% endblock %}
+            {% block body %}{% endblock %}
         </main>
 
         {% include 'modal/_modal_confirm.html.twig' %}
         {% include 'modal/_toast_message.html.twig' %}
 
-        {% block stylesheets %}{% endblock %}
-        {% block javascripts %}
-        {% endblock %}
-
         <footer>
             <p>&copy; 2025 - Mon site</p>
         </footer>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+        {% block javascripts %}
+        {% endblock %}
     </body>
 </html>
