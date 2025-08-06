@@ -1,0 +1,36 @@
+{% extends 'base.html.twig' %}
+
+{% block navbar %}
+    <header>
+        <div class="container">
+            <nav class="navbar navbar-expand ">
+                <div class=" bg-white pt-2 pb-2 col-10 mx-auto my-3" id="nav_div">
+                    <ul class="navbar-nav d-flex justify-content-between align-items-center w-100">
+                        <div class="d-flex flex-grow-1">
+                            <li class="nav-item">
+                                <a class="nav-link ms-4 me-3 fs-5" id="nav_a" href="{{ path('recipe_search') }}">ACCUEIL</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link mx-3 fs-5" id="nav_a" href="{{ path('recipe_search') }}">RECETTES</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link mx-3 fs-5" href="{{ path('recipe_search_favoris') }}">FAVORIS</a>
+                            </li>
+                        </div>
+
+                        <div class="d-flex align-items-center">
+                            <li class="nav-item">
+                                <p class="nav-link ms-3 me-1 p-0 m-0 text-primary fs-5">{{ app.user.lastName }}</p>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link me-3 fw-bold text-primary fs-5" href="{{ path('app_logout') }}"><i class="fas fa-right-from-bracket"></i></a>
+                            </li>
+                        </div>
+                    </ul>
+
+                </div>
+            </nav>
+        </div>
+    </header>
+{% endblock %}
+

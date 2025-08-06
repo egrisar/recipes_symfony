@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>{% block title %}Mes recettes{% endblock %}</title>
+        <link rel="stylesheet" href="{{ asset('build/app.css') }}">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cropperjs@1.6.1/dist/cropper.min.css">
+
+        {{ encore_entry_link_tags('base') }}
+        {{ encore_entry_link_tags('custom') }}
+        {{ encore_entry_link_tags('login') }}
+
+    </head>
+    <body>
+        <main>
+            {% block body %}
+                <div class="d-flex justify-content-center align-items-center min-vh-100">
+                    <div class="login-container bg-white">
+                        <div class="d-flex justify-content-center">
+                            <h2 class="mb-5 mt-1">Inscription</h2>
+                        </div>
+                        {{ form_start(form) }}
+
+
+                        <div class="d-flex gap-2">
+                            <div>
+                                {{ form_row(form.firstname) }}
+                            </div>
+                            <div>
+                                {{ form_row(form.lastname) }}
+                            </div>
+                        </div>
+
+                        <div>
+                            {{ form_row(form.email) }}
+                        </div>
+
+                        <div class="d-flex gap-2">
+                            <div class=" w-50">
+                                {{ form_row(form.gender) }}
+                            </div>
+                            <div class="w-50">
+                                {{ form_row(form.country) }}
+                            </div>
+                        </div>
+
+                        <div>
+                            {{ form_row(form.password) }}
+                        </div>
+
+
+                        <div class="d-flex justify-content-center">
+                            <button type="submit" class="btn btn-primary my-3 d-flex align-items-center">
+                                S'inscrire
+                            </button>
+                        </div>
+                        <div class="d-flex flex-column align-items-end">
+                            <a class="text-secondary" href="{{ path("app_login") }}">Se connecter</a>
+                        </div>
+
+                        <div hidden>
+                            {{ form_rest(form) }}
+                        </div>
+
+                        {{ form_end(form) }}
+
+                    </div>
+                </div>
+            {% endblock %}
+        </main>
+
+        {% include 'modal/_modal_confirm.html.twig' %}
+        {% include 'modal/_toast_message.html.twig' %}
+
+        {% block stylesheets %}
+            {{ encore_entry_link_tags('form') }}
+            {{ encore_entry_link_tags('select2-asset') }}
+        {% endblock %}
+        {% block javascripts %}
+            {{ encore_entry_script_tags('form-recipe') }}
+            {{ encore_entry_script_tags('select2') }}
+            {{ encore_entry_script_tags('register') }}
+        {% endblock %}
+
+    </body>
+</html>
