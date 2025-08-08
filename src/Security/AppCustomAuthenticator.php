@@ -6,6 +6,7 @@ use App\Repository\UserRepository;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpFoundation\Session\Session;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
 use Symfony\Component\Security\Core\Exception\AuthenticationException;
@@ -52,17 +53,26 @@ class AppCustomAuthenticator extends AbstractAuthenticator
 
     public function onAuthenticationSuccess(Request $request, TokenInterface $token, string $firewallName): ?Response
     {
-        $request->getSession()->getFlashBag()->add('success', 'Vous êtes maintenant connecté(e)');
+        /** @var Session $session */
+        $session = $request->getSession();
+
+        $session->getFlashBag()->add('success', 'Vous êtes maintenant connecté(e)');
 
         return new RedirectResponse('/recipe');
     }
 
+    /**
+     * @throws \Exception
+     */
     public function onAuthenticationFailure(Request $request, AuthenticationException $exception): ?Response
     {
+        /** @var Session $session */
+        $session = $request->getSession();
+
         if ($exception instanceof BadCredentialsException){
-            $request->getSession()->getFlashBag()->add('error', 'Identifiant ou mot de passe incorrect.');
+            $session->getFlashBag()->add('error', 'Identifiant ou mot de passe incorrect.');
         } else {
-            $request->getSession()->getFlashBag()->add('error', $exception->getMessage());
+            $session->getFlashBag()->add('error', $exception->getMessage());
         }
 
         return new RedirectResponse($this->urlGenerator->generate('app_login'));

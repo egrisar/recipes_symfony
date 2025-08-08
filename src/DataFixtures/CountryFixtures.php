@@ -11,6 +11,12 @@ use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\Persistence\ObjectManager;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 
+/**
+ * @phpstan-type CountryFixture array{
+ *     name: string,
+ *     code: string,
+ * }
+ */
 class CountryFixtures extends Fixture
 {
     public function __construct(
@@ -34,7 +40,7 @@ class CountryFixtures extends Fixture
     }
 
     /**
-     * @return list<GenderFixtures>
+     * @return list<CountryFixture>
      */
     public function getData(): array
     {

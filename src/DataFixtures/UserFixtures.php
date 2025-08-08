@@ -18,6 +18,9 @@ use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
  *     password: string,
  *     firstName: string,
  *     lastName: string,
+ *     verified: bool,
+ *     gender: string,
+ *     country: string,
  *     roles: list<string>
  * }
  */

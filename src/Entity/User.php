@@ -58,6 +58,9 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column]
     private ?bool $verified = null;
 
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $verifiedToken = null;
+
     public function __construct()
     {
         $this->recipes = new ArrayCollection();
@@ -224,6 +227,18 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function setVerified(bool $verified): static
     {
         $this->verified = $verified;
+
+        return $this;
+    }
+
+    public function getVerifiedToken(): ?string
+    {
+        return $this->verifiedToken;
+    }
+
+    public function setVerifiedToken(?string $verifiedToken): static
+    {
+        $this->verifiedToken = $verifiedToken;
 
         return $this;
     }

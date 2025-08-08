@@ -6,17 +6,24 @@ namespace App\Controller;
 
 use App\Entity\User;
 use App\Form\RegisterType;
+use App\Repository\UserRepository;
+use App\Service\MailerService;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
+use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Uid\Uuid;
 
 class SecurityController extends AbstractController
 {
     public function __construct(
-        private readonly UserPasswordHasherInterface $userPasswordHasher
+        private readonly UserPasswordHasherInterface $userPasswordHasher,
+        private readonly MailerService  $mailerService,
+        private readonly EntityManagerInterface $entityManager,
     ) {
     }
     #[Route('/login', name: 'app_login', methods: ['GET', 'POST'])]
@@ -25,6 +32,9 @@ class SecurityController extends AbstractController
         return $this->render('security/login.html.twig');
     }
 
+    /**
+     * @throws TransportExceptionInterface
+     */
     #[Route('/register', name: 'app_register', methods: ['GET', 'POST'])]
     public function register(
         Request $request,
@@ -38,13 +48,38 @@ class SecurityController extends AbstractController
 
         if ($form->isSubmitted() && $form->isValid()){
 
-            $hashedPassword = $this->userPasswordHasher->hashPassword($user,$form->get('password')->getData());
+            $userPassword = $form->get('password')->getData();
 
-            $user->setPassword($hashedPassword);
-            $user->setRoles(['ROLE_USER']);
+            if (!is_string($userPassword)) {
+                throw new NotFoundHttpException();
+            }
+
+            $hashedPassword = $this->userPasswordHasher->hashPassword($user,$userPassword);
+
+            $user
+                ->setPassword($hashedPassword)
+                ->setRoles(['ROLE_USER'])
+                ->setVerified(false)
+                ->setVerifiedToken(Uuid::v4()->toRfc4122())
+            ;
             
             $entityManager->persist($user);
             $entityManager->flush();
+
+            $userEmail = $user->getEmail();
+            $userLastName = $user->getLastname();
+            $userVerifiedToken = $user->getVerifiedToken();
+
+            if (!$userEmail || !$userLastName || !$userVerifiedToken) {
+                throw new NotFoundHttpException();
+            }
+
+            $this->mailerService->sendVerifiedEmail($userEmail, $userLastName, $userVerifiedToken);
+
+            $this->addFlash(
+                'success',
+                'Inscription réussie, veuillez valider votre compte.'
+            );
 
             return $this->redirectToRoute('app_login');
         }
@@ -54,6 +89,39 @@ class SecurityController extends AbstractController
         ]);
     }
 
+    #[Route('/register/verify', name: 'app_verified', methods: ['GET', 'POST'])]
+    public function verified(
+        Request $request,
+        UserRepository $userRepository,
+    ): Response
+    {
+        $tokenLink = $request->query->get('token');
+
+        if (empty($tokenLink)) {
+            throw new NotFoundHttpException();
+        }
+
+        $user = $userRepository->findOneBy(['verifiedToken' => $tokenLink]);
+
+        if (empty($user)) {
+            $this->addFlash(
+                'error',
+                'Ce lien de validation n\'est plus valide.'
+            );
+            return $this->redirectToRoute('app_login');
+        }
+
+        $user->setVerified(true);
+        $user->setVerifiedToken(null);
+
+        $this->entityManager->flush();
+
+        $this->addFlash(
+            'success',
+            'Compte validé avec succès ! Veuillez vous connecter.'
+        );
+        return $this->redirectToRoute('app_login');
+    }
 
     #[Route('/logout', name: 'app_logout')]
     public function logout(): void
