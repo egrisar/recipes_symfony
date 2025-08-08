@@ -10,6 +10,7 @@ use App\Repository\UserRepository;
 use App\Service\MailerService;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\Form\Form;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
@@ -43,7 +44,10 @@ class SecurityController extends AbstractController
     {
         $user = new User();
 
-        $form = $this->createForm(RegisterType::class, $user);
+        $form = $this->createForm(RegisterType::class, $user, [
+            'mode' => 'register'
+        ]);
+
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()){
@@ -84,8 +88,9 @@ class SecurityController extends AbstractController
             return $this->redirectToRoute('app_login');
         }
 
-        return $this->render('security/register.html.twig', [
+        return $this->render('security/account.html.twig', [
             'form' => $form->createView(),
+            'register' => true
         ]);
     }
 
@@ -127,5 +132,57 @@ class SecurityController extends AbstractController
     public function logout(): void
     {
         throw new \Exception('This should never be reached!');
+    }
+
+    #[Route('/account/show', name: 'account_show')]
+    public function account(
+        Request $request,
+    ): Response
+    {
+        $user = $this->getUser();
+
+        if (!$user instanceof User) {
+            throw new NotFoundHttpException();
+        }
+
+        $form = $this->createForm(RegisterType::class, $user, [
+            'mode' => 'show'
+        ]);
+
+        $form->handleRequest($request);
+
+        return $this->render('security/account.html.twig', [
+            'form' => $form->createView(),
+            'register' => false,
+        ]);
+    }
+
+    #[Route('/account/edit', name: 'account_edit')]
+    public function accountedit(
+        Request $request,
+    ): Response
+    {
+        $user = $this->getUser();
+
+        if (!$user instanceof User) {
+            throw new NotFoundHttpException();
+        }
+
+        $form = $this->createForm(RegisterType::class, $user, [
+            'mode' => 'edit'
+        ]);
+
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $this->entityManager->flush();
+
+            return $this->redirectToRoute('account_show');
+        }
+
+        return $this->render('security/account.html.twig', [
+            'form' => $form->createView(),
+            'register' => false,
+        ]);
     }
 }

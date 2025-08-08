@@ -2,13 +2,30 @@
 @import "~bootstrap/scss/bootstrap";
 
 
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+.wrapper {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.content {
+    flex: 1;
+}
+
+
 #nav_nav {
     background-color: #F3F3F3;
 }
 
 #nav_div {
     border-radius: 15px;
-    box-shadow:  0px 4px 4px rgba(0, 0, 0, 0.3);;
+    box-shadow:  0 4px 4px rgba(0, 0, 0, 0.3);
 }
 
 #nav_a {
@@ -20,7 +37,7 @@ header {
 }
 
 .btn {
-    &.btn-primary, &.btn-primary:hover {
+    &.btn-primary, &.btn-primary:hover, &.btn-outline-primary:hover {
         color : white;
     }
 
@@ -34,3 +51,31 @@ select, input {
     text-align: center;
     border-radius: 4px;
 }
+
+.footer-container {
+    height : 150px;
+    width: 100%;
+    background-color: white;
+    position : relative;
+    margin-top: 50px;
+    padding : 0 350px;
+    box-shadow: 4px 4px 4px 4px rgba(0, 0, 0, 0.3);
+
+    li {
+        list-style: none;
+    }
+
+    h3 {
+        font-style: italic;
+    }
+
+    a {
+        text-decoration: none;
+        color : $secondary
+    }
+}
+
+.footer-logo {
+    height : 100px;
+}
+

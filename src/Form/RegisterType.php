@@ -34,6 +34,10 @@ class RegisterType extends AbstractType
 
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
+        $showForm = $options['mode'] === "show";
+        $editForm = $options['mode'] === "edit";
+        $registerForm = $options['mode'] === "register";
+
         $builder
             ->add('firstname', TextType::class, [
                 'label' => false,
@@ -47,7 +51,8 @@ class RegisterType extends AbstractType
                             'message' => 'Ce champ est obligatoire'
                         ]
                     )
-                ]
+                ],
+                'disabled' => $showForm,
             ])
             ->add('lastname', TextType::class, [
                 'label' => false,
@@ -61,7 +66,8 @@ class RegisterType extends AbstractType
                             'message' => 'Ce champ est obligatoire'
                         ]
                     )
-                ]
+                ],
+                'disabled' => $showForm,
             ])
             ->add('gender', EntityType::class, [
                 'label' => false,
@@ -77,7 +83,8 @@ class RegisterType extends AbstractType
                             'message' => 'Ce champ est obligatoire'
                         ]
                     )
-                ]
+                ],
+                'disabled' => $showForm,
             ])
             ->add('email', TextType::class, [
                 'label' => false,
@@ -91,6 +98,7 @@ class RegisterType extends AbstractType
                     new Email(['message' => 'Saisissez une adresse email valide'])
                 ],
                 'required' => true,
+                'disabled' => $showForm || $editForm,
             ])
             ->add('country', EntityType::class, [
                 'label' => false,
@@ -107,48 +115,53 @@ class RegisterType extends AbstractType
                             'message' => 'Ce champ est obligatoire'
                         ]
                     )
-                ]
-            ])
-            ->add('password', RepeatedType::class, [
-                'type' => PasswordType::class,
-                'label' => false,
-                'invalid_message' => 'Les mots de passe ne correspondent pas.',
-                'required' => true,
-                'first_options' => [
-                    'label' => false,
-                    'attr' => [
-                        'placeholder' => 'Mot de passe',
-                        'autocomplete' => 'new-password',
-                    ],
-                    'constraints' => [
-                        new NotBlank(
-                            [
-                                'message' => 'Le mot de passe et sa confirmation sont obligatoires'
-                            ]
-                        ),
-                        new length(
-                            [
-                                'min' => 8,
-                                'minMessage' => 'Le mot de passe doit contenir au moins {{ limit }} caractères.'
-                            ]
-                        ),
-                        new Regex(
-                            [
-                                'pattern' => '/^(?=.*\d)(?=.*[\W_]).+$/',
-                                'message' => 'Le mot de passe doit contenir au moins un chiffre et un caractère spécial.'
-                            ]
-                        )
-                    ]
                 ],
-                'second_options' => [
-                    'label' => false,
-                    'attr' => [
-                        'placeholder' => 'Confirmation du mot de passe',
-                        'autocomplete' => 'new-password',
-                    ],
-                ],
-            ])
-        ;
+                'disabled' => $showForm,
+            ]);
+
+            if ($registerForm) {
+                $builder
+                    ->add('password', RepeatedType::class, [
+                        'type' => PasswordType::class,
+                        'label' => false,
+                        'invalid_message' => 'Les mots de passe ne correspondent pas.',
+                        'required' => true,
+                        'first_options' => [
+                            'label' => false,
+                            'attr' => [
+                                'placeholder' => 'Mot de passe',
+                                'autocomplete' => 'new-password',
+                            ],
+                            'constraints' => [
+                                new NotBlank(
+                                    [
+                                        'message' => 'Le mot de passe et sa confirmation sont obligatoires'
+                                    ]
+                                ),
+                                new length(
+                                    [
+                                        'min' => 8,
+                                        'minMessage' => 'Le mot de passe doit contenir au moins {{ limit }} caractères.'
+                                    ]
+                                ),
+                                new Regex(
+                                    [
+                                        'pattern' => '/^(?=.*\d)(?=.*[\W_]).+$/',
+                                        'message' => 'Le mot de passe doit contenir au moins un chiffre et un caractère spécial.'
+                                    ]
+                                )
+                            ]
+                        ],
+                        'second_options' => [
+                            'label' => false,
+                            'attr' => [
+                                'placeholder' => 'Confirmation du mot de passe',
+                                'autocomplete' => 'new-password',
+                            ],
+                        ],
+                    ])
+                ;
+            }
     }
 
     public function configureOptions(OptionsResolver $resolver): void
@@ -157,7 +170,8 @@ class RegisterType extends AbstractType
             'data_class' => User::class,
             'attr' => [
                 'novalidate' => 'novalidate',
-            ]
+            ],
+            'mode' => 'register',
         ]);
     }
 }

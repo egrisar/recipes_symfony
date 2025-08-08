@@ -1,0 +1,96 @@
+{% extends register ? 'base.html.twig' : 'base_with_nav_bar.html.twig'%}
+
+{% block title %}
+    {{ register ? 'Inscription' : 'Mon compte' }}
+{% endblock %}
+
+{% block body %}
+    <div class="d-flex justify-content-center {{ register ? 'align-items-center min-vh-100' : '' }}">
+        <div class="login-container bg-white {{ register ? '' : 'mt-5' }}">
+            <div class="d-flex justify-content-center">
+                <h2 class="mb-5 mt-1">{{ register ? 'Inscription' : 'Mon compte' }}</h2>
+            </div>
+
+            {{ form_start(form) }}
+
+            <div class="d-flex gap-2">
+                <div>
+                    {{ form_row(form.firstname) }}
+                </div>
+                <div>
+                    {{ form_row(form.lastname) }}
+                </div>
+            </div>
+
+            <div class="d-flex gap-2">
+                <div class=" w-50">
+                    {{ form_row(form.gender) }}
+                </div>
+                <div class="w-50">
+                    {{ form_row(form.country) }}
+                </div>
+            </div>
+
+            <div>
+                {{ form_row(form.email) }}
+            </div>
+
+            {% if register %}
+                <div class="position-relative mb-2">
+                    {{ form_widget(form.password.first, {'attr' : {'id': 'password_first'}}) }}
+                    <i class="fa fa-eye position-absolute fs-6 text-secondary top-50 end-0 translate-middle-y me-3 cursor-pointer toggle-password"
+                       data-target="password_first"
+                       style="cursor: pointer;"></i>
+                </div>
+                {{ form_errors(form.password.first) }}
+                <div id="password_error" class="text-danger small mt-1 d-none"></div>
+
+                <div class="position-relative mt-3">
+                    {{ form_widget(form.password.second, {'attr' : {'id': 'password_second'}}) }}
+                    <i class="fa fa-eye position-absolute fs-6 text-secondary top-50 end-0 translate-middle-y me-3 cursor-pointer toggle-password"
+                       data-target="password_second"
+                       style="cursor: pointer;"></i>
+                </div>
+                {{ form_errors(form.password.second) }}
+            {% endif %}
+
+            <div class="d-flex justify-content-center mt-3">
+                {% if app.request.attributes.get('_route') == 'account_show' %}
+                    <a  href="{{ path("account_edit") }}" class="btn btn-primary my-3 d-flex align-items-center">
+                        Modifier mes informations
+                    </a>
+                {% elseif app.request.attributes.get('_route') == 'account_edit' %}
+                    <button type="submit" class="btn btn-primary my-3 d-flex align-items-center">
+                        Enregistrer
+                    </button>
+                {% else %}
+                    <button type="submit" class="btn btn-primary my-3 d-flex align-items-center">
+                        S'inscrire
+                    </button>
+                {% endif %}
+            </div>
+            {% if register %}
+                <div class="d-flex flex-column align-items-end">
+                    <a class="text-secondary" href="{{ path("app_login") }}">Se connecter</a>
+                </div>
+            {% endif %}
+
+            <div hidden>
+                {{ form_rest(form) }}
+            </div>
+
+            {{ form_end(form) }}
+        </div>
+    </div>
+{% endblock %}
+
+{% block stylesheets %}
+    {{ encore_entry_link_tags('login') }}
+    {{ encore_entry_link_tags('form') }}
+    {{ encore_entry_link_tags('select2-asset') }}
+{% endblock %}
+{% block javascripts %}
+    {{ encore_entry_script_tags('form-recipe') }}
+    {{ encore_entry_script_tags('select2') }}
+    {{ encore_entry_script_tags('register') }}
+{% endblock %}
