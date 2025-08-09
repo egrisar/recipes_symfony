@@ -11,7 +11,7 @@ RUN groupadd -g 1000 appuser && useradd -u 1000 -g appuser -m appuser \
     unzip \
     wget \
     zip \
-&& curl -fsSL https://deb.nodesource.com/setup_18.x | bash - \
+&& curl --proto "=https" -fsSL https://deb.nodesource.com/setup_18.x | bash - \
 && apt-get install -y  --no-install-recommends nodejs \
 && npm install -g --ignore-scripts yarn \
 && wget -O /usr/local/share/ca-certificates/lets-encrypt-r3.crt https://letsencrypt.org/certs/lets-encrypt-r3.pem \

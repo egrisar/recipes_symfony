@@ -1,5 +1,4 @@
 // Importation de Bootstrap (CSS et JavaScript)
-import 'bootstrap';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import 'bootstrap/dist/js/bootstrap.bundle.min.js';
 import '../styles/custom.scss';
