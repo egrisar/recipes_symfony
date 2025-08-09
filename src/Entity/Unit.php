@@ -82,11 +82,8 @@ class Unit
 
     public function removeIngredient(Ingredient $ingredient): static
     {
-        if ($this->ingredients->removeElement($ingredient)) {
-            // set the owning side to null (unless already changed)
-            if ($ingredient->getUnit() === $this) {
-                $ingredient->setUnit(null);
-            }
+        if ($this->ingredients->removeElement($ingredient) && $ingredient->getUnit() === $this) {
+            $ingredient->setUnit(null);
         }
 
         return $this;

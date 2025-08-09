@@ -15,10 +15,10 @@ class Steps
     private ?int $id = null;
 
     #[ORM\Column(nullable: true)]
-    private ?int $Sort = null;
+    private ?int $sort = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
-    private ?string $Comment = null;
+    private ?string $comment = null;
 
     #[ORM\ManyToOne(inversedBy: 'steps')]
     private ?Recipe $recipe = null;
@@ -30,24 +30,24 @@ class Steps
 
     public function getSort(): ?int
     {
-        return $this->Sort;
+        return $this->sort;
     }
 
-    public function setSort(?int $Sort): self
+    public function setSort(?int $sort): self
     {
-        $this->Sort = $Sort;
+        $this->sort = $sort;
 
         return $this;
     }
 
     public function getComment(): ?string
     {
-        return $this->Comment;
+        return $this->comment;
     }
 
-    public function setComment(?string $Comment): self
+    public function setComment(?string $comment): self
     {
-        $this->Comment = $Comment;
+        $this->comment = $comment;
 
         return $this;
     }

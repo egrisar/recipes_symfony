@@ -22,6 +22,8 @@ use Symfony\Component\Uid\Uuid;
 
 class SecurityController extends AbstractController
 {
+    private const REGISTER_TWIG = 'security/account.html.twig';
+
     public function __construct(
         private readonly UserPasswordHasherInterface $userPasswordHasher,
         private readonly MailerService $mailerService,
@@ -87,7 +89,7 @@ class SecurityController extends AbstractController
             return $this->redirectToRoute('app_login');
         }
 
-        return $this->render('security/account.html.twig', [
+        return $this->render(self::REGISTER_TWIG, [
             'form' => $form->createView(),
             'register' => true
         ]);
@@ -148,7 +150,7 @@ class SecurityController extends AbstractController
 
         $form->handleRequest($request);
 
-        return $this->render('security/account.html.twig', [
+        return $this->render(self::REGISTER_TWIG, [
             'form' => $form->createView(),
             'register' => false,
         ]);
@@ -176,7 +178,7 @@ class SecurityController extends AbstractController
             return $this->redirectToRoute('account_show');
         }
 
-        return $this->render('security/account.html.twig', [
+        return $this->render(self::REGISTER_TWIG, [
             'form' => $form->createView(),
             'register' => false,
         ]);

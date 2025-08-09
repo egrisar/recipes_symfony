@@ -16,7 +16,7 @@ class Type
     private ?int $id = null;
 
     #[ORM\Column(length: 255)]
-    private ?string $Label = null;
+    private ?string $label = null;
 
     /**
      * @var Collection<int, Recipe>
@@ -40,12 +40,12 @@ class Type
 
     public function getLabel(): ?string
     {
-        return $this->Label;
+        return $this->label;
     }
 
-    public function setLabel(string $Label): static
+    public function setLabel(string $label): static
     {
-        $this->Label = $Label;
+        $this->label = $label;
 
         return $this;
     }

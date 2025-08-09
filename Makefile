@@ -1,5 +1,7 @@
 .PHONY: bash phpcbf-phpcs phpcs phpcbf build up down restart logs sonar phpstan phpunit watch yarn-build yarn-watch yarn-install reset-db migration migrations-migrate migrations-diff fixtures-load
 
+SONAR_TOKEN := $(shell grep ^SONAR_TOKEN= .env | cut -d '=' -f2)
+
 migrations-diff:
 	rm -f migrations/*.php
 	docker compose exec php php bin/console doctrine:migrations:diff
@@ -63,9 +65,10 @@ yarn-watch:
 
 
 
-# Lancer SonarScanner
+## Lancer SonarScanner
 sonar:
-	./tools/sonar-scanner/bin/sonar-scanner
+	./tools/sonar-scanner/bin/sonar-scanner -Dsonar.login=$(SONAR_TOKEN)
+
 
 # Analyse statique avec PHPStan
 phpstan:

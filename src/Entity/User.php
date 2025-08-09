@@ -185,11 +185,8 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     public function removeRecipe(Recipe $recipe): static
     {
-        if ($this->recipes->removeElement($recipe)) {
-            // set the owning side to null (unless already changed)
-            if ($recipe->getOwner() === $this) {
-                $recipe->setOwner(null);
-            }
+        if ($this->recipes->removeElement($recipe) && $recipe->getOwner() === $this) {
+            $recipe->setOwner(null);
         }
 
         return $this;

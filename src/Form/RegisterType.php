@@ -27,6 +27,8 @@ use Symfony\Component\Validator\Constraints\Regex;
 
 class RegisterType extends AbstractType
 {
+    private const FIELD_REQUIRED = "Ce champ est obligatoire";
+
     public function __construct(
         private readonly CountryRepository $countryRepository,
     ) {
@@ -48,7 +50,7 @@ class RegisterType extends AbstractType
                 'constraints' => [
                     new NotBlank(
                         [
-                            'message' => 'Ce champ est obligatoire'
+                            'message' => self::FIELD_REQUIRED
                         ]
                     )
                 ],
@@ -63,7 +65,7 @@ class RegisterType extends AbstractType
                 'constraints' => [
                     new NotBlank(
                         [
-                            'message' => 'Ce champ est obligatoire'
+                            'message' => self::FIELD_REQUIRED
                         ]
                     )
                 ],
@@ -80,7 +82,7 @@ class RegisterType extends AbstractType
                 'constraints' => [
                     new NotBlank(
                         [
-                            'message' => 'Ce champ est obligatoire'
+                            'message' => self::FIELD_REQUIRED
                         ]
                     )
                 ],
@@ -112,7 +114,7 @@ class RegisterType extends AbstractType
                 'constraints' => [
                     new NotBlank(
                         [
-                            'message' => 'Ce champ est obligatoire'
+                            'message' => self::FIELD_REQUIRED
                         ]
                     )
                 ],

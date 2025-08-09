@@ -31,7 +31,6 @@ class MailerService
             ->subject('Vérification de ton adresse mail')
             ->text("Bienvenue $username")
             ->html("Bienvenue $username,<br><br>Merci de vérifier ton adresse mail en cliquant sur ce lien : <a href=\"$urlWithToke\">Valider mon compte</a>");
-        ;
 
         try {
             $this->mailer->send($email);
