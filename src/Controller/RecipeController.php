@@ -9,12 +9,16 @@ use App\Entity\RecipeIngredient;
 use App\Entity\RecipeSearch;
 use App\Entity\Steps;
 use App\Entity\User;
+use App\Exception\DirectoryNotFoundParameter;
+use App\Exception\NotFoundException;
+use App\Exception\UserNotFoundException;
 use App\Form\RecipeSearchType;
 use App\Form\RecipeType;
 use App\Repository\NoteRepository;
 use App\Repository\RecipeRepository;
 use Doctrine\Migrations\Configuration\Exception\FileNotFound;
 use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Component\Finder\Exception\DirectoryNotFoundException;
 use Symfony\Component\HttpFoundation\File\Exception\FileException;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -27,6 +31,8 @@ use Symfony\Component\String\Slugger\SluggerInterface;
 
 class RecipeController extends AbstractController
 {
+    private const ERROR_USER_UNKNOWN = 'Utilisateur inconnu';
+
     public function __construct(
         private readonly EntityManagerInterface $entityManager,
     ) {
@@ -54,7 +60,7 @@ class RecipeController extends AbstractController
         $route = $request->get('_route');
 
         if (!is_string($route)) {
-            throw new \Exception("Route parameter '_route' must be string");
+            throw new \InvalidArgumentException("Route parameter '_route' must be string");
         }
 
         $isFavoris = str_contains($route, 'favoris');
@@ -62,7 +68,7 @@ class RecipeController extends AbstractController
         $user = $this->getUser();
 
         if (!$user instanceof User) {
-            throw new \Exception('Utilisateur inconnu');
+            throw new UserNotFoundException(self::ERROR_USER_UNKNOWN);
         }
 
         $recipes = $recipeRepository->findBySearch($search, $isFavoris, $user);
@@ -126,7 +132,7 @@ class RecipeController extends AbstractController
             $user = $this->getUser();
 
             if (!$user instanceof User) {
-                throw new \Exception('Utilisateur inconnu');
+                throw new UserNotFoundException(self::ERROR_USER_UNKNOWN);
             }
 
             $recipe->setOwner($user);
@@ -141,7 +147,7 @@ class RecipeController extends AbstractController
                 try {
                     $directory = $this->getParameter('recipe_images_directory');
                     if (!is_string($directory)) {
-                        throw new \Exception("Directory parameter 'recipe_images_directory' must be string");
+                        throw new DirectoryNotFoundException("Directory parameter 'recipe_images_directory' must be string");
                     }
                     $imageFile->move($directory, $newFilename);
                 } catch (FileException $e) {
@@ -264,7 +270,7 @@ class RecipeController extends AbstractController
         $note = $noteRepository->findOneBy(['id' => $noteId]);
 
         if (!$note instanceof Note) {
-            throw new \Exception("La note n'existe pas");
+            throw new NotFoundException("La note n'existe pas");
         }
 
         $this->entityManager->remove($note);
@@ -285,7 +291,7 @@ class RecipeController extends AbstractController
         $user = $this->getUser();
 
         if (!$user instanceof User) {
-            throw new \Exception('Utilisateur inconnu');
+            throw new UserNotFoundException(self::ERROR_USER_UNKNOWN);
         }
 
         $content = (string) $request->request->get('content');

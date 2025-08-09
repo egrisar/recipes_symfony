@@ -39,9 +39,9 @@ class AppCustomAuthenticator extends AbstractAuthenticator
             new UserBadge($email, function (string $userIdentifier) {
                 $user = $this->userRepository->findOneBy(['email' => $userIdentifier]);
 
-                if(!$user){
+                if (!$user) {
                     throw new CustomUserMessageAuthenticationException('Identifiant ou mot de passe incorrect.');
-                } else if (!$user->isVerified()){
+                } elseif (!$user->isVerified()) {
                     throw new CustomUserMessageAuthenticationException('Vous devez valider votre compte.');
                 } else {
                     return $user;
@@ -69,7 +69,7 @@ class AppCustomAuthenticator extends AbstractAuthenticator
         /** @var Session $session */
         $session = $request->getSession();
 
-        if ($exception instanceof BadCredentialsException){
+        if ($exception instanceof BadCredentialsException) {
             $session->getFlashBag()->add('error', 'Identifiant ou mot de passe incorrect.');
         } else {
             $session->getFlashBag()->add('error', $exception->getMessage());

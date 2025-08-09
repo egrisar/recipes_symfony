@@ -24,13 +24,10 @@ $(document).ready(function () {
                 const password = this.value;
 
                 const hasMinLength = password.length >= 12;
-                const hasDigit = /[0-9]/.test(password);
+                const hasDigit = /\d/.test(password);
                 const hasSpecialChar = /[\W_]/.test(password);
 
-                if (password === '') {
-                    errorDiv.classList.add('d-none');
-                    errorDiv.innerText = '';
-                } else if (!hasMinLength || !hasDigit || !hasSpecialChar) {
+                if (!hasMinLength || !hasDigit || !hasSpecialChar) {
                     errorDiv.classList.remove('d-none');
                     errorDiv.innerText = "Le mot de passe doit contenir au moins 12 caractères, un chiffre et un caractère spécial.";
                 } else {

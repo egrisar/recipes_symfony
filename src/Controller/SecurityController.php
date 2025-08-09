@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Controller;
 
 use App\Entity\User;
+use App\Exception\SecurityException;
 use App\Form\RegisterType;
 use App\Repository\UserRepository;
 use App\Service\MailerService;
@@ -23,7 +24,7 @@ class SecurityController extends AbstractController
 {
     public function __construct(
         private readonly UserPasswordHasherInterface $userPasswordHasher,
-        private readonly MailerService  $mailerService,
+        private readonly MailerService $mailerService,
         private readonly EntityManagerInterface $entityManager,
     ) {
     }
@@ -40,8 +41,7 @@ class SecurityController extends AbstractController
     public function register(
         Request $request,
         EntityManagerInterface $entityManager,
-    ): Response
-    {
+    ): Response {
         $user = new User();
 
         $form = $this->createForm(RegisterType::class, $user, [
@@ -50,15 +50,14 @@ class SecurityController extends AbstractController
 
         $form->handleRequest($request);
 
-        if ($form->isSubmitted() && $form->isValid()){
-
+        if ($form->isSubmitted() && $form->isValid()) {
             $userPassword = $form->get('password')->getData();
 
             if (!is_string($userPassword)) {
                 throw new NotFoundHttpException();
             }
 
-            $hashedPassword = $this->userPasswordHasher->hashPassword($user,$userPassword);
+            $hashedPassword = $this->userPasswordHasher->hashPassword($user, $userPassword);
 
             $user
                 ->setPassword($hashedPassword)
@@ -66,7 +65,7 @@ class SecurityController extends AbstractController
                 ->setVerified(false)
                 ->setVerifiedToken(Uuid::v4()->toRfc4122())
             ;
-            
+
             $entityManager->persist($user);
             $entityManager->flush();
 
@@ -98,8 +97,7 @@ class SecurityController extends AbstractController
     public function verified(
         Request $request,
         UserRepository $userRepository,
-    ): Response
-    {
+    ): Response {
         $tokenLink = $request->query->get('token');
 
         if (empty($tokenLink)) {
@@ -131,14 +129,13 @@ class SecurityController extends AbstractController
     #[Route('/logout', name: 'app_logout')]
     public function logout(): void
     {
-        throw new \Exception('This should never be reached!');
+        throw new SecurityException('This should never be reached!');
     }
 
     #[Route('/account/show', name: 'account_show')]
     public function account(
         Request $request,
-    ): Response
-    {
+    ): Response {
         $user = $this->getUser();
 
         if (!$user instanceof User) {
@@ -160,8 +157,7 @@ class SecurityController extends AbstractController
     #[Route('/account/edit', name: 'account_edit')]
     public function accountedit(
         Request $request,
-    ): Response
-    {
+    ): Response {
         $user = $this->getUser();
 
         if (!$user instanceof User) {

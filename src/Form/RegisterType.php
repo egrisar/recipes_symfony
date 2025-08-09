@@ -119,49 +119,49 @@ class RegisterType extends AbstractType
                 'disabled' => $showForm,
             ]);
 
-            if ($registerForm) {
-                $builder
-                    ->add('password', RepeatedType::class, [
-                        'type' => PasswordType::class,
+        if ($registerForm) {
+            $builder
+                ->add('password', RepeatedType::class, [
+                    'type' => PasswordType::class,
+                    'label' => false,
+                    'invalid_message' => 'Les mots de passe ne correspondent pas.',
+                    'required' => true,
+                    'first_options' => [
                         'label' => false,
-                        'invalid_message' => 'Les mots de passe ne correspondent pas.',
-                        'required' => true,
-                        'first_options' => [
-                            'label' => false,
-                            'attr' => [
-                                'placeholder' => 'Mot de passe',
-                                'autocomplete' => 'new-password',
-                            ],
-                            'constraints' => [
-                                new NotBlank(
-                                    [
-                                        'message' => 'Le mot de passe et sa confirmation sont obligatoires'
-                                    ]
-                                ),
-                                new length(
-                                    [
-                                        'min' => 8,
-                                        'minMessage' => 'Le mot de passe doit contenir au moins {{ limit }} caractères.'
-                                    ]
-                                ),
-                                new Regex(
-                                    [
-                                        'pattern' => '/^(?=.*\d)(?=.*[\W_]).+$/',
-                                        'message' => 'Le mot de passe doit contenir au moins un chiffre et un caractère spécial.'
-                                    ]
-                                )
-                            ]
+                        'attr' => [
+                            'placeholder' => 'Mot de passe',
+                            'autocomplete' => 'new-password',
                         ],
-                        'second_options' => [
-                            'label' => false,
-                            'attr' => [
-                                'placeholder' => 'Confirmation du mot de passe',
-                                'autocomplete' => 'new-password',
-                            ],
+                        'constraints' => [
+                            new NotBlank(
+                                [
+                                    'message' => 'Le mot de passe et sa confirmation sont obligatoires'
+                                ]
+                            ),
+                            new length(
+                                [
+                                    'min' => 8,
+                                    'minMessage' => 'Le mot de passe doit contenir au moins {{ limit }} caractères.'
+                                ]
+                            ),
+                            new Regex(
+                                [
+                                    'pattern' => '/^(?=.*\d)(?=.*[\W_]).+$/',
+                                    'message' => 'Le mot de passe doit contenir au moins un chiffre et un caractère spécial.'
+                                ]
+                            )
+                        ]
+                    ],
+                    'second_options' => [
+                        'label' => false,
+                        'attr' => [
+                            'placeholder' => 'Confirmation du mot de passe',
+                            'autocomplete' => 'new-password',
                         ],
-                    ])
-                ;
-            }
+                    ],
+                ])
+            ;
+        }
     }
 
     public function configureOptions(OptionsResolver $resolver): void

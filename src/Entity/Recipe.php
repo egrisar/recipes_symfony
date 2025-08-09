@@ -187,11 +187,8 @@ class Recipe
 
     public function removeStep(Steps $step): static
     {
-        if ($this->steps->removeElement($step)) {
-            // set the owning side to null (unless already changed)
-            if ($step->getRecipe() === $this) {
-                $step->setRecipe(null);
-            }
+        if ($this->steps->removeElement($step) && $step->getRecipe() === $this) {
+            $step->setRecipe(null);
         }
 
         return $this;
@@ -229,11 +226,8 @@ class Recipe
 
     public function removeRecipeIngredient(RecipeIngredient $recipeIngredient): static
     {
-        if ($this->recipeIngredient->removeElement($recipeIngredient)) {
-            // set the owning side to null (unless already changed)
-            if ($recipeIngredient->getRecipe() === $this) {
-                $recipeIngredient->setRecipe(null);
-            }
+        if ($this->recipeIngredient->removeElement($recipeIngredient) && $recipeIngredient->getRecipe() === $this) {
+            $recipeIngredient->setRecipe(null);
         }
 
         return $this;
@@ -283,11 +277,8 @@ class Recipe
 
     public function removeComment(Comment $comment): static
     {
-        if ($this->comments->removeElement($comment)) {
-            // set the owning side to null (unless already changed)
-            if ($comment->getRecipe() === $this) {
-                $comment->setRecipe(null);
-            }
+        if ($this->comments->removeElement($comment) && $comment->getRecipe() === $this) {
+            $comment->setRecipe(null);
         }
 
         return $this;
@@ -313,11 +304,8 @@ class Recipe
 
     public function removeNote(Note $note): static
     {
-        if ($this->notes->removeElement($note)) {
-            // set the owning side to null (unless already changed)
-            if ($note->getRecipe() === $this) {
-                $note->setRecipe(null);
-            }
+        if ($this->notes->removeElement($note) && $note->getRecipe() === $this) {
+            $note->setRecipe(null);
         }
 
         return $this;
@@ -343,11 +331,8 @@ class Recipe
 
     public function removeRecipePersonalIngredient(RecipePersonalIngredient $recipePersonalIngredient): static
     {
-        if ($this->recipePersonalIngredients->removeElement($recipePersonalIngredient)) {
-            // set the owning side to null (unless already changed)
-            if ($recipePersonalIngredient->getRecipe() === $this) {
-                $recipePersonalIngredient->setRecipe(null);
-            }
+        if ($this->recipePersonalIngredients->removeElement($recipePersonalIngredient) && $recipePersonalIngredient->getRecipe() === $this) {
+            $recipePersonalIngredient->setRecipe(null);
         }
 
         return $this;

@@ -75,11 +75,8 @@ class Category
 
     public function removeType(Type $type): static
     {
-        if ($this->types->removeElement($type)) {
-            // set the owning side to null (unless already changed)
-            if ($type->getCategory() === $this) {
-                $type->setCategory(null);
-            }
+        if ($this->types->removeElement($type) && $type->getCategory() === $this) {
+            $type->setCategory(null);
         }
 
         return $this;
@@ -105,11 +102,8 @@ class Category
 
     public function removeRecipe(Recipe $recipe): static
     {
-        if ($this->recipes->removeElement($recipe)) {
-            // set the owning side to null (unless already changed)
-            if ($recipe->getCategory() === $this) {
-                $recipe->setCategory(null);
-            }
+        if ($this->recipes->removeElement($recipe) && $recipe->getCategory() === $this) {
+            $recipe->setCategory(null);
         }
 
         return $this;

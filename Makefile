@@ -11,7 +11,7 @@ migration:
 	${MAKE} migrations-diff
 	${MAKE} migrations-migrate
 
-fixtures-load:
+fixtures-load--append:
 	docker compose exec php php bin/console doctrine:fixtures:load --append --no-interaction
 
 reset-db:
@@ -65,7 +65,7 @@ yarn-watch:
 
 # Lancer SonarScanner
 sonar:
-	sonar-scanner
+	./tools/sonar-scanner/bin/sonar-scanner
 
 # Analyse statique avec PHPStan
 phpstan:

@@ -70,11 +70,8 @@ class Type
 
     public function removeRecipe(Recipe $recipe): static
     {
-        if ($this->recipes->removeElement($recipe)) {
-            // set the owning side to null (unless already changed)
-            if ($recipe->getType() === $this) {
-                $recipe->setType(null);
-            }
+        if ($this->recipes->removeElement($recipe) && $recipe->getType() === $this) {
+            $recipe->setType(null);
         }
 
         return $this;

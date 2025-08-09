@@ -54,11 +54,11 @@ class UserFixtures extends Fixture implements DependentFixtureInterface
                 ->setFirstName($element['firstName'])
                 ->setLastName($element['lastName']);
 
-            if (isset($genders[$element['gender']])){
+            if (isset($genders[$element['gender']])) {
                 $user->setGender($genders[$element['gender']]);
             }
 
-            if (isset($countries[$element['country']])){
+            if (isset($countries[$element['country']])) {
                 $user->setCountry($countries[$element['country']]);
             }
 
@@ -109,9 +109,9 @@ class UserFixtures extends Fixture implements DependentFixtureInterface
         $genders = [];
         $genderRepository = $this->entityManager->getRepository(Gender::class);
 
-        foreach ($names as $name){
+        foreach ($names as $name) {
             $gender = $genderRepository->findOneBy(['name' => $name]);
-            if ($gender){
+            if ($gender) {
                 $genders[$name] = $gender;
             }
         }
@@ -128,9 +128,9 @@ class UserFixtures extends Fixture implements DependentFixtureInterface
         $countries = [];
         $countryRepository = $this->entityManager->getRepository(Country::class);
 
-        foreach ($names as $name){
+        foreach ($names as $name) {
             $country = $countryRepository->findOneBy(['name' => $name]);
-            if ($country){
+            if ($country) {
                 $countries[$name] = $country;
             }
         }

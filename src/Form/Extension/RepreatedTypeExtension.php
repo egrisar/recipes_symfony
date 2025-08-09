@@ -2,7 +2,6 @@
 
 declare(strict_types=1);
 
-
 namespace App\Form\Extension;
 
 use Symfony\Component\Form\AbstractTypeExtension;
@@ -14,7 +13,7 @@ class RepreatedTypeExtension extends AbstractTypeExtension
 {
     public function finishView(FormView $view, FormInterface $form, array $options): void
     {
-        if (!isset($view->children['first'], $view->children['second'])){
+        if (!isset($view->children['first'], $view->children['second'])) {
             return;
         }
 
@@ -25,8 +24,8 @@ class RepreatedTypeExtension extends AbstractTypeExtension
         $secondField->vars['valid'] = $firstField->vars['valid'];
         $firstField->vars['errors'] = [];
 
-        if ($secondField->vars['errors']->count() > 0){
-            foreach ([$firstField, $secondField] as $field){
+        if ($secondField->vars['errors']->count() > 0) {
+            foreach ([$firstField, $secondField] as $field) {
                 $existingClass = $field->vars['attr']['class'] ?? '';
                 $field->vars['attr']['class'] = trim($existingClass . ' error-border');
             }

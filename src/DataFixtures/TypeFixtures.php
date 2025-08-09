@@ -11,6 +11,9 @@ use Doctrine\Persistence\ObjectManager;
 
 class TypeFixtures extends Fixture implements DependentFixtureInterface
 {
+    private const CATEGORY_SUCRE = "Sucrée";
+    private const CATEGORY_SALE = "Salée";
+
     public function __construct(private readonly EntityManagerInterface $entityManager)
     {
     }
@@ -18,8 +21,8 @@ class TypeFixtures extends Fixture implements DependentFixtureInterface
     public function load(ObjectManager $manager): void
     {
         $categories = $this->getCategoryByLabel([
-            'Sucrée',
-            'Salée'
+            self::CATEGORY_SUCRE,
+            self::CATEGORY_SALE,
         ]);
 
         foreach ($this->getData() as $element) {
@@ -43,11 +46,11 @@ class TypeFixtures extends Fixture implements DependentFixtureInterface
         return [
             [
                 "label" => "Base",
-                "category" => "Sucrée"
+                "category" => self::CATEGORY_SUCRE
             ],
             [
                 "label" => "Complexe",
-                "category" => "Sucrée"
+                "category" => self::CATEGORY_SUCRE
             ]
         ];
     }

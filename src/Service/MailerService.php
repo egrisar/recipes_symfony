@@ -2,7 +2,6 @@
 
 declare(strict_types=1);
 
-
 namespace App\Service;
 
 use Psr\Log\LoggerInterface;
@@ -16,8 +15,7 @@ class MailerService
     public function __construct(
         private readonly MailerInterface $mailer,
         private readonly LoggerInterface $logger,
-    )
-    {
+    ) {
     }
 
     /**
