@@ -36,6 +36,11 @@ header {
     background-color: #F3F3F3;
 }
 
+.dropdown-menu {
+    border : none !important;
+    box-shadow:  0 4px 4px rgba(0, 0, 0, 0.3);
+}
+
 .btn {
     &.btn-primary, &.btn-primary:hover, &.btn-outline-primary:hover {
         color : white;
