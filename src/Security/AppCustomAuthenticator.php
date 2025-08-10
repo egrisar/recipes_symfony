@@ -16,14 +16,21 @@ use Symfony\Component\Security\Http\Authenticator\AbstractAuthenticator;
 use Symfony\Component\Security\Http\Authenticator\Passport\Badge\UserBadge;
 use Symfony\Component\Security\Http\Authenticator\Passport\Credentials\PasswordCredentials;
 use Symfony\Component\Security\Http\Authenticator\Passport\Passport;
+use Symfony\Component\Security\Http\EntryPoint\AuthenticationEntryPointInterface;
 
-class AppCustomAuthenticator extends AbstractAuthenticator
+class AppCustomAuthenticator extends AbstractAuthenticator implements AuthenticationEntryPointInterface
 {
     public function __construct(
         private readonly UrlGeneratorInterface $urlGenerator,
         private readonly UserRepository $userRepository,
     ) {
     }
+
+    public function start(Request $request, AuthenticationException $authException = null): Response
+    {
+        return new RedirectResponse($this->urlGenerator->generate('app_login'));
+    }
+
     public function supports(Request $request): ?bool
     {
         return $request->attributes->get('_route') === 'app_login'
@@ -75,11 +82,6 @@ class AppCustomAuthenticator extends AbstractAuthenticator
             $session->getFlashBag()->add('error', $exception->getMessage());
         }
 
-        return new RedirectResponse($this->urlGenerator->generate('app_login'));
-    }
-
-    public function start(Request $request, AuthenticationException $authException = null): Response
-    {
         return new RedirectResponse($this->urlGenerator->generate('app_login'));
     }
 }

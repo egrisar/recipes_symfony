@@ -4,183 +4,203 @@
 
 {% block body %}
     <div class="d-flex justify-content-center">
-    <div class="position-relative" style="width: 700px;">
-        <div class="bg-white rounded px-4 py-2 shadow">
-            <div class="position-relative my-4 d-flex align-items-center justify-content-end">
-                <div class="position-absolute top-50 start-50 translate-middle text-center fs-4 fw-bold">
-                    {{ recipe.title }}
+        {% if not recipe.isPublic and app.user is not same as(recipe.owner) %}
+            <div class="position-relative">
+                <div class="bg-white rounded px-5 py-4 shadow mt-5">
+                    <h3 class="text-center">Accès refusé</h3>
+                    <div class="text-secondary text-center my-5">
+                        <p>Cette recette est privée et est accessible uniquement par son propriétaire.</p>
+                        <p>Veuillez vous connecter ou contacter l'auteur pour y accéder.</p>
+                    </div>
+
+                    <div class="d-flex flex-column align-items-center gap-2 mb-2">
+                        <a href="{{ path('app_login') }}">Se connecter</a>
+                        <a href="{{ path('recipe_search') }}">Retour à l'accueil</a>
+                    </div>
+
                 </div>
             </div>
+        {% else %}
+            <div class="position-relative" style="width: 700px;">
+                <div class="bg-white rounded px-4 py-2 shadow">
+                    <div class="position-relative my-4 d-flex align-items-center justify-content-end">
+                        <div class="position-absolute top-50 start-50 translate-middle text-center fs-4 fw-bold">
+                            {{ recipe.title }}
+                        </div>
+                    </div>
 
-            <div class="d-flex gap-3">
-                <div class="my-3 recipeParameters">
-                    {{ recipe.category.label }}
-                </div>
+                    <div class="d-flex gap-3">
+                        <div class="my-3 recipeParameters">
+                            {{ recipe.category.label }}
+                        </div>
 
-                <div class="my-3 recipeParameters">
-                    {{ recipe.type.label }}
-                </div>
-            </div>
+                        <div class="my-3 recipeParameters">
+                            {{ recipe.type.label }}
+                        </div>
+                    </div>
 
-                <div class="mb-3 mt-2 border border-1 border-primary rounded"></div>
-                <h3>INGREDIENTS :</h3>
+                    <div class="mb-3 mt-2 border border-1 border-primary rounded"></div>
+                    <h3>INGREDIENTS :</h3>
 
-                <div class="row my-3">
-                    {% if recipe.recipeIngredient|length > 0 %}
-                        {% for ingredient in recipe.recipeIngredient %}
-                            <div class="my-3 col-6 fs-5 px-auto">
-                                <div class="d-flex col-8 mx-auto justify-content-between">
-                                    <div class="ms-3">
-                                        {{ ingredient.ingredient.label }}
+                    <div class="row my-3">
+                        {% if recipe.recipeIngredient|length > 0 %}
+                            {% for ingredient in recipe.recipeIngredient %}
+                                <div class="my-3 col-6 fs-5 px-auto">
+                                    <div class="d-flex col-8 mx-auto justify-content-between">
+                                        <div class="ms-3">
+                                            {{ ingredient.ingredient.label }}
+                                        </div>
+                                        <div class="gap-3 me-3">
+                                            {{ ingredient.quantity }}
+                                            {{ ingredient.ingredient.unit.symbol }}
+                                        </div>
                                     </div>
-                                    <div class="gap-3 me-3">
-                                        {{ ingredient.quantity }}
-                                        {{ ingredient.ingredient.unit.symbol }}
-                                    </div>
+
+                                    <div class="mb-1 mt-2 col-8 mx-auto border border-primary opacity-25 rounded"></div>
                                 </div>
-
-                                <div class="mb-1 mt-2 col-8 mx-auto border border-primary opacity-25 rounded"></div>
-                            </div>
-                        {% endfor %}
-                        {% for ingredient in recipe.recipePersonalIngredients %}
-                            <div class="my-3 col-6 fs-5 px-auto">
-                                <div class="d-flex col-8 mx-auto justify-content-between">
-                                    <div class="ms-3">
-                                        {{ ingredient.personalIngredientName }}
+                            {% endfor %}
+                            {% for ingredient in recipe.recipePersonalIngredients %}
+                                <div class="my-3 col-6 fs-5 px-auto">
+                                    <div class="d-flex col-8 mx-auto justify-content-between">
+                                        <div class="ms-3">
+                                            {{ ingredient.personalIngredientName }}
+                                        </div>
+                                        <div class="gap-3 me-3">
+                                            {{ ingredient.quantity }}
+                                            {{ ingredient.unit.symbol }}
+                                        </div>
                                     </div>
-                                    <div class="gap-3 me-3">
-                                        {{ ingredient.quantity }}
-                                        {{ ingredient.unit.symbol }}
-                                    </div>
+                                    <div class="mb-1 mt-2 col-8 mx-auto border border-primary opacity-25 rounded"></div>
                                 </div>
-                                <div class="mb-1 mt-2 col-8 mx-auto border border-primary opacity-25 rounded"></div>
+                            {% endfor %}
+                        {% else %}
+                            <p class="text-center mt-3 text-secondary">
+                                Cette recette ne contient pas d'ingrédient
+                            </p>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-1 mt-4 border border-1 border-primary rounded"></div>
+                    <div class="d-flex align-items-center">
+                        <h3>ETAPES :</h3>
+                        <div
+                                class="my-3 ms-auto d-flex align-items-center fs-4 fw-bold text-primary"
+                                title="Température de cuisson"
+                        >
+                            <i class="fa-solid fa-temperature-half pe-2 text-secondary"></i>
+                            {{ recipe.cookingTemperature ?? "" }}
+                            <p class="ps-1 mb-0">°C</p>
+                        </div>
+                        <div
+                                class="ms-4 my-3 d-flex align-items-center fs-4 fw-bold text-primary"
+                                title="Temps de cuisson"
+                        >
+                            <i class="fa-regular fa-hourglass-half pe-2 text-secondary"></i>
+                            {{ recipe.cookingTime ?? '' }}
+                            <p class="ps-1 mb-0">min</p>
+                        </div>
+                    </div>
+
+                    {% if recipe.steps|length > 0 %}
+                        {% for step in recipe.steps %}
+                            <h2 class="numberStepsRecipe text-primary mb-1">{{ loop.index }}</h2>
+                            <div class="mb-3 flex-column">
+                                {{ step.comment }}
                             </div>
                         {% endfor %}
                     {% else %}
                         <p class="text-center mt-3 text-secondary">
-                            Cette recette ne contient pas d'ingrédient
+                            Cette recette ne contient pas d'étape
                         </p>
                     {% endif %}
                 </div>
+                {% if app.user is same as(recipe.owner) %}
+                    <div class="bg-white rounded mt-4 px-4 py-4 shadow">
+                        <h3>NOTES :</h3>
+                        <div class="newNote my-4 d-flex flex-column">
+                            <label for="noteContent"></label><textarea id="noteContent" placeholder="Écrire une note"></textarea>
+                            <div class="d-flex justify-content-end mt-2">
+                                <button type="button" class="addNoteContent text-white btn btn-secondary" disabled>
+                                    Ajouter
+                                </button>
+                            </div>
+                        </div>
+                        <div
+                                class="row"
+                                id="recipeNotes-container"
+                        >
+                            {% for note in recipe.notes|reverse %}
+                                <div class="mb-4 recipeNote-container">
+                                    <p class="mb-2">{{ note.content|nl2br }}</p>
+                                    <p class="fw-bold mb-1 d-flex justify-content-between">
+                                        {{ note.date|date('d/m/Y H:i') }}
+                                        <button class="btn deleteNote" data-note-id="{{ note.id }}">
+                                            <i class="fa-solid fa-trash"></i>
+                                        </button>
+                                    </p>
+                                    <div class="mb-1 mt-2 border border-primary opacity-25 rounded"></div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                {% endif %}
+                {% if app.user is not same as(recipe.owner) or recipe.comments|length > 0 %}
+                    <div class="bg-white rounded mt-4 px-4 py-4 shadow">
+                        <h3>COMMENTAIRES :</h3>
+                        {% if app.user is not same as(recipe.owner) %}
+                            <div class="newComment my-4 d-flex flex-column">
+                                <label for="commentContent" class="sr-only"></label><textarea id="commentContent" placeholder="Écrire un commentaire"></textarea>
+                                <div class="d-flex justify-content-end mt-2">
+                                    <button type="button" class="addCommentContent text-white btn btn-secondary" disabled>
+                                        Ajouter
+                                    </button>
+                                </div>
+                            </div>
+                        {% endif %}
 
-            <div class="mb-1 mt-4 border border-1 border-primary rounded"></div>
-            <div class="d-flex align-items-center">
-                <h3>ETAPES :</h3>
-                <div
-                        class="my-3 ms-auto d-flex align-items-center fs-4 fw-bold text-primary"
-                        title="Température de cuisson"
-                >
-                    <i class="fa-solid fa-temperature-half pe-2 text-secondary"></i>
-                    {{ recipe.cookingTemperature ?? "" }}
-                    <p class="ps-1 mb-0">°C</p>
-                </div>
-                <div
-                        class="ms-4 my-3 d-flex align-items-center fs-4 fw-bold text-primary"
-                        title="Temps de cuisson"
-                >
-                    <i class="fa-regular fa-hourglass-half pe-2 text-secondary"></i>
-                    {{ recipe.cookingTime ?? '' }}
-                    <p class="ps-1 mb-0">min</p>
-                </div>
-            </div>
-
-            {% if recipe.steps|length > 0 %}
-                {% for step in recipe.steps %}
-                    <h2 class="numberStepsRecipe text-primary mb-1">{{ loop.index }}</h2>
-                    <div class="mb-3 flex-column">
-                        {{ step.comment }}
+                        <div
+                                class="row mt-3"
+                                id="recipeComments-container"
+                        >
+                            {% for comment in recipe.comments|reverse %}
+                                <div class="mb-4">
+                                    <p class="mb-2">{{ comment.content|nl2br }}</p>
+                                    <p class="fw-bold mb-1">
+                                        {% if comment.owner %}{{ comment.owner.firstname }} {{ comment.owner.lastname }} - {% endif %}
+                                        {{ comment.date|date('d/m/Y H:i') }}
+                                    </p>
+                                    <div class="mb-1 mt-2 border border-primary opacity-25 rounded"></div>
+                                </div>
+                            {% endfor %}
+                        </div>
                     </div>
-                {% endfor %}
-            {% else %}
-                <p class="text-center mt-3 text-secondary">
-                    Cette recette ne contient pas d'étape
-                </p>
-            {% endif %}
-        </div>
-        <div class="bg-white rounded mt-4 px-4 py-4 shadow">
-            <h3>NOTES :</h3>
-            <div class="newNote my-4 d-flex flex-column">
-                <label for="noteContent"></label><textarea id="noteContent" placeholder="Écrire une note"></textarea>
-                <div class="d-flex justify-content-end mt-2">
-                    <button type="button" class="addNoteContent text-white btn btn-secondary" disabled>
-                        Ajouter
-                    </button>
-                </div>
-            </div>
-            <div
-                    class="row"
-                    id="recipeNotes-container"
-            >
-                {% for note in recipe.notes|reverse %}
-                    <div class="mb-4 recipeNote-container">
-                        <p class="mb-2">{{ note.content|nl2br }}</p>
-                        <p class="fw-bold mb-1 d-flex justify-content-between">
-                            {{ note.date|date('d/m/Y H:i') }}
-                            <button class="btn deleteNote" data-note-id="{{ note.id }}">
-                                <i class="fa-solid fa-trash"></i>
-                            </button>
-                        </p>
-                        <div class="mb-1 mt-2 border border-primary opacity-25 rounded"></div>
-                    </div>
-                {% endfor %}
-            </div>
-        </div>
-        {% if app.user is same as(recipe.owner) and recipe.comments|length > 0 %}
-            <div class="bg-white rounded mt-4 px-4 py-4 shadow">
-                <h3>COMMENTAIRES :</h3>
-                {% if app.user is not same as(recipe.owner) %}
-                <div class="newComment my-4 d-flex flex-column">
-                    <label for="commentContent" class="sr-only">Commentaires</label><textarea id="commentContent" placeholder="Écrire une note"></textarea>
-                    <div class="d-flex justify-content-end mt-2">
-                        <button type="button" class="addCommentContent text-white btn btn-secondary" disabled>
-                            Ajouter
-                        </button>
-                    </div>
-                </div>
                 {% endif %}
 
-                <div
-                        class="row mt-3"
-                        id="recipeComments-container"
-                >
-                    {% for comment in recipe.comments|reverse %}
-                        <div class="mb-4">
-                            <p class="mb-2">{{ comment.content|nl2br }}</p>
-                            <p class="fw-bold mb-1">
-                                {% if comment.owner %}{{ comment.owner.firstname }} {{ comment.owner.lastname }} - {% endif %}
-                                {{ comment.date|date('d/m/Y H:i') }}
-                            </p>
-                            <div class="mb-1 mt-2 border border-primary opacity-25 rounded"></div>
+                {% if app.user is same as(recipe.owner) %}
+                    <div class="position-absolute top-0 end-0 translate-middle-x d-flex flex-column align-items-center justify-content-center" style="right: -110px !important;">
+                        {#        <div class="position-fixed top-50 end-0 translate-middle-y d-flex flex-column align-items-center justify-content-center me-3">#}
+
+                        <button class="btn btnFavoris my-1" title="Ajouter/retirer la recette des favoris">
+                            <i class="{{ recipe.favoris ? 'fa-solid text-primary' : 'fa-regular' }} fs-2 fa-heart"></i>
+                        </button>
+                        <a class="btn my-1" title="Modifier la recette" href=" {{ path("recipe_edit", {'id': recipe.id}) }}">
+                            <i class="fa-solid fa-pen-to-square fs-2"></i>
+                        </a>
+                        <button class="btn my-1" title="Télécharger la recette">
+                            <i class="fa-solid fa-download fs-2"></i>
+                        </button>
+                        <div class="recipePublic ps-0 my-2 form-check form-switch text-secondary d-flex flex-column align-items-center">
+                            <label for="publicSwitch" class="form-check-label text-center">{% if recipe.isPublic %}Publique{% else %}Privée{% endif %}</label>
+                            <input class="form-check-input my-2 mx-auto" title="Statut de la recette" type="checkbox" id="publicSwitch" {% if recipe.isPublic %}checked{% endif %}>
                         </div>
-                    {% endfor %}
-                </div>
+                        <button class="copyLink btn my-1 {% if not recipe.isPublic %}d-none{% endif %}" title="Copier le lien de la recette">
+                            <i class="fa-solid fa-share fs-2"></i>
+                        </button>
+                    </div>
+                {% endif %}
             </div>
         {% endif %}
-
-        <div class="position-absolute top-0 end-0 translate-middle-x d-flex flex-column align-items-center justify-content-center" style="right: -110px !important;">
-{#        <div class="position-fixed top-50 end-0 translate-middle-y d-flex flex-column align-items-center justify-content-center me-3">#}
-
-            <button class="btn btnFavoris my-1" title="Ajouter/retirer la recette des favoris">
-                <i class="{{ recipe.favoris ? 'fa-solid text-primary' : 'fa-regular' }} fs-2 fa-heart"></i>
-            </button>
-            <a class="btn my-1" title="Modifier la recette" href=" {{ path("recipe_edit", {'id': recipe.id}) }}">
-                <i class="fa-solid fa-pen-to-square fs-2"></i>
-            </a>
-            <button class="btn my-1" title="Télécharger la recette">
-                <i class="fa-solid fa-download fs-2"></i>
-            </button>
-            <div class="recipePublic ps-0 my-2 form-check form-switch text-secondary d-flex flex-column align-items-center">
-                <label for="publicSwitch" class="form-check-label text-center">{% if recipe.isPublic %}Publique{% else %}Privée{% endif %}</label>
-                <input class="form-check-input my-2 mx-auto" title="Statut de la recette" type="checkbox" id="publicSwitch" {% if recipe.isPublic %}checked{% endif %}>
-            </div>
-            <button class="copyLink btn my-1 {% if not recipe.isPublic %}d-none{% endif %}" title="Copier le lien de la recette">
-                <i class="fa-solid fa-share fs-2"></i>
-            </button>
-        </div>
     </div>
-</div>
-
-
 {% endblock %}
 
 {% block stylesheets %}

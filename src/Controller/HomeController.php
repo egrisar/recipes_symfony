@@ -8,15 +8,9 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 
 class HomeController extends AbstractController
 {
-    /**
-     * @Route("/", name="home")
-     */
-    public function index(): Response
+    #[Route('/', name: 'app_home', methods: ['GET', 'POST'])]
+    public function login(): Response
     {
-        $message = "Bienvenue sur ma page d'accueil !";
-
-        return $this->render('home/index.html.twig', [
-            'message' => $message,
-        ]);
+        return $this->render('home/index.html.twig');
     }
 }

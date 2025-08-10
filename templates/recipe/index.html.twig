@@ -4,6 +4,8 @@
 
     {% if app.request.attributes.get('_route') == 'recipe_search_favoris' %}
         Mes favoris
+    {% elseif app.request.attributes.get('_route') == 'recipe_search_public' %}
+        Rechercher
     {% else %}
         Mes recettes
     {% endif %}

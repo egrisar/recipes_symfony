@@ -24,15 +24,24 @@ class RecipeRepository extends ServiceEntityRepository
     /**
      * @return list<array<string, mixed>>
      */
-    public function findBySearch(RecipeSearch $search, bool $favoris, User $owner): array
+    public function findBySearch(RecipeSearch $search, bool $favoris, bool $public, User $owner = null): array
     {
-        $qb = $this->createQueryBuilder('r')
-            ->andWhere('r.owner = :owner')
-            ->setParameter('owner', $owner);
+        $qb = $this->createQueryBuilder('r');
+
+
+        if ($owner) {
+            $qb->andWhere('r.owner = :owner')
+                ->setParameter('owner', $owner);
+        }
 
         if ($favoris) {
             $qb->andWhere('r.favoris = :favoris')
                 ->setParameter('favoris', true);
+        }
+
+        if ($public) {
+            $qb->andWhere('r.isPublic = :public')
+                ->setParameter('public', true);
         }
 
         if ($search->getTitleRecipe()) {

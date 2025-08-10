@@ -9,7 +9,6 @@ use App\Entity\RecipeIngredient;
 use App\Entity\RecipeSearch;
 use App\Entity\Steps;
 use App\Entity\User;
-use App\Exception\DirectoryNotFoundParameter;
 use App\Exception\NotFoundException;
 use App\Exception\UserNotFoundException;
 use App\Form\RecipeSearchType;
@@ -45,6 +44,8 @@ class RecipeController extends AbstractController
     #[Route('/recipe/favoris', name: 'recipe_search_favoris')]
     #[Route('/recipe/ajax', name: 'recipe_search_ajax')]
     #[Route('/recipe', name: 'recipe_search')]
+    #[Route('/recipe/public/ajax', name: 'recipe_search_public_ajax')]
+    #[Route('/recipe/public', name: 'recipe_search_public')]
     public function search(
         Request $request,
         RecipeRepository $recipeRepository,
@@ -64,14 +65,15 @@ class RecipeController extends AbstractController
         }
 
         $isFavoris = str_contains($route, 'favoris');
+        $isPublic = str_contains($route, 'public');
         $isAjax = str_contains($route, 'ajax');
         $user = $this->getUser();
 
-        if (!$user instanceof User) {
+        if (!$user instanceof User && !$isPublic) {
             throw new UserNotFoundException(self::ERROR_USER_UNKNOWN);
         }
 
-        $recipes = $recipeRepository->findBySearch($search, $isFavoris, $user);
+        $recipes = $recipeRepository->findBySearch($search, $isFavoris, $isPublic, $user);
 
         if ($isAjax) {
             return $this->render('recipe/_recipes_list.html.twig', [
