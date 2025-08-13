@@ -64,4 +64,22 @@ class RecipeRepository extends ServiceEntityRepository
 
         return $result;
     }
+
+    /**
+     * @return list<array<string, mixed>>
+     */
+    public function lastRecipeCreatedPublic(): array
+    {
+        $qb = $this->createQueryBuilder('r')
+            ->andWhere('r.isPublic = :public')
+            ->setParameter('public', true)
+            ->setMaxResults(6)
+        ;
+
+
+        /** @var list<array<string, mixed>> $result */
+        $result = $qb->getQuery()->getArrayResult();
+
+        return $result;
+    }
 }

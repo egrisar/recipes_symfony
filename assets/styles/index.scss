@@ -1,9 +1,9 @@
 @use "base" as *;
-img {
+
+.imgRecipe {
   object-fit: contain;
   border-top-left-radius: 8px;
   border-top-right-radius: 8px;
-
 }
 
 .containerRecipe {

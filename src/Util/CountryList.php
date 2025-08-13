@@ -1,7 +1,9 @@
 <?php
+
 namespace App\Util;
 
-class CountryList {
+class CountryList
+{
     public const LIST = [
             ["name" => "Aruba", "code" => "AW"],
             ["name" => "Afghanistan", "code" => "AF"],
@@ -254,4 +256,3 @@ class CountryList {
             ["name" => "Zimbabwe", "code" => "ZW"]
     ];
 }
-

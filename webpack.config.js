@@ -22,6 +22,7 @@ Encore
     .addStyleEntry('show',   './assets/styles/show.scss')
     .addStyleEntry('login',   './assets/styles/login.scss')
     .addStyleEntry('select2-asset',   './assets/styles/select2.scss')
+    .addStyleEntry('homepage',   './assets/styles/homepage.scss')
 
     // Activer le support des fichiers CSS et SCSS
     .enableSassLoader()

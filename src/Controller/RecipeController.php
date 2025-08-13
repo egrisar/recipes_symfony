@@ -71,6 +71,8 @@ class RecipeController extends AbstractController
 
         if (!$user instanceof User && !$isPublic) {
             throw new UserNotFoundException(self::ERROR_USER_UNKNOWN);
+        } else {
+            $user = null;
         }
 
         $recipes = $recipeRepository->findBySearch($search, $isFavoris, $isPublic, $user);

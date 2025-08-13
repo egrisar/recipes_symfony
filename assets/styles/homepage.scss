@@ -1,0 +1,39 @@
+@use "base" as *;
+
+section {
+  height : 80vh;
+}
+
+main {
+  background: linear-gradient(
+                  135deg,
+                  rgba($primary, 0.3) 0%,
+                  rgba($primary, 1) 100%
+  ) !important;
+}
+
+.first-section {
+  padding-top : 110px;
+}
+
+footer {
+  margin-top: 0 !important;
+}
+
+
+header {
+  background-color: transparent;
+}
+
+main {
+  padding-top : 0 !important;
+}
+
+h3 {
+  font-family: Inria, serif;
+}
+
+.imgRecipes {
+  width: 100%;
+  border-radius: 3px;
+}

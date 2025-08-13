@@ -1,6 +1,6 @@
 import $ from 'jquery';
 
-import { showToast } from './modal';
+import { showToast } from './modal.js';
 
 
 $(document).ready(function () {
