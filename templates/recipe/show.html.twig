@@ -177,8 +177,7 @@
                 {% endif %}
 
                 {% if app.user is same as(recipe.owner) %}
-                    <div class="position-absolute top-0 end-0 translate-middle-x d-flex flex-column align-items-center justify-content-center" style="right: -110px !important;">
-                        {#        <div class="position-fixed top-50 end-0 translate-middle-y d-flex flex-column align-items-center justify-content-center me-3">#}
+                    <div class="action-icons  d-flex flex-column align-items-center justify-content-center">
 
                         <button class="btn btnFavoris my-1" title="Ajouter/retirer la recette des favoris">
                             <i class="{{ recipe.favoris ? 'fa-solid text-primary' : 'fa-regular' }} fs-2 fa-heart"></i>

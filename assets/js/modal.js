@@ -1,3 +1,4 @@
+
 let confirmModalCallback = null;
 
 function openConfirmModal(message, onConfirm){

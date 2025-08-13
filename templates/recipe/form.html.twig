@@ -112,7 +112,8 @@
                             title="Température de cuisson"
                     >
                         <i class="fa-solid fa-temperature-half ps-3"></i>
-                        {{ form_row(form.cookingTemperature) }}
+                        {{ form_widget(form.cookingTemperature) }}
+                        {{ form_errors(form.cookingTemperature) }}
                         <p class="mb-0 pe-3">C°</p>
                     </div>
                     <div
@@ -120,7 +121,8 @@
                             title="Temps de cuisson"
                     >
                         <i class="fa-regular fa-hourglass-half ps-3"></i>
-                        {{ form_row(form.cookingTime) }}
+                        {{ form_widget(form.cookingTime) }}
+                        {{ form_errors(form.cookingTime) }}
                         <p class="mb-0 pe-3">min</p>
                     </div>
                 </div>

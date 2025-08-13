@@ -54,6 +54,13 @@ textarea:focus {
 }
 
 .recipePublic {
-  width: 70px; /* par exemple, une largeur fixe pour éviter le "jump" */
-  min-width: 70px; /* pour forcer au moins cette largeur */
+  width: 70px;
+  min-width: 70px;
+}
+
+.action-icons {
+  position: fixed;
+  top: 110px;
+  right: calc((100% - 700px) / 2 - 75px);
+  z-index: 9;
 }
