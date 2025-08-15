@@ -48,6 +48,7 @@ class RecipeType extends AbstractType
             ])
             ->add('category', EntityType::class, [
                 'label' => false,
+                'mapped' => false,
                 'class' => Category::class,
                 'choice_label' => 'label',
                 'attr' => [

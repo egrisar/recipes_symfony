@@ -1,4 +1,4 @@
-.PHONY: bash phpcbf-phpcs phpcs phpcbf build up down restart logs sonar phpstan phpunit watch yarn-build yarn-watch yarn-install reset-db migration migrations-migrate migrations-diff fixtures-load
+.PHONY: bash phpcbf-phpcs phpcs phpcbf build up down restart logs sonar phpstan phpunit-reset phpunit watch yarn-build yarn-watch yarn-install reset-db migration migrations-migrate migrations-diff fixtures-load
 
 SONAR_TOKEN := $(shell grep ^SONAR_TOKEN= .env | cut -d '=' -f2)
 
@@ -75,9 +75,19 @@ phpstan:
 	docker compose exec php php -d memory_limit=512M vendor/bin/phpstan analyse
 
 # Lancer les tests PHPUnit
-phpunit:
-	docker compose exec php vendor/bin/phpunit
+phpunit-reset:
+	docker compose exec php php bin/console cache:clear --env=test
+	docker compose exec php php bin/console doctrine:database:drop --force --env=test --if-exists
+	docker compose exec php php bin/console doctrine:database:create --env=test
+	docker compose exec php php bin/console doctrine:migrations:migrate --no-interaction --env=test
+	docker compose exec php php bin/console doctrine:fixtures:load --no-interaction --env=test
 
+phpunit:
+	$(MAKE) phpunit-reset
+	docker compose exec php sh -c "php -d memory_limit=512M -d xdebug.mode=coverage ./vendor/bin/phpunit \
+		--coverage-clover=report/coverage.xml"
+
+#	docker compose exec php sh -c "php -d memory_limit=512M ./vendor/bin/phpunit --testdox --colors=never"
 
 phpcbf:
 	@./vendor/bin/phpcbf --standard=PSR12 src/ || true

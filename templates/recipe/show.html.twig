@@ -31,7 +31,7 @@
 
                     <div class="d-flex gap-3">
                         <div class="my-3 recipeParameters">
-                            {{ recipe.category.label }}
+                            {{ recipe.type.category.label }}
                         </div>
 
                         <div class="my-3 recipeParameters">
@@ -149,7 +149,7 @@
                         <h3>COMMENTAIRES :</h3>
                         {% if app.user is not same as(recipe.owner) %}
                             <div class="newComment my-4 d-flex flex-column">
-                                <label for="commentContent" class="sr-only"></label><textarea id="commentContent" placeholder="Écrire un commentaire"></textarea>
+                                <label for="commentContent" class="visually-hidden">Commentaire</label><textarea id="commentContent" placeholder="Écrire un commentaire"></textarea>
                                 <div class="d-flex justify-content-end mt-2">
                                     <button type="button" class="addCommentContent text-white btn btn-secondary" disabled>
                                         Ajouter

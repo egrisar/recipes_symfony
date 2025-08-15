@@ -38,11 +38,6 @@ class RecipeFixtures extends Fixture implements DependentFixtureInterface
             'Complexe',
         ]);
 
-        $categories = $this->getCategoryByLabel([
-            self::CATEGORY_SUCRE,
-            self::CATEGORY_SALE,
-        ]);
-
         foreach ($this->getData() as $element) {
             $imageName = $element['pathImage'];
             $filesystem->copy(
@@ -62,9 +57,6 @@ class RecipeFixtures extends Fixture implements DependentFixtureInterface
                 $recipe->setType($types[$element['type']]);
             }
 
-            if (isset($categories[$element['category']])) {
-                $recipe->setCategory($categories[$element['category']]);
-            }
 
             $this->entityManager->persist($recipe);
         }
@@ -80,37 +72,31 @@ class RecipeFixtures extends Fixture implements DependentFixtureInterface
         return [
             [
                 "title" => "Tarte chocolat-caramel",
-                "category" => "Sucrée",
                 "type" => "Base",
                 "pathImage" => "tarte_choco_caramel.png"
             ],
             [
                 "title" => "Tarte au citron",
-                "category" => "Sucrée",
                 "type" => "Base",
                 "pathImage" => "tarte_citron.png"
             ],
             [
                 "title" => "Tarte au chocolat",
-                "category" => "Sucrée",
                 "type" => "Base",
                 "pathImage" => "tarte_choco.png"
             ],
             [
                 "title" => "Fraisier",
-                "category" => "Sucrée",
                 "type" => "Base",
                 "pathImage" => "fraisier.png"
             ],
             [
                 "title" => "Gâteau à l'orange",
-                "category" => "Sucrée",
                 "type" => "Base",
                 "pathImage" => "gateau_orange.png"
             ],
             [
                 "title" => "Moelleux au chocolat",
-                "category" => "Sucrée",
                 "type" => "Base",
                 "pathImage" => "cake_choco.png"
             ],
@@ -136,29 +122,10 @@ class RecipeFixtures extends Fixture implements DependentFixtureInterface
         return $types;
     }
 
-    /**
-     * @param string[] $labels
-     * @return Category[]
-     */
-    private function getCategoryByLabel(array $labels): array
-    {
-        $categories = [];
-        $catRepository = $this->entityManager->getRepository(Category::class);
-
-        foreach ($labels as $label) {
-            $category = $catRepository->findOneBy(['label' => $label]);
-            if ($category) {
-                $categories[$label] = $category;
-            }
-        }
-
-        return $categories;
-    }
 
     public function getDependencies(): array
     {
         return [
-            CategoryFixtures::class,
             TypeFixtures::class,
             UserFixtures::class
         ];

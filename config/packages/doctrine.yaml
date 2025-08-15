@@ -10,19 +10,24 @@ doctrine:
         use_savepoints: true
         idle_connection_ttl : 1800
     orm:
+        default_entity_manager: default
         auto_generate_proxy_classes: true
-        enable_lazy_ghost_objects: true
-        report_fields_where_declared: true
-        validate_xml_mapping: true
-        naming_strategy: doctrine.orm.naming_strategy.underscore_number_aware
-        auto_mapping: true
-        mappings:
-            App:
-                type: attribute
-                is_bundle: false
-                dir: '%kernel.project_dir%/src/Entity'
-                prefix: 'App\Entity'
-                alias: App
+        enable_lazy_ghost_objects: true   # global, pas sous entity_manager
+        proxy_dir: '%kernel.cache_dir%/doctrine/orm/Proxies'
+        entity_managers:
+            default:
+                connection: default
+                identity_generation_preferences:
+                    'Doctrine\DBAL\Platforms\PostgreSQLPlatform': 2
+                mappings:
+                    App:
+                        type: attribute
+                        dir: '%kernel.project_dir%/src/Entity'
+                        prefix: 'App\Entity'
+                        is_bundle: false
+                report_fields_where_declared: true
+                validate_xml_mapping: true
+                naming_strategy: doctrine.orm.naming_strategy.underscore_number_aware
 
 when@test:
     doctrine:

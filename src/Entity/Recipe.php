@@ -41,10 +41,6 @@ class Recipe
     #[ORM\OneToMany(targetEntity: Steps::class, mappedBy: 'recipe', cascade: ['persist', 'remove'])]
     private Collection $steps;
 
-    #[ORM\ManyToOne(inversedBy: 'recipes')]
-    #[ORM\JoinColumn(nullable: false)]
-    private ?Category $category = null;
-
     /**
      * @var Collection<int, RecipeIngredient>
      */
@@ -190,18 +186,6 @@ class Recipe
         if ($this->steps->removeElement($step) && $step->getRecipe() === $this) {
             $step->setRecipe(null);
         }
-
-        return $this;
-    }
-
-    public function getCategory(): ?Category
-    {
-        return $this->category;
-    }
-
-    public function setCategory(?Category $category): static
-    {
-        $this->category = $category;
 
         return $this;
     }

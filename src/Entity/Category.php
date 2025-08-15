@@ -26,16 +26,10 @@ class Category
     #[ORM\OneToMany(targetEntity: Type::class, mappedBy: 'category')]
     private Collection $types;
 
-    /**
-     * @var Collection<int, Recipe>
-     */
-    #[ORM\OneToMany(targetEntity: Recipe::class, mappedBy: 'category')]
-    private Collection $recipes;
 
     public function __construct()
     {
         $this->types = new ArrayCollection();
-        $this->recipes = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -77,33 +71,6 @@ class Category
     {
         if ($this->types->removeElement($type) && $type->getCategory() === $this) {
             $type->setCategory(null);
-        }
-
-        return $this;
-    }
-
-    /**
-     * @return Collection<int, Recipe>
-     */
-    public function getRecipes(): Collection
-    {
-        return $this->recipes;
-    }
-
-    public function addRecipe(Recipe $recipe): static
-    {
-        if (!$this->recipes->contains($recipe)) {
-            $this->recipes->add($recipe);
-            $recipe->setCategory($this);
-        }
-
-        return $this;
-    }
-
-    public function removeRecipe(Recipe $recipe): static
-    {
-        if ($this->recipes->removeElement($recipe) && $recipe->getCategory() === $this) {
-            $recipe->setCategory(null);
         }
 
         return $this;

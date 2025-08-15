@@ -10,7 +10,7 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 class HomeController extends AbstractController
 {
     #[Route('/', name: 'app_home', methods: ['GET', 'POST'])]
-    public function login(
+    public function home(
         RecipeRepository $recipeRepository,
     ): Response {
         $recipes = $recipeRepository->lastRecipeCreatedPublic();
