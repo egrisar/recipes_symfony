@@ -1,38 +1,72 @@
-
-<div class="col-10 recipeSearch">
+<div class="recipeSearch col-12 col-md-10">
     {{ form_start(form, { attr: { id: 'recipe_search' } }) }}
+
     <div class="mb-3">
         {{ form_row(form.titleRecipe) }}
     </div>
 
-    <div class="d-flex justify-content-between mb-3">
-        <div class="col-8 d-flex align-items-center gap-3">
-            <div class="col-5">
-                {{ form_row(form.typeRecipe) }}
-            </div>
-            <div class="col-5">
-                {{ form_row(form.categoryRecipe) }}
-            </div>
+    <div class="row align-items-start">
+        <div class="col-6 col-md-4 mb-2 mb-md-0">
+            {{ form_row(form.typeRecipe) }}
         </div>
 
-        <div>
-            <a href="{{ path('recipe_search') }}" class="btn btn-outline-primary reset-filters mx-2">
+        <div class="col-6 col-md-4 mb-2 mb-md-0">
+            {{ form_row(form.categoryRecipe) }}
+        </div>
+
+        <div class="col-12 col-md d-flex justify-content-end justify-content-start mt-2 mt-md-0 mb-4 mb-md-0">
+            <a href="{{ path('recipe_search') }}" class="btn btn-outline-primary reset-filters me-2">
                 <i class="fa-solid fa-rotate-left"></i>
             </a>
             <button type="submit" class="btn btn-primary">
                 Rechercher
             </button>
         </div>
-
     </div>
-
 
     <div hidden>
         {{ form_rest(form) }}
     </div>
-    {#{{ form_errors(form) }}#}
 
     {{ form_end(form) }}
-
 </div>
+
+
+
+{#<div class="col-10 recipeSearch">#}
+{#    {{ form_start(form, { attr: { id: 'recipe_search' } }) }}#}
+{#    <div class="mb-3">#}
+{#        {{ form_row(form.titleRecipe) }}#}
+{#    </div>#}
+
+{#    <div class="d-flex justify-content-between mb-3">#}
+{#        <div class="col-8 d-flex align-items-center gap-3">#}
+{#            <div class="col-5">#}
+{#                {{ form_row(form.typeRecipe) }}#}
+{#            </div>#}
+{#            <div class="col-5">#}
+{#                {{ form_row(form.categoryRecipe) }}#}
+{#            </div>#}
+{#        </div>#}
+
+{#        <div>#}
+{#            <a href="{{ path('recipe_search') }}" class="btn btn-outline-primary reset-filters mx-2">#}
+{#                <i class="fa-solid fa-rotate-left"></i>#}
+{#            </a>#}
+{#            <button type="submit" class="btn btn-primary">#}
+{#                Rechercher#}
+{#            </button>#}
+{#        </div>#}
+
+{#    </div>#}
+
+
+{#    <div hidden>#}
+{#        {{ form_rest(form) }}#}
+{#    </div>#}
+{#    #}{#{{ form_errors(form) }}#}
+
+{#    {{ form_end(form) }}#}
+
+{#</div>#}
 

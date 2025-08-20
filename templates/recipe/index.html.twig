@@ -16,11 +16,11 @@
 {% block body %}
     <div class="container justify-content-center mt-5 containerRecipe">
 
-        <div class="d-flex align-items-center">
-            <div class="col-10 d-flex justify-content-end">
+        <div class="row align-items-center">
+            <div class="col-12 col-md-10 d-flex justify-content-md-end">
                 {% include 'recipe/filters.html.twig' %}
             </div>
-            <div class="col-2 d-flex justify-content-center align-items-center">
+            <div class="col-12 col-md-1 d-flex justify-content-end justify-content-md-center align-items-center">
                 <a
                         class="btn border-secondary border-2 py-2 px-3"
                         href="{{ path("recipe_new") }}"

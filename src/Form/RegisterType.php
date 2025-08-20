@@ -157,7 +157,7 @@ class RegisterType extends AbstractType
                     'second_options' => [
                         'label' => false,
                         'attr' => [
-                            'placeholder' => 'Confirmation du mot de passe',
+                            'placeholder' => 'Confirmation',
                             'autocomplete' => 'new-password',
                         ],
                     ],
