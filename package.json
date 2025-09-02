@@ -28,7 +28,7 @@
         "@popperjs/core": "^2.11.8",
         "aos": "^2.3.4",
         "bootstrap": "^5.3.7",
-        "cropperjs": "^2.0.0",
+        "cropperjs": "^1.5.12",
         "jquery": "^3.7.1",
         "select2": "^4.1.0-rc.0",
         "stimulus": "^3.2.2"

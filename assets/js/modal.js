@@ -1,22 +1,42 @@
 
 let confirmModalCallback = null;
 
-function openConfirmModal(message, onConfirm){
+function openConfirmModal(message, onConfirm, title = "Confirmation", customContent = null, size = null){
     const modalEl = document.getElementById('genericConfirmModal');
+    const modal = new bootstrap.Modal(modalEl);
+
+    //TITRE
+    document.getElementById('genericConfirmModalLabel').textContent = title;
+
+    //MESSAGE OU CONTENU CUSTOM
     const modalBody = modalEl.querySelector('#genericConfirmModalMessage');
-    modalBody.textContent = message;
+    if (customContent){
+        modalBody.innerHTML = "";
+        modalBody.appendChild(customContent);
+    } else {
+        modalBody.textContent = message;
+    }
+
+    //TAILLE CUSTOM
+    const modalDialog = modalEl.querySelector('.modal-dialog');
+    modalDialog.classList.remove('modal-sm', 'modal-lg', 'modal-xl');
+    if (size) {
+        modalDialog.classList.add(`modal-${size}`);
+    }
+
 
     confirmModalCallback = onConfirm;
 
-    const bootstrapModal = new bootstrap.Modal(modalEl);
-    bootstrapModal.show();
 
     document.getElementById('genericConfirmModalValidate').onclick = () => {
         if (typeof confirmModalCallback === 'function') {
             confirmModalCallback();
         }
-        bootstrapModal.hide();
+        modal.hide();
     };
+
+    modal.show();
+
 }
 
 window.openConfirmModal = openConfirmModal;

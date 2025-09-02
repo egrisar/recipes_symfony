@@ -13,6 +13,7 @@ Encore
     .addEntry('select2', './assets/js/select2.js')
     .addEntry('modal', './assets/js/modal.js')
     .addEntry('register', './assets/js/register.js')
+    .addEntry('cropper', './assets/js/cropper.js')
 
     // Ajouter un fichier CSS principal
     .addStyleEntry('custom', './assets/styles/custom.scss')

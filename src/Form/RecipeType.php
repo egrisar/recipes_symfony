@@ -37,6 +37,8 @@ class RecipeType extends AbstractType
                 'required' => false,
                 'attr' => [
                     'class' => 'form-control',
+                    'id' => 'uploadImage',
+                    'accept' => "image/*"
                 ],
                 'constraints' => [
                     new File([

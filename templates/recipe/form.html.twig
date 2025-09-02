@@ -60,8 +60,12 @@
                 {{ form_row(form.title, {'attr': {'class': 'recipeTitle border-0 outline-0 fw-bold text-secondary text-center'}}) }}
             </div>
 
-            <div class="my-3 ">
+            <div class="my-3">
                 {{ form_row(form.image) }}
+
+                <img id="croppedPreview" style="max-width:100%; margin-top:10px; display:none;">
+
+                <button type="button" id="cropBtn" class="btn btn-primary mt-2" style="display:none;">Recadrer</button>
             </div>
 
             <div class="gap-2 recipeParameters row" title="Catégorie de la recette">
@@ -165,8 +169,10 @@
 {% block stylesheets %}
     {{ encore_entry_link_tags('form') }}
     {{ encore_entry_link_tags('select2-asset') }}
+    {{ encore_entry_link_tags('cropper') }}
 {% endblock %}
 {% block javascripts %}
     {{ encore_entry_script_tags('form-recipe') }}
     {{ encore_entry_script_tags('select2') }}
+    {{ encore_entry_script_tags('cropper') }}
 {% endblock %}
