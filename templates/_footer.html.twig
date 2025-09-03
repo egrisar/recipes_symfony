@@ -12,21 +12,21 @@
             <div class="d-flex justify-content-center col-4">
                 <ul>
                     <li class="my-2">
-                        <a href="{{ path('recipe_search') }}">Accueil</a>
+                        <a href="{{ path('app_home') }}">Accueil</a>
                     </li>
                     {% if app.user %}
                         <li class="my-2">
                             <a href="{{ path('recipe_search') }}">Mes recettes</a>
                         </li>
                         <li class="my-2">
-                            <a href="{{ path('recipe_search') }}">Mon compte</a>
+                            <a href="{{ path('account_show') }}">Mon compte</a>
                         </li>
                     {% else %}
                         <li class="my-2">
-                            <a href="{{ path('recipe_search') }}">Recherche une recette</a>
+                            <a href="{{ path('recipe_search_public') }}">Recherche une recette</a>
                         </li>
                         <li class="my-2">
-                            <a href="{{ path('recipe_search') }}">Se connecter / s'inscrire</a>
+                            <a href="{{ path('app_login') }}">Se connecter / s'inscrire</a>
                         </li>
                     {% endif %}
                 </ul>

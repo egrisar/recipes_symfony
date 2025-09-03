@@ -15,6 +15,7 @@ use App\Form\RecipeSearchType;
 use App\Form\RecipeType;
 use App\Repository\NoteRepository;
 use App\Repository\RecipeRepository;
+use App\Service\Export\RecipeExportService;
 use Doctrine\Migrations\Configuration\Exception\FileNotFound;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Finder\Exception\DirectoryNotFoundException;
@@ -27,6 +28,9 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Component\String\Slugger\SluggerInterface;
+use Twig\Error\LoaderError;
+use Twig\Error\RuntimeError;
+use Twig\Error\SyntaxError;
 
 class RecipeController extends AbstractController
 {
@@ -311,5 +315,20 @@ class RecipeController extends AbstractController
         $this->entityManager->flush();
 
         return new JsonResponse(['success' => true]);
+    }
+
+
+    /**
+     * @throws SyntaxError
+     * @throws RuntimeError
+     * @throws LoaderError
+     */
+    #[Route('/recipe/{id}/export', name: 'recipe_export', methods: ['GET'])]
+    public function export(
+        Recipe $recipe,
+        RecipeExportService $recipeExportService
+    ): Response {
+
+       return $recipeExportService->export($recipe);
     }
 }

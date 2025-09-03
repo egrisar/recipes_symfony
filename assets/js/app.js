@@ -15,3 +15,10 @@ AOS.init({once: false});
 window.addEventListener('scroll', () => {
     AOS.refresh();
 });
+
+const burger = document.querySelector('.burger');
+const menu = document.querySelector('#nav_div');
+
+burger.addEventListener('click', () => {
+    menu.classList.toggle('active');
+});

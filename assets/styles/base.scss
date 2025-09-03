@@ -40,6 +40,12 @@ main {
     letter-spacing: 2px;
 }
 
+.burger {
+    display: none;
+    background: none;
+    border : none;
+}
+
 .nav-link.active {
     text-decoration: underline;
     text-decoration-color: $primary;
@@ -102,3 +108,32 @@ select, input {
     height : 100px;
 }
 
+@media (max-width: 768px) {
+    .burger {
+        display : block;
+    }
+
+    #nav_div .navbar-nav {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        justify-content: flex-start !important;
+        width: 100% !important;
+        gap: 10px;
+    }
+
+    #nav_div .d-flex {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        width: 100%;
+    }
+
+    #nav_div .nav-item {
+        width: 100%;
+    }
+
+    #nav_div .nav-link {
+        display: block;
+        width: 100%;
+        padding: 10px 0;
+    }
+}

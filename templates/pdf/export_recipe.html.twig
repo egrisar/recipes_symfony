@@ -1,0 +1,81 @@
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        font-size: 16px;
+        line-height: 1.4;
+        color: #333;
+    }
+
+    h1 {
+        text-align: center;
+        color: #DB5461;
+        margin-bottom: 0.9em;
+    }
+
+    h2 {
+        margin-top: 1em;
+        margin-bottom: 0.3em;
+    }
+
+    hr {
+        border: 0;
+        height: 1px;
+        background-color: #DB5461;
+        margin: 1em 0;
+    }
+
+    ul {
+        padding-left: 1.5em;
+        margin-bottom: 1em;
+    }
+
+    li {
+        margin-bottom: 0.3em;
+    }
+
+    .info {
+        margin: 0.3em 0;
+    }
+
+</style>
+
+<h1>{{ recipe.title }}</h1>
+
+
+
+<div class="info">
+    <strong>Catégorie :</strong> {{ recipe.type.category.label }} <br>
+    <strong>Type :</strong> {{ recipe.type.label }} <br>
+    <strong>Temps de cuisson :</strong> {{ recipe.cookingTime ? recipe.cookingTime ~ ' min' : 'Non précisé' }} <br>
+    <strong>Température :</strong> {{ recipe.cookingTemperature ? recipe.cookingTemperature ~ ' °C' : 'Non précisé' }} <br>
+</div>
+
+{% if recipe.recipeIngredient|length > 0 or recipe.recipePersonalIngredients|length > 0 %}
+    <hr>
+    <h2>INGRÉDIENTS</h2>
+
+    {% if recipe.recipeIngredient|length > 0 %}
+        <ul>
+            {% for ingredient in recipe.recipeIngredient %}
+                <li>{{ ingredient.ingredient.label }} - {{ ingredient.quantity }} {{ ingredient.ingredient.unit.symbol }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    {% if recipe.recipePersonalIngredients|length > 0 %}
+        <ul>
+            {% for ingredient in recipe.recipePersonalIngredients %}
+                <li>{{ ingredient.personalIngredientName }} - {{ ingredient.quantity }} {{ ingredient.unit.symbol }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+{% endif %}
+
+{% if recipe.steps|length > 0 %}
+    <hr>
+    <h2>ÉTAPES</h2>
+    {% for step in recipe.steps %}
+        <h3>{{ loop.index }}</h3>
+        <p>{{ step.comment }}</p>
+    {% endfor %}
+{% endif %}

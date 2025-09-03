@@ -182,12 +182,12 @@
                         <button class="btn btnFavoris my-1" title="Ajouter/retirer la recette des favoris">
                             <i class="{{ recipe.favoris ? 'fa-solid text-primary' : 'fa-regular' }} fs-2 fa-heart"></i>
                         </button>
-                        <a class="btn my-1" title="Modifier la recette" href=" {{ path("recipe_edit", {'id': recipe.id}) }}">
+                        <a class="btn my-1" title="Modifier la recette" href="{{ path("recipe_edit", {'id': recipe.id}) }}">
                             <i class="fa-solid fa-pen-to-square fs-2"></i>
                         </a>
-                        <button class="btn my-1" title="Télécharger la recette">
+                        <a class="btn my-1" title="Télécharger la recette" href=" {{ path("recipe_export", {'id': recipe.id}) }}">
                             <i class="fa-solid fa-download fs-2"></i>
-                        </button>
+                        </a>
                         <div class="recipePublic ps-0 my-2 form-check form-switch text-secondary d-flex flex-column align-items-center">
                             <label for="publicSwitch" class="form-check-label text-center">{% if recipe.isPublic %}Publique{% else %}Privée{% endif %}</label>
                             <input class="form-check-input my-2 mx-auto" title="Statut de la recette" type="checkbox" id="publicSwitch" {% if recipe.isPublic %}checked{% endif %}>
