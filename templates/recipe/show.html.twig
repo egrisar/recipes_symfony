@@ -29,6 +29,14 @@
                         </div>
                     </div>
 
+
+                    {% if recipe.pathImage %}
+                        <div class="d-flex justify-content-center">
+                            <img class="imgRecipe" src="{{ asset('uploads/' ~ recipe.pathImage) }}" alt="Aperçu de la recette">
+                        </div>
+                    {% endif %}
+
+
                     <div class="d-flex gap-3">
                         <div class="my-3 recipeParameters">
                             {{ recipe.type.category.label }}
