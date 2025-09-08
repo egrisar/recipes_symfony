@@ -5,8 +5,8 @@
 {% block body %}
     <div class="d-flex justify-content-center">
         {% if not recipe.isPublic and app.user is not same as(recipe.owner) %}
-            <div class="position-relative">
-                <div class="bg-white rounded px-5 py-4 shadow mt-5">
+            <div class="position-relative d-flex align-items-center flex-column">
+                <div class="recipe-container bg-white rounded px-5 py-4 shadow mt-5">
                     <h3 class="text-center">Accès refusé</h3>
                     <div class="text-secondary text-center my-5">
                         <p>Cette recette est privée et est accessible uniquement par son propriétaire.</p>
@@ -22,13 +22,11 @@
             </div>
         {% else %}
             <div class="position-relative" style="width: 700px;">
-                <div class="bg-white rounded px-4 py-2 shadow">
-                    <div class="position-relative my-4 d-flex align-items-center justify-content-end">
-                        <div class="position-absolute top-50 start-50 translate-middle text-center fs-4 fw-bold">
-                            {{ recipe.title }}
-                        </div>
-                    </div>
+                <div class="recipe-container bg-white rounded mx-auto px-4 py-2 shadow">
 
+                    <div class="position-relative my-4 d-flex justify-content-center fs-4 fw-bold">
+                            {{ recipe.title }}
+                    </div>
 
                     {% if recipe.pathImage %}
                         <div class="d-flex justify-content-center">
@@ -123,7 +121,7 @@
                     {% endif %}
                 </div>
                 {% if app.user is same as(recipe.owner) %}
-                    <div class="bg-white rounded mt-4 px-4 py-4 shadow">
+                    <div class="recipe-container bg-white rounded mx-auto mt-4 px-4 py-4 shadow">
                         <h3>NOTES :</h3>
                         <div class="newNote my-4 d-flex flex-column">
                             <label for="noteContent"></label><textarea id="noteContent" placeholder="Écrire une note"></textarea>
@@ -153,7 +151,7 @@
                     </div>
                 {% endif %}
                 {% if app.user is not same as(recipe.owner) or recipe.comments|length > 0 %}
-                    <div class="bg-white rounded mt-4 px-4 py-4 shadow">
+                    <div class="recipe-container bg-white rounded mx-auto mt-4 px-4 py-4 shadow">
                         <h3>COMMENTAIRES :</h3>
                         {% if app.user is not same as(recipe.owner) %}
                             <div class="newComment my-4 d-flex flex-column">
@@ -185,9 +183,9 @@
                 {% endif %}
 
                 {% if app.user is same as(recipe.owner) %}
-                    <div class="action-icons  d-flex flex-column align-items-center justify-content-center">
+                    <div class="action-icons d-flex flex-lg-column align-items-lg-center justify-content-center">
 
-                        <button class="btn btnFavoris my-1" title="Ajouter/retirer la recette des favoris">
+                        <button class="btn btnFavoris my-1" title="Ajouter/retirer la recette des favoris gap-3 mt-3">
                             <i class="{{ recipe.favoris ? 'fa-solid text-primary' : 'fa-regular' }} fs-2 fa-heart"></i>
                         </button>
                         <a class="btn my-1" title="Modifier la recette" href="{{ path("recipe_edit", {'id': recipe.id}) }}">

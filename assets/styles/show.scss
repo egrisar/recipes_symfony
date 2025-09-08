@@ -69,3 +69,23 @@ textarea:focus {
   width : 70%;
   border-radius: 8px;
 }
+
+@media (max-width: 768px) {
+  .recipe-container {
+    width : 90%;
+  }
+
+  .action-icons {
+    position: relative;
+    left : 0;
+    top : auto;
+    flex-direction: row !important;
+    justify-content: center;
+  }
+
+  .action-icons .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}

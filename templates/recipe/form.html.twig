@@ -8,7 +8,7 @@
 
     {# MACRO INGREDIENTS RECIPES #}
     {% macro printRecipeIngredient(ingredient) %}
-        <div class="col-6 gap-2 d-flex align-items-center my-3">
+        <div class="col-12 col-lg-6 gap-2 d-flex align-items-center my-3">
             <div class="col-6">
                 {{ form_widget(ingredient.ingredient) }}
             </div>
@@ -18,7 +18,7 @@
 
     {# MACRO PERSONAL INGREDIENTS RECIPES #}
     {% macro printRecipePersonalIngredient(personalIngredient) %}
-        <div class="col-6 d-flex align-items-center my-3">
+        <div class="col-12 col-lg-6 d-flex align-items-center my-3">
             <div class="row">
                 <div class="col-6 pe-0">
                     {{ form_widget(personalIngredient.personalIngredientName) }}
@@ -53,7 +53,7 @@
 
 
     <div class="container justify-content-center">
-        <div class="col-7 bg-white rounded mx-auto px-4 py-2">
+        <div class="col-11 col-lg-7 bg-white rounded mx-auto px-4 py-2">
             {{ form_start(form) }}
 
             <div class="my-4 text-center fs-4 fw-bold">
@@ -69,10 +69,10 @@
             </div>
 
             <div class="gap-2 recipeParameters row" title="Catégorie de la recette">
-                <div class="my-3 col-3">
+                <div class="my-3 col-5 col-lg-3">
                     {{ form_row(form.category) }}
                 </div>
-                <div class="my-3 col-3" title="Type de recette">
+                <div class="my-3 col-5 col-lg-3" title="Type de recette">
                     {{ form_row(form.type) }}
                 </div>
             </div>
@@ -108,9 +108,9 @@
             </button>
 
             <div class="mb-1 mt-4 border border-1 border-primary rounded"></div>
-            <div class="d-flex align-items-center">
+            <div class="d-flex flex-column flex-lg-row align-items-center">
                 <h3>ETAPES :</h3>
-                <div class="my-3 ms-auto col-5 gap-3 d-flex justify-content-end">
+                <div class="my-3 ms-auto col-12 col-lg-5 gap-3 d-flex justify-content-end">
                     <div
                             class="recipeTemperature col-5 d-flex justify-content-between align-items-center gap-1"
                             title="Température de cuisson"

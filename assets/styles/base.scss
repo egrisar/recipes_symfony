@@ -44,11 +44,11 @@ select, input {
     border-radius: 4px;
 }
 
+/* Footer */
+
 .footer-container {
-    height : 150px;
-    width: 100%;
-    background-color: white;
     position : relative;
+    background-color: white;
     margin-top: 50px;
     padding : 0 350px;
     box-shadow: 4px 4px 4px 4px rgba(0, 0, 0, 0.3);
@@ -129,6 +129,10 @@ header {
 
 @media (max-width: 768px) {
     main {
-        padding-top: 50px;
+        padding-top: 100px;
+    }
+
+    .footer-container {
+        padding: 0 ;
     }
 }
