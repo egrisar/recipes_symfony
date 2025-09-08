@@ -16,9 +16,12 @@ window.addEventListener('scroll', () => {
     AOS.refresh();
 });
 
-const burger = document.querySelector('.burger');
-const menu = document.querySelector('#nav_div');
+document.addEventListener("DOMContentLoaded", function () {
+    const sideMenu = document.getElementById("sideMenu");
+    const openBtn = document.getElementById("openMenu");
+    const closeBtn = document.getElementById("closeMenu");
 
-burger.addEventListener('click', () => {
-    menu.classList.toggle('active');
+    openBtn.addEventListener("click", () => sideMenu.classList.add("active"));
+    closeBtn.addEventListener("click", () => sideMenu.classList.remove("active"));
 });
+

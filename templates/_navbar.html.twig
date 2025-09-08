@@ -4,28 +4,24 @@
         <div class="container">
             <nav class="navbar navbar-expand-lg">
 
-                <!-- Bouton burger -->
-                <button class="navbar-toggler fs-6" type="button" data-bs-toggle="collapse" data-bs-target="#nav_div"
-                        aria-controls="nav_div" aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-
-                <!-- Menu -->
-                <div class="collapse navbar-collapse bg-white py-2 col-10 mx-auto my-3" id="nav_div">
+                <!-- Menu horizontal (écran large) -->
+                <div class="navbar-bg bg-white d-none d-lg-flex py-2 col-10 mx-auto my-3">
                     <ul class="navbar-nav d-flex justify-content-between align-items-center w-100">
                         <div class="d-flex flex-grow-1">
                             {% set route = app.request.get('_route') %}
                             {% if not login %}
                                 <li class="nav-item">
-                                    <a class="nav-link ms-4 me-3 fs-5 {% if route == 'app_home' %}active{% endif %}" id="nav_a" href="{{ path('app_home') }}">ACCUEIL</a>
+                                    <a class="nav-link ms-4 me-3 fs-5 {% if route == 'app_home' %}active{% endif %}" href="{{ path('app_home') }}">ACCUEIL</a>
                                 </li>
                             {% endif %}
                             <li class="nav-item">
-                                <a class="nav-link ms-4 me-3 fs-5 {% if route == 'recipe_search_public' %}active{% endif %}" id="nav_a" href="{{ path('recipe_search_public') }}">{{ login ? 'RECHERCHER' : 'RECETTES À DECOUVRIR' }}</a>
+                                <a class="nav-link ms-4 me-3 fs-5 {% if route == 'recipe_search_public' %}active{% endif %}" href="{{ path('recipe_search_public') }}">
+                                    {{ login ? 'RECHERCHER' : 'RECETTES À DÉCOUVRIR' }}
+                                </a>
                             </li>
                             {% if login %}
                                 <li class="nav-item">
-                                    <a class="nav-link mx-3 fs-5 {% if route == 'recipe_search' %}active{% endif %}" id="nav_a" href="{{ path('recipe_search') }}">MES RECETTES</a>
+                                    <a class="nav-link mx-3 fs-5 {% if route == 'recipe_search' %}active{% endif %}" href="{{ path('recipe_search') }}">MES RECETTES</a>
                                 </li>
                                 <li class="nav-item">
                                     <a class="nav-link mx-3 fs-5 {% if route == 'recipe_search_favoris' %}active{% endif %}" href="{{ path('recipe_search_favoris') }}">FAVORIS</a>
@@ -36,7 +32,7 @@
                         <div class="d-flex align-items-center">
                             {% if login %}
                                 <li class="nav-item dropdown-center">
-                                    <button class="btn nav-link mx-3 text-primary dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <button class="btn nav-link mx-3 text-primary dropdown-toggle" data-bs-toggle="dropdown">
                                         {{ app.user.lastName }} {{ app.user.firstName }}
                                     </button>
 
@@ -61,8 +57,53 @@
                         </div>
                     </ul>
                 </div>
+
+                <!-- Bouton burger -->
+                <button class="border-0 navbar-toggler fw-bold fs-1 d-lg-none mt-3" id="openMenu">
+                    <i class="text-primary fa-solid fa-bars"></i>
+                </button>
+
+                <!-- Menu latéral (mobile) -->
+                <div id="sideMenu" class="side-menu d-lg-none">
+                    <div class="side-menu-header d-flex justify-content-end">
+                        <button id="closeMenu" class="btn fs-4 border-0">
+                            <i class="fa-solid text-primary fa-arrow-left"></i>
+                        </button>
+                    </div>
+                    <ul class="navbar-nav flex-column px-3">
+                        {% if not login %}
+                            <li class="nav-item">
+                                <a class="nav-link {% if route == 'app_home' %}active{% endif %}" href="{{ path('app_home') }}">ACCUEIL</a>
+                            </li>
+                        {% endif %}
+                        <li class="nav-item">
+                            <a class="nav-link {% if route == 'recipe_search_public' %}active{% endif %}" href="{{ path('recipe_search_public') }}">
+                                {{ login ? 'RECHERCHER' : 'RECETTES À DÉCOUVRIR' }}
+                            </a>
+                        </li>
+                        {% if login %}
+                            <li class="nav-item">
+                                <a class="nav-link {% if route == 'recipe_search' %}active{% endif %}" href="{{ path('recipe_search') }}">MES RECETTES</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link {% if route == 'recipe_search_favoris' %}active{% endif %}" href="{{ path('recipe_search_favoris') }}">FAVORIS</a>
+                            </li>
+                            <li class="nav-item mt-3">
+                                <a class="nav-link dropdown-item" href="{{ path('account_show') }}">
+                                    <i class="fas fa-user"></i> Mon compte
+                                </a>
+                                <a class="nav-link dropdown-item" href="{{ path('app_logout') }}">
+                                    <i class="fas fa-right-from-bracket"></i> Se déconnecter
+                                </a>
+                            </li>
+                        {% else %}
+                            <li class="nav-item mt-3">
+                                <a class="nav-link text-primary" href="{{ path('recipe_search_favoris') }}">Connexion / inscription</a>
+                            </li>
+                        {% endif %}
+                    </ul>
+                </div>
             </nav>
         </div>
     </header>
 {% endblock %}
-
