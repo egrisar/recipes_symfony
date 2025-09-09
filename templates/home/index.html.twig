@@ -5,12 +5,12 @@
 {% block body %}
 
     <section class="first-section d-flex flex-column align-items-center justify-content-center">
-        <h3 class="text-secondary mt-5 mb-4" data-aos="fade-up">Votre carnet de recette, toujours à portée de main</h3>
-        <a type="button" class="btn btn-secondary my-5 px-4" href="{{ path('app_login') }}" data-aos="fade-up" data-aos-delay="100">
+        <h3 class="text-secondary text-center mx-2 mt-lg-5 mb-4" data-aos="fade-up">Votre carnet de recette, toujours à portée de main</h3>
+        <a type="button" class="btn btn-secondary my-lg-5 px-lg-4" href="{{ path('app_login') }}" data-aos="fade-up" data-aos-delay="100">
             <i class="fa-solid fa-bookmark"></i>
             Découvrir
         </a>
-        <div class="w-50 text-white mt-5 fs-4" data-aos="fade-up" data-aos-delay="200">
+        <div class="w-75 text-white mt-4 mt-lg-5 fs-4" data-aos="fade-up" data-aos-delay="200">
             <p class="text-center">Découvrez, partagez et gardez vos recettes préférées en un seul endroit, explorez de nouvelles idées culinaires chaque jour,
                 et créez votre propre collection personnalisée de plats savoureux à partager avec votre famille et vos amis.
             </p>
@@ -19,35 +19,37 @@
     </section>
 
 
-    <section class="d-flex p-5 align-items-center justify-content-between">
-            <div class="col-5 me-5" data-aos="fade-up" data-aos-delay="200">
-                <p class="text-white fs-5 ms-5 align-items-center">
+    <section class="second-section d-flex p-2 p-lg-5 align-items-center justify-content-between flex-column flex-lg-row">
+            <div class="col-12 col-lg-5 me-lg-5" data-aos="fade-up" data-aos-delay="200">
+                <p class="text-white fs-5 ms-lg-5 align-items-center">
                     Avec Grain de sel, retrouvez facilement toutes vos recettes préférées et découvrez celles de la communauté. <br><br>
                     Sélectionnez vos recettes par catégorie – sucré, salé ou apéritif – et par type – simple, complexe ou créatif. <br><br>
                     Combinez plusieurs recettes pour créer vos menus, ajoutez vos étapes, vos notes personnelles, et suivez les commentaires des autres utilisateurs pour les recettes publiques. <br><br>
                     En un coup d’œil, voyez le temps de cuisson et la température pour chaque plat, et simplifiez ainsi la préparation de vos repas au quotidien.
                 </p>
             </div>
-            <div class="col-5 me-5 d-flex align-items-center justify-content-center" data-aos="fade-up">
+            <div class="col-12 col-lg-5 me-lg-5 d-flex align-items-center justify-content-center" data-aos="fade-up">
                 <img class="imgRecipes" src="{{ asset('build/images/view_recipes.png') }}" alt="View">
             </div>
     </section>
 
-    <section class="d-flex gap-5 align-items-center justify-content-center text-white">
-        <div class="col-6" data-aos="flip-left" data-aos-delay="200" data-aos-easing="ease-out-cubic" data-aos-duration="2000">
+    <section class="d-flex gap-5 align-items-center justify-content-center text-white flex-column flex-lg-row">
+        <div class="col-10 col-lg-6" data-aos="flip-left" data-aos-delay="200" data-aos-easing="ease-out-cubic" data-aos-duration="2000">
             {% include 'recipe/_recipes_list.html.twig' with { recipes: recipes } %}
         </div>
-        <div class="col-4 mx-5 px-5" data-aos="fade-up" data-aos-delay="300" >
-            <h3 class="text-start fs-2 mx-5">
+        <div class="col-12 col-lg-4 mx-5 px-5" data-aos="fade-up" data-aos-delay="300" >
+            <h3 class="text-center text-lg-start fs-2 mx-2 mx-lg-5">
                 Un aperçu des incontournales de notre communauté
             </h3>
         </div>
     </section>
 
     <section class="d-flex flex-column align-items-center justify-content-center text-white">
-        <h3 class="text-secondary my-5" data-aos="fade-up">Notre communauté en quelques chiffres</h3>
-        <div class="mt-5 d-flex gap-5 fs-5 justify-content-between">
-            <div class="col-4 px-3" data-aos="fade-up" data-aos-delay="100">
+        <h3 class="text-center text-secondary my-3 my-lg-5 mx-2" data-aos="fade-up">
+            Notre communauté en quelques chiffres
+        </h3>
+        <div class="mt-5 d-flex gap-5 fs-5 justify-content-between flex-column flex-lg-row">
+            <div class="col-12 col-lg-4 px-3 " data-aos="fade-up" data-aos-delay="100">
                 <div>
                     <i class="fa-solid fa-scroll fs-3"></i>
                     <span class="fs-3">250+</span>
@@ -56,7 +58,7 @@
                     <p>recettes partagés</p>
                 </div>
             </div>
-            <div class="col-4 px-3" data-aos="fade-up" data-aos-delay="150">
+            <div class="col-12 col-lg-4 px-3" data-aos="fade-up" data-aos-delay="150">
                 <div>
                     <i class="fa-solid fa-globe fs-3"></i>
                     <span class="fs-3">250+</span>
@@ -65,7 +67,7 @@
                     <p>recettes publiques</p>
                 </div>
             </div>
-            <div class="col-4 px-3" data-aos="fade-up" data-aos-delay="200">
+            <div class="col-12 col-lg-4 px-3" data-aos="fade-up" data-aos-delay="200">
                 <div>
                     <i class="fa-solid fa-users fs-3"></i>
                     <span class="fs-3">250+</span>

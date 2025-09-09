@@ -1,18 +1,50 @@
-<div class="row row-cols-1 row-cols-md-3 g-5 mt-0">
+{# --- VERSION CARROUSEL POUR MOBILE --- #}
+<div id="recettesCarousel" class="carousel slide d-md-none mt-3" data-bs-ride="carousel">
+    <div class="carousel-inner">
+        {% for recipe in recipes %}
+            <div class="carousel-item px-1 {% if loop.first %}active{% endif %}">
+                <a href="{{ path("recipe_show", {'id': recipe.id}) }}"
+                   class="text-decoration-none"
+                   title="Consulter la recette">
+                    <div class="card mx-auto h-100 bg-white cardRecipe">
+                        <img class="imgRecipe"
+                             src="{% if recipe.pathImage %}
+                                     {{ asset('uploads/' ~ recipe.pathImage) }}
+                                   {% else %}
+                                     {{ asset('build/images/test.jpg') }}
+                                   {% endif %}"
+                             alt="Aperçu de la recette">
+                        <p class="titleRecipe">{{ recipe.title }}</p>
+                    </div>
+                </a>
+            </div>
+        {% endfor %}
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#recettesCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#recettesCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+    </button>
+</div>
+
+
+{# --- VERSION GRILLE POUR TABLETTE & DESKTOP --- #}
+<div class="row row-cols-1 row-cols-md-3 g-5 mt-0 d-none d-md-flex">
     {% if recipes %}
         {% for recipe in recipes %}
-            <div class="">
-                <a
-                        href="{{ path("recipe_show", {'id': recipe.id}) }}"
-                        class="text-decoration-none"
-                        title="Consulter la recette"
-                >
+            <div>
+                <a href="{{ path("recipe_show", {'id': recipe.id}) }}"
+                   class="text-decoration-none"
+                   title="Consulter la recette">
                     <div class="card mx-auto h-100 bg-white cardRecipe">
-                        <img class="imgRecipe" src="{% if recipe.pathImage %}
-                                                        {{ asset('uploads/' ~ recipe.pathImage) }}
-                                                    {% else %}
-                                                        {{ asset('build/images/test.jpg') }}
-                                                    {% endif %}" alt="Aperçu de la recette">
+                        <img class="imgRecipe"
+                             src="{% if recipe.pathImage %}
+                                     {{ asset('uploads/' ~ recipe.pathImage) }}
+                                   {% else %}
+                                     {{ asset('build/images/test.jpg') }}
+                                   {% endif %}"
+                             alt="Aperçu de la recette">
                         <p class="titleRecipe">{{ recipe.title }}</p>
                     </div>
                 </a>
@@ -24,4 +56,3 @@
         </div>
     {% endif %}
 </div>
-
